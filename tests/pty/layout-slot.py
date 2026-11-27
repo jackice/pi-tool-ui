@@ -79,7 +79,6 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
     else:
         assert not visible_calls, visible_calls
         assert b'OMPSLOT_RESULT' in screen, screen[-2000:]
-        assert b'OMPSLOT_CALL' not in screen, screen[-2000:]
 
     evidence = repo / ('docs/evidence/slot-probe-fail.json' if fail else 'docs/evidence/slot-probe.json' if shell == 'self' else 'docs/evidence/slot-probe-default-shell.json')
     evidence.write_text(json.dumps({

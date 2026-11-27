@@ -1,0 +1,16 @@
+{
+  "id": "L6-01/pi-ui-candidate-pack",
+  "status": "pending",
+  "note": "本地 pnpm pack 预检；版本仍为 0.8.1，发布前必须 bump 并获用户授权",
+  "tarball": "/tmp/pi-ui-pack/jackice-pi-ui-0.8.1.tgz",
+  "sha256": "39ef427875cab914905f3b0c3f33561da766f554e818af4af1d1303996688984",
+  "bytes": 86908,
+  "exports_verified": [
+    "dist/index.d.ts: PanelFrameOptions",
+    "dist/views/bash.d.ts: layout",
+    "dist/views/read.d.ts",
+    "dist/views/write.d.ts",
+    "dist/views/edit.d.ts"
+  ],
+  "published": false
+}
