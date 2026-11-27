@@ -5,51 +5,50 @@
   "runs": 100,
   "variants": {
     "A-native": {
-      "input_to_visible_ms_median": 28.021229009027593,
-      "input_to_visible_ms_p95": 29.740541998762637,
+      "input_to_visible_ms_median": 28.231333519215696,
+      "input_to_visible_ms_p95": 30.51337497890927,
       "samples": 100,
       "failures": 0
     },
     "B-1.1.1-legacy": {
-      "input_to_visible_ms_median": 28.178249995107763,
-      "input_to_visible_ms_p95": 29.441541992127895,
+      "input_to_visible_ms_median": 28.298458011704497,
+      "input_to_visible_ms_p95": 30.109917017398402,
       "samples": 100,
       "failures": 0
     },
     "C-1.2.1-legacy": {
-      "input_to_visible_ms_median": 27.170666493475437,
-      "input_to_visible_ms_p95": 29.363875015405938,
+      "input_to_visible_ms_median": 27.837625515530817,
+      "input_to_visible_ms_p95": 30.142957984935492,
       "samples": 100,
       "failures": 0,
-      "delta_p95_vs_B": -0.07766697672195733
+      "delta_p95_vs_B": 0.03304096753709018
     },
     "C-1.2.1-omp": {
-      "input_to_visible_ms_median": 42.012874997453764,
-      "input_to_visible_ms_p95": 43.65420900285244,
+      "input_to_visible_ms_median": 41.31368699017912,
+      "input_to_visible_ms_p95": 44.07974999048747,
       "samples": 100,
       "failures": 0,
-      "delta_p95_vs_B": 14.212667010724545
+      "delta_p95_vs_B": 13.96983297308907
     },
     "C-1.2.1-omp-nohighlight": {
-      "input_to_visible_ms_median": 41.760104009881616,
-      "input_to_visible_ms_p95": 43.13395801000297,
+      "input_to_visible_ms_median": 41.689459001645446,
+      "input_to_visible_ms_p95": 44.2064160015434,
       "samples": 100,
       "failures": 0
     }
   },
   "notes": [
     "Time from prompt submit to LATENCY_OK visible; includes faux model and bash execution",
-    "A/B/C share the same fixture and injection",
-    "B baseline corrected: omit layout key for 1.1.1; legacy C now matches B, omp still fails"
+    "A/B/C share the same fixture and injection"
   ],
   "verdicts": {
-    "B_p95_ms": 29.441541992127895,
-    "allowed_C_p95_ms": 32.385696191340685,
-    "C_legacy_p95_ms": 29.363875015405938,
-    "C_omp_p95_ms": 43.65420900285244,
+    "B_p95_ms": 30.109917017398402,
+    "allowed_C_p95_ms": 33.12090871913824,
+    "C_legacy_p95_ms": 30.142957984935492,
+    "C_omp_p95_ms": 44.07974999048747,
     "legacy": "pass",
     "omp": "fail",
-    "reason": "Legacy parity restored; omp adds about one terminal frame (~14ms)",
+    "reason": "Legacy parity restored; omp adds about one terminal frame",
     "root_cause": "Earlier B config included layout key unsupported by 1.1.1 parser, disabling tool UI; B baseline was native."
   }
 }

@@ -381,6 +381,6 @@
     "legacy": "pass",
     "omp": "fail",
     "evidence": "docs/evidence/layout-latency.json",
-    "detail": "B 29.44ms, C legacy 29.36ms, C omp 43.65ms, allowed 32.39ms"
+    "detail": "B 30.11ms, C legacy 30.14ms, C omp 44.08ms, allowed 33.12ms"
   }
 }
