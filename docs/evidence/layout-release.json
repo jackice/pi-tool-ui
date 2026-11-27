@@ -1,17 +1,20 @@
 {
   "id": "L6-01/layout-release",
-  "status": "candidate-next",
+  "status": "next-published",
   "pi_ui": {
     "version": "0.9.0",
     "dist_tag": "next",
     "shasum": "0779e9c60f158184d6796d36855bbfe50c22f570",
-    "integrity": "sha512-e67mbg/7pikSPeU3ctAEpg08X3+3J2GzEE/RvMAp0PTzXcaas7QLPwYXD4YhP1gKN2nW5OrB+nvFzQXQfQhEiA=="
+    "integrity": "sha512-e67mbg/7pikSPeU3ctAEpg08X3+3J2GzEE/RvMAp0PTzXcaas7QLPwYXD4YhP1gKN2nW5OrB+nvFzQXQfQhEiA==",
+    "dist_tag_verified": "0.9.0"
   },
   "pi_tool_ui": {
     "version": "1.2.1",
     "dist_tag_target": "next",
     "shasum_1_2_1": "35e90743618c2c4f3829ae547df1790497240777",
-    "shasum_1_2_0": "657e416ceaafc86a063446a3d4df762aca01d157"
+    "shasum_1_2_0": "657e416ceaafc86a063446a3d4df762aca01d157",
+    "dist_tag_verified": "1.2.1",
+    "readme_language": "en"
   },
   "isolated_install": {
     "dir": "/tmp/toolui-consumer",
@@ -58,6 +61,7 @@
   },
   "notes": [
     "1.2.0 tarball carried the Chinese README; 1.2.1 republishes English README/metadata with no runtime changes",
-    "G5 performance gates remain pending"
+    "G5 performance gates remain pending",
+    "1.2.1 is live on next with the English README; latest remains 1.1.1"
   ]
 }
