@@ -51,6 +51,17 @@ with tempfile.TemporaryDirectory(prefix=f'pi-tool-ui-layout-{tool}-') as directo
 
     evidence = repo / f'docs/evidence/slot-probe-{tool}.json'
     evidence.write_text(json.dumps({
+        'id': f'G0-Slot/{tool}/final',
+        'status': 'pending',
+        'baseline_commits': ['da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc'],
+        'candidate_commits': [],
+        'versions': {'pi': '1.6.0', 'renderer_shell': 'self'},
+        'commands': [f'PI_SLOT_TOOL={tool} python3 tests/pty/layout-slot-tools.py'],
+        'fixtures': ['faux provider', f'{tool} fixture'],
+        'assertions': ['call callback precedes result callback', 'same-frame width match', 'call hidden after result'],
+        'artifacts': [],
+        'reviewer': None,
+        'remaining_risks': ['streaming/error/media/fallback', 'width/pad matrix', 'resize/replay'],
         'candidate': 'A-tool-probe',
         'host': 'Pi 1.6.0',
         'tool': tool,
@@ -62,6 +73,8 @@ with tempfile.TemporaryDirectory(prefix=f'pi-tool-ui-layout-{tool}-') as directo
         'call_rendered_before_result': True,
         'call_hidden_after_result': True,
         'screen_has_result': b'TOOLSLOT_RESULT' in screen,
+        'screen_has_call': b'TOOLSLOT_CALL' in screen,
+        'screen_note': 'raw PTY 累积输出；call 隐藏由 render 事件证明',
         'events': events,
     }, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({

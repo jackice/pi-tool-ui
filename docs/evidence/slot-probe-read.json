@@ -1,4 +1,33 @@
 {
+  "id": "G0-Slot/read/final",
+  "status": "pending",
+  "baseline_commits": [
+    "da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc"
+  ],
+  "candidate_commits": [],
+  "versions": {
+    "pi": "1.6.0",
+    "renderer_shell": "self"
+  },
+  "commands": [
+    "PI_SLOT_TOOL=read python3 tests/pty/layout-slot-tools.py"
+  ],
+  "fixtures": [
+    "faux provider",
+    "read fixture"
+  ],
+  "assertions": [
+    "call callback precedes result callback",
+    "same-frame width match",
+    "call hidden after result"
+  ],
+  "artifacts": [],
+  "reviewer": null,
+  "remaining_risks": [
+    "streaming/error/media/fallback",
+    "width/pad matrix",
+    "resize/replay"
+  ],
   "candidate": "A-tool-probe",
   "host": "Pi 1.6.0",
   "tool": "read",
@@ -14,6 +43,8 @@
   "call_rendered_before_result": true,
   "call_hidden_after_result": true,
   "screen_has_result": true,
+  "screen_has_call": true,
+  "screen_note": "raw PTY 累积输出；call 隐藏由 render 事件证明",
   "events": [
     {
       "event": "callback-call",
@@ -87,7 +118,7 @@
       "frame": 1,
       "isPartial": false,
       "isError": false,
-      "durationMs": 20,
+      "durationMs": 19,
       "content": "[{\"type\":\"text\",\"text\":\"line one\\nline two\\nline three\\n\"}]"
     },
     {

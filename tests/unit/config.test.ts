@@ -100,10 +100,34 @@ describe('新配置校验', () => {
     const config = parseToolUiConfig({ tools: { bash: { enabled: true } } }, []);
     expect(config.tools.bash).toEqual({
       enabled: true,
+      layout: 'legacy',
       command: { highlight: true, previewRows: 6 },
       output: { previewRows: 12, ansi: true, showTruncation: true, showFullOutputPath: true },
       showDuration: true,
       showCwd: false,
     });
+  });
+});
+
+describe('layout 配置', () => {
+  test('缺省 legacy，显式 omp 只影响该工具', () => {
+    const config = parseToolUiConfig({
+      tools: { bash: { enabled: true, layout: 'omp' }, read: { enabled: true } },
+    }, []);
+    expect(config.tools.bash.layout).toBe('omp');
+    expect(config.tools.read.layout).toBe('legacy');
+    expect(config.tools.write.layout).toBe('legacy');
+    expect(config.tools.edit.layout).toBe('legacy');
+    expect(DEFAULT_CONFIG.tools.hashline.layout).toBe('legacy');
+  });
+
+  test('无效 layout 关闭该工具并给出诊断，不影响其他工具', () => {
+    const diagnostics: string[] = [];
+    const config = parseToolUiConfig({
+      tools: { bash: { enabled: true, layout: 'fancy' }, read: { enabled: true, layout: 'omp' } },
+    }, diagnostics);
+    expect(config.tools.bash.enabled).toBe(false);
+    expect(config.tools.read.layout).toBe('omp');
+    expect(diagnostics.some((item) => item.includes('bash'))).toBe(true);
   });
 });

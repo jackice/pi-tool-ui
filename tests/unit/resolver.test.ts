@@ -27,13 +27,13 @@ describe('renderer resolver', () => {
   });
 
   test('未知工具与无下游时保持原样', () => {
-    const resolve = createResolver(() => config({ edit: { enabled: true } }), { edit: factory });
+    const resolve = createResolver(() => config({ edit: { enabled: true, layout: 'legacy' } }), { edit: factory });
     expect(resolve('bash', () => original)).toBe(original);
     expect(resolve('edit', () => undefined)).toBeUndefined();
   });
 
   test('Edit 只替换 renderResult，保留 shell 与 call', () => {
-    const resolve = createResolver(() => config({ edit: { enabled: true } }), { edit: factory });
+    const resolve = createResolver(() => config({ edit: { enabled: true, layout: 'legacy' } }), { edit: factory });
     const result = resolve('edit', () => original)!;
     expect(result.renderResult).not.toBe(original.renderResult);
     expect(result.renderCall).toBe(original.renderCall);
@@ -41,7 +41,7 @@ describe('renderer resolver', () => {
   });
 
   test('Hashline 允许替换 shell 与 renderResult', () => {
-    const resolve = createResolver(() => config({ hashline: { enabled: true } }), { hashline: factory });
+    const resolve = createResolver(() => config({ hashline: { enabled: true, layout: 'legacy' } }), { hashline: factory });
     const result = resolve('hashline', () => original)!;
     expect(result.renderShell).toBe('self');
     expect(result.renderResult).not.toBe(original.renderResult);
@@ -66,7 +66,7 @@ describe('renderer resolver', () => {
 
   test('每次 next 恰好调用一次', () => {
     let calls = 0;
-    const resolve = createResolver(() => config({ edit: { enabled: true } }), { edit: factory });
+    const resolve = createResolver(() => config({ edit: { enabled: true, layout: 'legacy' } }), { edit: factory });
     resolve('edit', () => {
       calls += 1;
       return original;

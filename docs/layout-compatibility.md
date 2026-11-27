@@ -70,7 +70,7 @@
 |---|---|---|
 | F01 | 已核对 | 依赖与 peer 见 §1 |
 | F02 | 已核对 | `Panel`、`ToolCard`、四个 View 均存在 |
-| F03 | 待实现 | L1 增加 frame 能力 |
+| F03 | 已实现（组件层） | L1 frame 能力；Reviewer 发现的顶边越界已修复 |
 | F04 | 待实现 | L2 接通 Bash 命令/高亮/缓存 |
 | F05 | 待实现 | L3 标题与缓存 |
 | F06/F07 | 待实现 | L3 call 可见性 |
@@ -85,9 +85,9 @@
 | Gate | 状态 | 阻塞/依据 |
 |---|---|---|
 | G0-Base | 部分（本地构建/静态） | L0-03/09/10 证据待补 |
-| G0-Slot(Bash) | 部分通过（本地 PTY） | `docs/evidence/slot-probe*.json`：call 先于 result、同帧同宽、preflight 失败保留可见 call；resize/媒体/默认 shell 全面矩阵仍待补 |
-| G0-Slot(Read/Write/Edit) | 部分通过（本地 PTY 最小探针） | `slot-probe-{read,write,edit}.json`：单一 final 回调下 call 先于 result、同帧同宽、隐藏 call 正常；流式/错误/媒体/回退矩阵仍待补 |
-| G1-Shared | pending | L1 实施中 |
+| G0-Slot(Bash) | pending | `docs/evidence/slot-probe*.json`：call 先于 result、同帧同宽、preflight 失败保留可见 call；缺 resize/媒体/replay/Width-pad 矩阵、框架 update 标识，未过门禁 |
+| G0-Slot(Read/Write/Edit) | pending | `slot-probe-{read,write,edit}.json`：单一 final 回调下 call 先于 result、同帧同宽、隐藏 call 正常；流式/错误/媒体/回退/宽度矩阵仍待补 |
+| G1-Shared | pending | L1 组件完成并修复首轮 Review 问题；缺候选 tarball/性能基线与复审 |
 | G2–G6 | pending | 依赖前置门禁 |
 
 未测项一律保持 pending，不以静态推断代替真实宿主验证。
@@ -107,7 +107,7 @@ PI_SLOT_SHELL=default uv run tests/pty/layout-slot.py
 
 | 观测 | 结果 |
 |---|---|
-| 同一 updateDisplay 内 `renderCall` 先于 `renderResult` | 是；5 组 partial/final 全部先 call 后 result |
+| 同一探针 epoch/生命周期内 `renderCall` 先于 `renderResult` | 是；5 组 partial/final 全部先 call 后 result。未记录宿主 updateDisplay id，不能证明同一 updateDisplay |
 | 每帧 call/result 宽度一致 | 是；self shell 100，default shell 98 |
 | 初始 args 流 / executionStarted 无 result | 多次 call callback，未提前渲染 result；无虚假成功 |
 | result 提交后 call 隐藏 | 是；call 仍被宿主 render，但返回零行，内容准备发生在 result preflight |
@@ -130,8 +130,12 @@ PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
 
 | 工具 | call callback | result callback | 配对 | 宽度 | 结论 |
 |---|---:|---:|---:|---:|---|
-| read | 7 | 1（final） | 1 | 100 | call 先于 result；result 后 call 隐藏 |
-| write | 7 | 1（final） | 1 | 100 | 同上；参数流阶段无结果渲染 |
-| edit | 7 | 1（final） | 1 | 100 | 同上；原生 edit 执行一次 |
+| read | 6 | 1（final） | 1 | 100 | call 先于 result；result 后 call 隐藏 |
+| write | 6 | 1（final） | 1 | 100 | 同上；参数流阶段无结果渲染 |
+| edit | 6 | 1（final） | 1 | 100 | 同上；原生 edit 结果由宿主返回，未单独统计执行次数 |
 
-未覆盖并保持 pending：resize 中途重排、媒体/未知结果、Read 图片/无 result 空窗、Write 参数流结束到 final 的可见性、Edit 失败/未知 patch 回退、历史 replay、审批等待期间的同帧表现。上述结果只解除“同帧同宽 preflight 可行性”，不等于 G2/G3/G4 通过。
+未覆盖并保持 pending：resize 中途重排、媒体/未知结果、Read 图片/无 result 空窗、Write 参数流结束到 final 的可见性、Edit 失败/未知 patch 回退、历史 replay、审批等待期间的同帧表现。Read/Write/Edit 的 raw PTY 输出包含 `TOOLSLOT_CALL`，因此不能用屏幕文本证明 call 最终隐藏，只能由 render 事件证明。上述结果只解除“同帧同宽 preflight 可行性”，不等于 G2/G3/G4 通过。
+
+## 7. 配置 `layout`（L7 预置）
+
+`tools.{bash,read,write,edit,hashline}.layout` 已加入严格解析器：仅接受 `legacy`（缺省）与 `omp`；无效值关闭对应工具并给出一条诊断，不影响其他工具。renderer 接线依赖 pi-ui 候选包（当前 1.1.1 锁定 0.8.1，不含新 View 配置），将在 L6 候选 tarball 安装后启用。测试：`tests/unit/config.test.ts` 13 用例。

@@ -79,9 +79,21 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
     else:
         assert not visible_calls, visible_calls
         assert b'OMPSLOT_RESULT' in screen, screen[-2000:]
+        assert b'OMPSLOT_CALL' not in screen, screen[-2000:]
 
     evidence = repo / ('docs/evidence/slot-probe-fail.json' if fail else 'docs/evidence/slot-probe.json' if shell == 'self' else 'docs/evidence/slot-probe-default-shell.json')
     evidence.write_text(json.dumps({
+        'id': 'G0-Slot/bash/' + ('preflight-fail' if fail else 'final-partial' if shell == 'self' else 'default-shell'),
+        'status': 'pending',
+        'baseline_commits': ['da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc'],
+        'candidate_commits': [],
+        'versions': {'pi': '1.6.0', 'renderer_shell': shell},
+        'commands': ['python3 tests/pty/layout-slot.py' + (' (PI_SLOT_FAIL=1)' if fail else ' (PI_SLOT_SHELL=default)' if shell == 'default' else '')],
+        'fixtures': ['faux provider', 'bash printf first; sleep; printf second'],
+        'assertions': ['call callback precedes result callback', 'same-frame width match', 'preflight failure keeps call visible'],
+        'artifacts': [],
+        'reviewer': None,
+        'remaining_risks': ['resize', 'media', '历史 replay', 'W=1/2/40/80 与 pad=0/1/3 矩阵'],
         'candidate': 'A-preflight-fail' if fail else 'A-pending-review',
         'host': 'Pi 1.6.0',
         'renderer_shell': shell,
@@ -95,6 +107,8 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
         'events': events,
         'screen_has_result': b'OMPSLOT_RESULT' in screen,
         'screen_has_fallback': b'OMPSLOT_FALLBACK' in screen,
+        'screen_has_call': b'OMPSLOT_CALL' in screen,
+        'screen_note': '捕获为 raw PTY 累积输出；不能据此证明最终屏幕不含 call，隐藏由 render 事件证明',
     }, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({key: value for key, value in {
         'paired_result_callbacks': paired,

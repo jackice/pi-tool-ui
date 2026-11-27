@@ -1,11 +1,15 @@
 import { isRecord } from './guards.js';
 
+export type LayoutMode = 'legacy' | 'omp';
+
 export interface EditConfig {
   enabled: boolean;
+  layout: LayoutMode;
 }
 
 export interface BashConfig {
   enabled: boolean;
+  layout: LayoutMode;
   command: { highlight: boolean; previewRows: number };
   output: {
     previewRows: number;
@@ -19,6 +23,7 @@ export interface BashConfig {
 
 export interface WriteConfig {
   enabled: boolean;
+  layout: LayoutMode;
   highlight: boolean;
   lineNumbers: boolean;
   previewLines: number;
@@ -28,6 +33,7 @@ export interface WriteConfig {
 
 export interface ReadConfig {
   enabled: boolean;
+  layout: LayoutMode;
   highlight: boolean;
   lineNumbers: boolean;
   previewLines: number;
@@ -66,10 +72,11 @@ type Record_ = Record<string, unknown>;
 export const DEFAULT_CONFIG: ToolUiConfig = Object.freeze({
   enabled: false,
   tools: Object.freeze({
-    edit: Object.freeze({ enabled: false }),
-    hashline: Object.freeze({ enabled: false }),
+    edit: Object.freeze({ enabled: false, layout: 'legacy' }),
+    hashline: Object.freeze({ enabled: false, layout: 'legacy' }),
     bash: Object.freeze({
       enabled: false,
+      layout: 'legacy',
       command: Object.freeze({ highlight: true, previewRows: 6 }),
       output: Object.freeze({ previewRows: 12, ansi: true, showTruncation: true, showFullOutputPath: true }),
       showDuration: true,
@@ -77,6 +84,7 @@ export const DEFAULT_CONFIG: ToolUiConfig = Object.freeze({
     }),
     write: Object.freeze({
       enabled: false,
+      layout: 'legacy',
       highlight: true,
       lineNumbers: true,
       previewLines: 6,
@@ -85,6 +93,7 @@ export const DEFAULT_CONFIG: ToolUiConfig = Object.freeze({
     }),
     read: Object.freeze({
       enabled: false,
+      layout: 'legacy',
       highlight: true,
       lineNumbers: true,
       previewLines: 12,
@@ -112,13 +121,19 @@ function hasUnknownKeys(value: Record_, allowed: readonly string[]): boolean {
   return Object.keys(value).some((key) => !allowed.includes(key));
 }
 
-function parseCommon(value: unknown, allowed: readonly string[]): { enabled: boolean } | undefined {
-  if (!isRecord(value) || hasUnknownKeys(value, ['enabled', ...allowed])) return undefined;
-  const enabled = readBoolean(value.enabled, false);
-  return enabled === undefined ? undefined : { enabled };
+function readLayout(value: unknown, fallback: LayoutMode): LayoutMode | undefined {
+  if (value === undefined) return fallback;
+  return value === 'legacy' || value === 'omp' ? value : undefined;
 }
 
-function parseEditTool(value: unknown): { enabled: boolean } | undefined {
+function parseCommon(value: unknown, allowed: readonly string[]): { enabled: boolean; layout: LayoutMode } | undefined {
+  if (!isRecord(value) || hasUnknownKeys(value, ['enabled', 'layout', ...allowed])) return undefined;
+  const enabled = readBoolean(value.enabled, false);
+  const layout = readLayout(value.layout, 'legacy');
+  return enabled === undefined || layout === undefined ? undefined : { enabled, layout };
+}
+
+function parseEditTool(value: unknown): { enabled: boolean; layout: LayoutMode } | undefined {
   return parseCommon(value, []);
 }
 
@@ -143,6 +158,7 @@ function parseBashTool(value: unknown): BashConfig | undefined {
   if (Object.values(values).some((item) => item === undefined)) return undefined;
   return {
     enabled: common.enabled,
+    layout: common.layout,
     command: { highlight: values.commandHighlight as boolean, previewRows: values.commandRows as number },
     output: {
       previewRows: values.outputRows as number,
@@ -169,6 +185,7 @@ function parseWriteTool(value: unknown): WriteConfig | undefined {
   if (Object.values(values).some((item) => item === undefined)) return undefined;
   return {
     enabled: common.enabled,
+    layout: common.layout,
     highlight: values.highlight as boolean,
     lineNumbers: values.lineNumbers as boolean,
     previewLines: values.previewLines as number,
@@ -191,6 +208,7 @@ function parseReadTool(value: unknown): ReadConfig | undefined {
   if (Object.values(values).some((item) => item === undefined)) return undefined;
   return {
     enabled: common.enabled,
+    layout: common.layout,
     highlight: values.highlight as boolean,
     lineNumbers: values.lineNumbers as boolean,
     previewLines: values.previewLines as number,

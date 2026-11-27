@@ -1,4 +1,34 @@
 {
+  "id": "G0-Slot/bash/final-partial",
+  "status": "pending",
+  "baseline_commits": [
+    "da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc"
+  ],
+  "candidate_commits": [],
+  "versions": {
+    "pi": "1.6.0",
+    "renderer_shell": "self"
+  },
+  "commands": [
+    "python3 tests/pty/layout-slot.py"
+  ],
+  "fixtures": [
+    "faux provider",
+    "bash printf first; sleep; printf second"
+  ],
+  "assertions": [
+    "call callback precedes result callback",
+    "same-frame width match",
+    "preflight failure keeps call visible"
+  ],
+  "artifacts": [],
+  "reviewer": null,
+  "remaining_risks": [
+    "resize",
+    "media",
+    "历史 replay",
+    "W=1/2/40/80 与 pad=0/1/3 矩阵"
+  ],
   "candidate": "A-pending-review",
   "host": "Pi 1.6.0",
   "renderer_shell": "self",
@@ -309,7 +339,7 @@
       "executionStarted": true,
       "expanded": false,
       "isError": false,
-      "durationMs": 513,
+      "durationMs": 510,
       "outputPad": 1,
       "content": "[{\"type\":\"text\",\"text\":\"first\\nsecond\\n\"}]"
     },
@@ -329,5 +359,7 @@
     }
   ],
   "screen_has_result": true,
-  "screen_has_fallback": false
+  "screen_has_fallback": false,
+  "screen_has_call": false,
+  "screen_note": "捕获为 raw PTY 累积输出；不能据此证明最终屏幕不含 call，隐藏由 render 事件证明"
 }
