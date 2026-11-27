@@ -1,0 +1,92 @@
+# OMP 布局对齐 — 兼容性与基线（L0）
+
+- 日期：2026-11-27
+- 对应计划：`docs/omp-layout-alignment-plan.md`（同步自 dotfiles `docs/pi-ui/pi-tool-ui-omp-layout-alignment-plan-v1.0.md`）
+- 状态：L0-Base 静态与本地构建证据已记录；G0-Slot 与真实 PTY 证据待补，未通过任何产品门禁。
+
+## 1. 版本锁定
+
+| 项目 | 实测值 | 证据 |
+|---|---|---|
+| pi-tool-ui commit | `da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc`（main，1.1.1） | `git rev-parse HEAD` |
+| pi-ui commit | `b8e97e5328fb3f0a1adb9bfb0e4f5da40dda6168`（develop，0.8.1） | `git -C ../pi-ui rev-parse HEAD` |
+| pi-tool-ui 依赖 pi-ui | `0.8.1`，registry tarball | `package-lock.json`：`sha512-8HTFFj1zP3c/xohH6RuWVyFD1QzOIdkq+TVFG1UoUq7I1qpgn9CsAXA394LsdrSF3mCA44Pqjj2lfQTD5P6aAQ==` |
+| Pi CLI | `1.6.0` | `pi --version` |
+| pi-coding-agent peer | `1.6.0` | `package.json` |
+| pi-tui peer | `^1.6.0`，实装 `1.6.0` | `node_modules/@earendil-works/pi-tui/package.json` |
+| Node | `v25.9.0` | `node --version` |
+| pnpm | `11.17.0` | `pnpm --version` |
+| Bun | `1.3.14` | `bun --version` |
+| OS / 架构 | Darwin `26.7.3` / `arm64` | `sw_vers`、`uname -m` |
+| OMP 参考 | 本地 `oh-my-pi`，固定 commit `1263bcd83293946b445e0561fc49a464366f0ead` | 计划 §1.1 |
+
+## 2. 基线文件 SHA-256
+
+### pi-ui（0.8.1）
+
+| 文件 | SHA-256 |
+|---|---|
+| `src/components/panel.ts` | `ff541038927fe20214c682ec5c4ddc27250a2897cc1ab8d34e89eae20d6317a6` |
+| `src/components/tool-card.ts` | `94d15354dcf912d39d1f609e454532ca6978d9e6c06f3aa7a762450238df14ed` |
+| `src/views/bash.ts` | `f8cee6e0bc0c1f2d972f134fe3b2b8270c0ec6782b5a0c5cba79aa7a37c2da88` |
+| `src/views/read.ts` | `0093bb928b469382dd386c437b4ba396e71103130c9f3749be93d1e38e701636` |
+| `src/views/write.ts` | `7c698ef037378161ffd74a061657c434dae3359b5540249583f8be4a672ae5c9` |
+| `src/views/edit.ts` | `20a01f19d5bfc255beb2097ed4e069739af90bfb03159042f08e30f1b14543bb` |
+| `src/core/layout.ts` | `327903f5cc9ac4ecc91bc50c9a5618e114aead06d239b1817aa5e3ce3de3f408` |
+| `src/core/ansi.ts` | `ecc6be970725c64236efebdd2354b59ec09131b1c58881bd625c33d0aa59ba53` |
+
+### pi-tool-ui（1.1.1）
+
+| 文件 | SHA-256 |
+|---|---|
+| `src/index.ts` | `0e12f018fe5d5b0c9d11e5c87f0a55beceff56b8e0f62b88603a269459cc303a` |
+| `src/config.ts` | `77be7fb16b13eb94bc9a1fbe52139e5c90cc41b0f567b73cb74f100d3324bbad` |
+| `src/integration/resolver.ts` | `b04751d38d3a3d2b888779d38ea119c8a0130b4f3275acf8104226ab3e2185ed` |
+| `src/renderers/bash.ts` | `0ed4e8a670a3659ccc4c01e55aba97ca782cc3b81c37a62bd1c8c36394e48394` |
+| `src/renderers/read.ts` | `35b95a9b015aef31612a35a2a6e503be85eaed558e5b5dc96978b4898b1716bd` |
+| `src/renderers/write.ts` | `1b0ee82c9c88f1839247dfbffa85acc87dac08a98a1f58b0ec9d70a6992e3f7a` |
+| `src/renderers/diff.ts` | `4f0b0c649e11acfedc55f401bde602d5a6a730c1ed783246aa4bded559ed961b` |
+| `src/adapters/bash.ts` | `b3184c80dde876718449a1754e106974c6ba12182d7be3a61f08fd8c14290373` |
+
+## 3. L0-02 基线复跑（2026-11-27）
+
+| 仓库 | 命令 | 结果 |
+|---|---|---|
+| pi-tool-ui | `npm run typecheck` | 通过 |
+| pi-tool-ui | `npm run lint` | 通过 |
+| pi-tool-ui | `npm test` | 11 文件 / 60 用例通过 |
+| pi-tool-ui | `npm run build` | 通过（提交前复跑） |
+| pi-ui | `pnpm test` | 24 文件 / 171 用例通过 |
+| pi-ui | `pnpm build` | 通过 |
+| pi-ui | `pnpm typecheck` | 基线时失败于 `tests/unit/read-view.test.ts:76` 的 `exactOptionalPropertyTypes`；已按不降低断言的方式修复（移除显式 `undefined` 属性） |
+
+结论：旧测试数量满足计划下限（pi-tool-ui 60 项），无删除或 skip；基线可复跑。
+
+## 4. 静态审计对账（F01–F17）
+
+计划 §1.2 的源码事实与本地 1.1.1 / 0.8.1 一致，未发现版本差异需要重审。逐项处理状态：
+
+| ID | 状态 | 说明 |
+|---|---|---|
+| F01 | 已核对 | 依赖与 peer 见 §1 |
+| F02 | 已核对 | `Panel`、`ToolCard`、四个 View 均存在 |
+| F03 | 待实现 | L1 增加 frame 能力 |
+| F04 | 待实现 | L2 接通 Bash 命令/高亮/缓存 |
+| F05 | 待实现 | L3 标题与缓存 |
+| F06/F07 | 待实现 | L3 call 可见性 |
+| F08/F09 | 待实现 | L4 resolver allowlist 与 final 去重 |
+| F10 | 待探针 | G0-Slot |
+| F11/F12 | 待探针 | L0-06/L0-07 |
+| F13/F14/F15/F16 | 已知 | 在对应任务中按计划约束处理 |
+| F17 | 待采集 | L0-10 OMP 参考 |
+
+## 5. 门禁状态
+
+| Gate | 状态 | 阻塞/依据 |
+|---|---|---|
+| G0-Base | 部分（本地构建/静态） | L0-03/09/10 证据待补 |
+| G0-Slot(Bash/Read/Write/Edit) | pending | 需真实 Pi PTY 探针（L0-04..07） |
+| G1-Shared | pending | L1 实施中 |
+| G2–G6 | pending | 依赖前置门禁 |
+
+未测项一律保持 pending，不以静态推断代替真实宿主验证。
