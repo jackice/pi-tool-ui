@@ -75,4 +75,23 @@ describe('Read/Write omp pair visibility', () => {
     expect(call.render(40)).toEqual([]);
     expect(gate.render(40).join('\n')).toContain('Write');
   });
+
+  test('Read omp keeps the Hashline path in the frame header', () => {
+    const config = structuredClone(DEFAULT_CONFIG);
+    Object.assign(config.tools.read, { enabled: true, layout: 'omp' });
+    const patch = createReadFactory(() => config, readDeps as never)({ renderResult: () => undefined });
+    const ctx = { state: {}, args: { path: '/repo/article.html' }, toolCallId: 'x', isError: false };
+    const gate = patch.renderResult!(
+      { content: [{ type: 'text', text: '[/repo/article.html#5CD2]\n39:<p>hello</p>' }], details: {} },
+      { isPartial: false, expanded: false },
+      plain,
+      ctx,
+    ) as { render: (w: number) => string[] };
+    const top = gate.render(80)[0] ?? '';
+    expect(top).toContain('Read');
+    expect(top).toContain('/repo/article.html');
+  });
+
 });
+
+  

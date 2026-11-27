@@ -92,7 +92,7 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           previewLines: read.previewLines,
           maxPreviewRows: read.maxPreviewRows,
           lineNumbers: read.lineNumbers,
-          showPath: model.source !== 'hashline',
+          showPath: read.layout === 'omp' ? true : model.source !== 'hashline',
           ...(read.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language) } : {}),
         };
         const view = new ReadView(fromPiTheme(theme), {

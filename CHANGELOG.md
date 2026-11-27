@@ -1,3 +1,7 @@
+# 1.2.3
+
+- Fix: omp Read keeps the Hashline source path in the frame header instead of only in the raw `[path#TAG]` body.
+
 # 1.2.2
 
 - Performance-only release: legacy paths return views directly, call patches are omp-only, and fallback components are created lazily.
