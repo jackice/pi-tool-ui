@@ -1,3 +1,9 @@
+# 1.2.2
+
+- Performance-only release: legacy paths return views directly, call patches are omp-only, and fallback components are created lazily.
+- G5 performance evidence: startup/RSS, component first/hot/resize, hot PTY latency, and 1000-view heap pass for legacy and omp.
+- No user-facing behavior changes.
+
 # 1.2.1
 
 - English README and release metadata for npm/GitHub consumers. No runtime changes.

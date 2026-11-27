@@ -10,7 +10,7 @@ Tool result cards for Pi. Native execution, permissions, and tool schemas are pr
 
 ## Known limitations
 
-- Dist-tags: `latest=1.1.1`; `1.2.1` is available on `next`. `0.1.0` is the legacy migration release.
+- Dist-tags: `latest=1.1.1`; `1.2.2` is available on `next`. `0.1.0` is the legacy migration release.
 - Approval Gate inherits R2/R3 (High/Open; see `pi-approval-gate/docs/security-review.md`). This package does not widen its scope.
 - The ANSI helpers in `pi-ui` are vendored from pi-tui 1.6.0; re-sync the oracle when upgrading pi-tui. The `approval` subpath still requires the host pi-tui.
 - T7-02 covers 20 cold starts/RSS and 100/1000/10000-line rendering. It does not cover 1000 partial updates or 1000 historical tool rows.
