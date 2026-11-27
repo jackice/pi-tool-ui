@@ -4,8 +4,8 @@
   "date": "2026-11-27",
   "dist_tags": {
     "pi-tool-ui": {
-      "latest": "1.2.2",
-      "next": "1.2.2"
+      "latest": "1.2.3",
+      "next": "1.2.3"
     },
     "pi-ui": {
       "latest": "0.4.2",
@@ -13,13 +13,14 @@
     }
   },
   "install": {
-    "command": "pi install npm:@jackice/pi-tool-ui@1.2.2 --no-approve",
-    "installed_version": "1.2.2",
-    "settings_package": "npm:@jackice/pi-tool-ui@1.2.2"
+    "command": "pi install npm:@jackice/pi-tool-ui@1.2.3 --no-approve",
+    "installed_version": "1.2.3",
+    "installed_pi_ui": "0.9.0",
+    "settings_package": "npm:@jackice/pi-tool-ui@1.2.3"
   },
   "settings": {
     "path": "~/.pi/agent/settings.json",
-    "backup": "~/.pi/agent/settings.json.bak-2026-11-27-omplayout",
+    "backup": "~/.pi/agent/settings.json.bak-2026-11-27-123",
     "toolUi": "enabled; bash/read/write/edit/hashline layout=omp"
   },
   "smoke": {
@@ -36,5 +37,11 @@
   "rollback": {
     "settings": "restore backup",
     "package": "pi install npm:@jackice/pi-tool-ui@1.1.1 --no-approve"
+  },
+  "hashline_read": {
+    "card_top": "╭─ Read · article.html",
+    "path_in_header": true,
+    "body_anchor_kept": true,
+    "source": "isolated agent with production 1.2.3 + hashline 0.1.2"
   }
 }
