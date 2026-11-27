@@ -87,7 +87,7 @@
 | G0-Base | 部分（本地构建/静态） | L0-03/09/10 证据待补 |
 | G0-Slot(Bash) | pending | `docs/evidence/slot-probe*.json`：call 先于 result、同帧同宽、preflight 失败保留可见 call；缺 resize/媒体/replay/Width-pad 矩阵、框架 update 标识，未过门禁 |
 | G0-Slot(Read/Write/Edit) | pending | `slot-probe-{read,write,edit}.json`：单一 final 回调下 call 先于 result、同帧同宽、隐藏 call 正常；流式/错误/媒体/回退/宽度矩阵仍待补 |
-| G1-Shared | pending | L1 组件完成并修复首轮 Review 问题；缺候选 tarball/性能基线与复审 |
+| G1-Shared | pending | L1 组件完成；候选 tarball 已在隔离目录导入验证，缺纯组件性能基线与独立复审 |
 | G2–G6 | pending | 依赖前置门禁 |
 
 未测项一律保持 pending，不以静态推断代替真实宿主验证。
@@ -139,3 +139,11 @@ PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
 ## 7. 配置 `layout`（L7 预置）
 
 `tools.{bash,read,write,edit,hashline}.layout` 已加入严格解析器：仅接受 `legacy`（缺省）与 `omp`；无效值关闭对应工具并给出一条诊断，不影响其他工具。renderer 接线依赖 pi-ui 候选包（当前 1.1.1 锁定 0.8.1，不含新 View 配置），将在 L6 候选 tarball 安装后启用。测试：`tests/unit/config.test.ts` 13 用例。
+
+## 8. L6-01 候选包预检（未发布）
+
+- `pnpm pack` 生成 `/tmp/pi-ui-pack/jackice-pi-ui-0.8.1.tgz`，SHA-256 `39ef427875cab914905f3b0c3f33561da766f554e818af4af1d1303996688984`。
+- 隔离目录 `pnpm add --offline` 安装该 tarball，`get-east-asian-width` 单运行时依赖；9 个 exports 全部可导入（安装 pi-tui peer 后）。
+- 实测 Bash/Read/Write/Edit omp 与 Panel frame 渲染通过。
+- peer 省略时 `./views/approval` 因导入 pi-tui 失败，属既有可选 peer 行为；Pi 运行时提供。
+- **阻断**：发布前需用户授权 bump 版本（候选 0.9.0）；pi-tool-ui 依赖与 renderer 接线必须在候选版本可用后进行，当前 `layout` 配置无产品效果。

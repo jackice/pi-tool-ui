@@ -12,5 +12,36 @@
     "dist/views/write.d.ts",
     "dist/views/edit.d.ts"
   ],
-  "published": false
+  "published": false,
+  "isolated_install": {
+    "dir": "/tmp/pi-ui-consumer",
+    "command": "pnpm add --offline /tmp/pi-ui-pack/jackice-pi-ui-0.8.1.tgz && pnpm add --offline @earendil-works/pi-tui@1.6.0",
+    "installed_version": "0.8.1",
+    "runtime_dependencies": {
+      "get-east-asian-width": "1.6.0"
+    },
+    "peer_optional": {
+      "@earendil-works/pi-tui": "^1.6.0"
+    },
+    "exports_imported": [
+      ".",
+      "./diff",
+      "./views/edit",
+      "./views/todo",
+      "./views/approval",
+      "./views/bash",
+      "./views/write",
+      "./views/read",
+      "./core/theme"
+    ],
+    "render_checks": [
+      "Bash omp 无默认标题/Output 分隔/底部 ✓ · 2.8s",
+      "Read actualRange",
+      "Write lineCount",
+      "Edit +1 -1",
+      "Panel frame"
+    ],
+    "peer_omit_note": "peer 省略时 ./views/approval 无法解析 @earendil-works/pi-tui（既有行为）；其余 export 可导入。Pi 运行时提供该 peer。"
+  },
+  "blocked": "发布前需用户授权 bump 版本（候选 0.9.0）并发布；pi-tool-ui 依赖与 renderer layout/highlighter 接线需在候选版本可用后进行。"
 }
