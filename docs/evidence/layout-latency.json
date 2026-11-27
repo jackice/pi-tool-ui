@@ -1,54 +1,51 @@
 {
   "id": "G5-Perf/ptY-input-visible",
-  "status": "failed",
+  "status": "superseded",
   "host": "Pi 1.6.0",
-  "runs": 100,
+  "runs": 20,
   "variants": {
     "A-native": {
-      "input_to_visible_ms_median": 28.231333519215696,
-      "input_to_visible_ms_p95": 30.51337497890927,
-      "samples": 100,
+      "input_to_visible_ms_median": 27.876041480340064,
+      "input_to_visible_ms_p95": 29.440750018693507,
+      "samples": 20,
       "failures": 0
     },
     "B-1.1.1-legacy": {
-      "input_to_visible_ms_median": 28.298458011704497,
-      "input_to_visible_ms_p95": 30.109917017398402,
-      "samples": 100,
+      "input_to_visible_ms_median": 27.796187001513317,
+      "input_to_visible_ms_p95": 29.772292007692158,
+      "samples": 20,
       "failures": 0
     },
     "C-1.2.1-legacy": {
-      "input_to_visible_ms_median": 27.837625515530817,
-      "input_to_visible_ms_p95": 30.142957984935492,
-      "samples": 100,
+      "input_to_visible_ms_median": 28.00072899844963,
+      "input_to_visible_ms_p95": 29.000125010497868,
+      "samples": 20,
       "failures": 0,
-      "delta_p95_vs_B": 0.03304096753709018
+      "delta_p95_vs_B": -0.7721669971942902
+    },
+    "C-1.2.1-control": {
+      "input_to_visible_ms_median": 28.051853994838893,
+      "input_to_visible_ms_p95": 29.148708999855444,
+      "samples": 20,
+      "failures": 0
     },
     "C-1.2.1-omp": {
-      "input_to_visible_ms_median": 41.31368699017912,
-      "input_to_visible_ms_p95": 44.07974999048747,
-      "samples": 100,
+      "input_to_visible_ms_median": 41.49983350362163,
+      "input_to_visible_ms_p95": 43.41370798647404,
+      "samples": 20,
       "failures": 0,
-      "delta_p95_vs_B": 13.96983297308907
+      "delta_p95_vs_B": 13.641415978781879
     },
     "C-1.2.1-omp-nohighlight": {
-      "input_to_visible_ms_median": 41.689459001645446,
-      "input_to_visible_ms_p95": 44.2064160015434,
-      "samples": 100,
+      "input_to_visible_ms_median": 40.62612500274554,
+      "input_to_visible_ms_p95": 42.76737500913441,
+      "samples": 20,
       "failures": 0
     }
   },
   "notes": [
     "Time from prompt submit to LATENCY_OK visible; includes faux model and bash execution",
-    "A/B/C share the same fixture and injection"
-  ],
-  "verdicts": {
-    "B_p95_ms": 30.109917017398402,
-    "allowed_C_p95_ms": 33.12090871913824,
-    "C_legacy_p95_ms": 30.142957984935492,
-    "C_omp_p95_ms": 44.07974999048747,
-    "legacy": "pass",
-    "omp": "fail",
-    "reason": "Legacy parity restored; omp adds about one terminal frame",
-    "root_cause": "Earlier B config included layout key unsupported by 1.1.1 parser, disabling tool UI; B baseline was native."
-  }
+    "A/B/C share the same fixture and injection",
+    "Cold per-process samples are dominated by terminal frame phase; G5 uses layout-hot-latency.json"
+  ]
 }

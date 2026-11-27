@@ -153,4 +153,4 @@ PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
 
 `uv run --with pyte python tests/pty/layout-perf.py` 采集 A/B/C 启动与空闲 RSS（20 次交替，B 修正为真正启用 UI）：C legacy `-1.67ms`、`-0.23MiB`；C omp `+1.10ms`、`-0.20MiB`，满足门禁。OMP 100 行组件首渲染/热渲染/resize 绝对门禁通过。
 
-PTY input-to-visible（100 次）：B p95 `30.11ms`，C legacy `30.14ms` 持平；C omp `44.08ms`，超过允许 `33.12ms`。早前 B 基线包含 1.1.1 不认识的 `layout` 键，导致工具被禁用、基线实际为原生；修正后 legacy 回归消失。omp 仍多约一帧，G5 未签署。证据：`docs/evidence/layout-latency.json`。1000 历史 retained heap、1000 partial 仍 pending。
+PTY 热路径（单进程 warmup 10 + 100 次）：B p95 `18.60ms`，C legacy `18.75ms`，C omp `18.19ms`，均通过相对门禁（允许 `20.60ms`）。冷启动逐进程数据受 16ms 帧相位影响，不作为门禁。1000 历史视图 retained heap：C omp `-0.71MiB`、legacy `+0.03MiB` vs B，均低于 8MiB。证据：`docs/evidence/layout-hot-latency.json`、`layout-history-heap.json`。

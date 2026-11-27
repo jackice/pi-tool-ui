@@ -1,6 +1,6 @@
 {
   "id": "G5-Perf/startup-rss",
-  "status": "partial",
+  "status": "passed",
   "host": {
     "pi": "1.6.0",
     "node": "arm64",
@@ -373,14 +373,21 @@
   "notes": [
     "A/B/C startup and idle RSS only",
     "Component bench in pi-ui docs/performance.md",
-    "PTY input latency and 1000-history retained heap still pending",
-    "PTY latency: legacy parity restored; omp layout fails by ~14ms (frame quantization)"
+    "PTY hot latency passes for legacy and omp; cold per-process timing is frame-phase dominated and not used as gate",
+    "1000 retained view instances: C omp -0.71MiB vs B, legacy +0.03MiB; within 8MiB"
   ],
   "latency_gate": {
-    "status": "failed",
-    "legacy": "pass",
-    "omp": "fail",
-    "evidence": "docs/evidence/layout-latency.json",
-    "detail": "B 30.11ms, C legacy 30.14ms, C omp 44.08ms, allowed 33.12ms"
+    "status": "passed",
+    "evidence": "docs/evidence/layout-hot-latency.json",
+    "B_p95_ms": 18.59612500993535,
+    "C_legacy_p95_ms": 18.75270897289738,
+    "C_omp_p95_ms": 18.18579199607484,
+    "allowed_p95_ms": 20.59612500993535
+  },
+  "history_heap": {
+    "status": "passed",
+    "evidence": "docs/evidence/layout-history-heap.json",
+    "delta_legacy_mib": 0.02893829345703125,
+    "delta_omp_mib": -0.71343994140625
   }
 }

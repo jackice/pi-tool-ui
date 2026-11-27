@@ -1,0 +1,13 @@
+{
+  "id": "G5-Perf/history-heap",
+  "status": "passed",
+  "views": 1000,
+  "B_piui_0.8.1_heap_mib": 3.3351593017578125,
+  "C_piui_0.9.0_legacy_heap_mib": 3.3640975952148438,
+  "C_piui_0.9.0_omp_heap_mib": 2.6217193603515625,
+  "delta_C_legacy_vs_B_mib": 0.02893829345703125,
+  "delta_C_omp_vs_B_mib": -0.71343994140625,
+  "gate_mib": 8,
+  "verdict": "pass",
+  "command": "node --expose-gc tests/pty/layout-history-heap.mjs <pi-ui-root> <legacy|omp>"
+}
