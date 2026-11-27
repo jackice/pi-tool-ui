@@ -1,0 +1,366 @@
+{
+  "id": "G0-Slot/bash/default-shell",
+  "status": "pending",
+  "baseline_commits": [
+    "da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc"
+  ],
+  "candidate_commits": [],
+  "versions": {
+    "pi": "1.6.0",
+    "renderer_shell": "default",
+    "cols": 40
+  },
+  "commands": [
+    "python3 tests/pty/layout-slot.py (PI_SLOT_COLS=40 PI_SLOT_SHELL=default)"
+  ],
+  "fixtures": [
+    "faux provider",
+    "bash printf first; sleep; printf second"
+  ],
+  "assertions": [
+    "call callback precedes result callback",
+    "same-frame width match",
+    "preflight failure keeps call visible"
+  ],
+  "artifacts": [],
+  "reviewer": null,
+  "remaining_risks": [
+    "resize",
+    "media",
+    "历史 replay",
+    "W=1/2/40/80 与 pad=0/1/3 矩阵"
+  ],
+  "candidate": "A-pending-review",
+  "host": "Pi 1.6.0",
+  "renderer_shell": "default",
+  "paired_result_callbacks": 5,
+  "frames": 3,
+  "widths": [
+    38
+  ],
+  "output_pad": [
+    1
+  ],
+  "call_rendered_before_result": true,
+  "call_hidden_after_result": true,
+  "no_visible_call_after_final": true,
+  "events": [
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "instance": 1,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 1,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "undefined"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "instance": 2,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 1,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "instance": 3,
+      "argsComplete": true,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 1,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "instance": 4,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 1,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "instance": 5,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 1,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-result",
+      "frame": 1,
+      "instance": 1,
+      "isPartial": true,
+      "argsComplete": true,
+      "executionStarted": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "content": "[]"
+    },
+    {
+      "event": "callback-call",
+      "frame": 2,
+      "instance": 6,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 2,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-result",
+      "frame": 2,
+      "instance": 2,
+      "isPartial": true,
+      "argsComplete": true,
+      "executionStarted": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "content": "[]"
+    },
+    {
+      "event": "render-call",
+      "frame": 2,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 1
+    },
+    {
+      "event": "render-result",
+      "frame": 2,
+      "width": 38,
+      "resultRenders": 1,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "callback-call",
+      "frame": 3,
+      "instance": 7,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 3,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-result",
+      "frame": 3,
+      "instance": 3,
+      "isPartial": true,
+      "argsComplete": true,
+      "executionStarted": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "content": "[{\"type\":\"text\",\"text\":\"first\\n\"}]"
+    },
+    {
+      "event": "render-call",
+      "frame": 3,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 2
+    },
+    {
+      "event": "render-result",
+      "frame": 3,
+      "width": 38,
+      "resultRenders": 2,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "render-call",
+      "frame": 3,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 3
+    },
+    {
+      "event": "render-result",
+      "frame": 3,
+      "width": 38,
+      "resultRenders": 3,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "render-call",
+      "frame": 3,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 4
+    },
+    {
+      "event": "render-result",
+      "frame": 3,
+      "width": 38,
+      "resultRenders": 4,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "render-call",
+      "frame": 3,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 5
+    },
+    {
+      "event": "render-result",
+      "frame": 3,
+      "width": 38,
+      "resultRenders": 5,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "render-call",
+      "frame": 3,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 6
+    },
+    {
+      "event": "render-result",
+      "frame": 3,
+      "width": 38,
+      "resultRenders": 6,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "render-call",
+      "frame": 3,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 7
+    },
+    {
+      "event": "render-result",
+      "frame": 3,
+      "width": 38,
+      "resultRenders": 7,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "render-call",
+      "frame": 3,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 8
+    },
+    {
+      "event": "render-result",
+      "frame": 3,
+      "width": 38,
+      "resultRenders": 8,
+      "callHiddenBeforeResult": true
+    },
+    {
+      "event": "callback-call",
+      "frame": 4,
+      "instance": 8,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 4,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-result",
+      "frame": 4,
+      "instance": 4,
+      "isPartial": true,
+      "argsComplete": true,
+      "executionStarted": true,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "content": "[{\"type\":\"text\",\"text\":\"first\\nsecond\\n\"}]"
+    },
+    {
+      "event": "callback-call",
+      "frame": 5,
+      "instance": 9,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false,
+      "outputPad": 1,
+      "stateId": 5,
+      "args": "{\"command\":\"printf 'first\\\\n'; sleep 0.5; printf 'second\\\\n'\"}",
+      "lastComponent": "object"
+    },
+    {
+      "event": "callback-result",
+      "frame": 5,
+      "instance": 5,
+      "isPartial": false,
+      "argsComplete": true,
+      "executionStarted": true,
+      "expanded": false,
+      "isError": false,
+      "durationMs": 513,
+      "outputPad": 1,
+      "content": "[{\"type\":\"text\",\"text\":\"first\\nsecond\\n\"}]"
+    },
+    {
+      "event": "render-call",
+      "frame": 5,
+      "width": 38,
+      "hidden": true,
+      "callRenders": 9
+    },
+    {
+      "event": "render-result",
+      "frame": 5,
+      "width": 38,
+      "resultRenders": 9,
+      "callHiddenBeforeResult": true
+    }
+  ],
+  "screen_has_result": true,
+  "screen_has_fallback": false,
+  "screen_has_call": false,
+  "screen_note": "捕获为 raw PTY 累积输出；不能据此证明最终屏幕不含 call，隐藏由 render 事件证明"
+}

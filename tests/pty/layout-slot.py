@@ -20,6 +20,7 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
     log = root / 'events.jsonl'
     fail = os.environ.get('PI_SLOT_FAIL') == '1'
     shell = os.environ.get('PI_SLOT_SHELL', 'self')
+    cols = int(os.environ.get('PI_SLOT_COLS', '100'))
     env = dict(PATH=os.environ['PATH'], HOME=str(root), TERM='xterm-256color', PI_TELEMETRY='0',
                PI_CODING_AGENT_DIR=str(agent), PI_TOOL_UI_PROBE_LOG=str(log))
     if fail:
@@ -27,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
     env['PI_SLOT_SHELL'] = shell
     screen = capture_tui([pi, '--offline', '--no-approve', '--no-mcp', '-nc', '--no-session',
                           '-e', str(probe), '--model', 'tool-ui-layout-probe/local', '--tools', 'bash', 'Run the local bash'],
-                         env, root, b'LAYOUT_SLOT_DONE', b'LAYOUT_SLOT_DONE', rows=40, cols=100)
+                         env, root, b'LAYOUT_SLOT_DONE', b'LAYOUT_SLOT_DONE', rows=40, cols=cols)
     events = [json.loads(line) for line in log.read_text().splitlines() if line.strip()]
     callbacks = [item for item in events if item['event'].startswith('callback-')]
     renders = [item for item in events if item['event'].startswith('render-')]
@@ -80,14 +81,16 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
         assert not visible_calls, visible_calls
         assert b'OMPSLOT_RESULT' in screen, screen[-2000:]
 
-    evidence = repo / ('docs/evidence/slot-probe-fail.json' if fail else 'docs/evidence/slot-probe.json' if shell == 'self' else 'docs/evidence/slot-probe-default-shell.json')
+    base = 'slot-probe-fail' if fail else 'slot-probe' if shell == 'self' else 'slot-probe-default-shell'
+    suffix = '' if cols == 100 else f'-{cols}'
+    evidence = repo / f'docs/evidence/{base}{suffix}.json'
     evidence.write_text(json.dumps({
         'id': 'G0-Slot/bash/' + ('preflight-fail' if fail else 'final-partial' if shell == 'self' else 'default-shell'),
         'status': 'pending',
         'baseline_commits': ['da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc'],
         'candidate_commits': [],
-        'versions': {'pi': '1.6.0', 'renderer_shell': shell},
-        'commands': ['python3 tests/pty/layout-slot.py' + (' (PI_SLOT_FAIL=1)' if fail else ' (PI_SLOT_SHELL=default)' if shell == 'default' else '')],
+        'versions': {'pi': '1.6.0', 'renderer_shell': shell, 'cols': cols},
+        'commands': [f'python3 tests/pty/layout-slot.py (PI_SLOT_COLS={cols}' + (' PI_SLOT_FAIL=1)' if fail else ' PI_SLOT_SHELL=default)' if shell == 'default' else ')')],
         'fixtures': ['faux provider', 'bash printf first; sleep; printf second'],
         'assertions': ['call callback precedes result callback', 'same-frame width match', 'preflight failure keeps call visible'],
         'artifacts': [],

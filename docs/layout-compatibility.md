@@ -108,12 +108,12 @@ PI_SLOT_SHELL=default uv run tests/pty/layout-slot.py
 | 观测 | 结果 |
 |---|---|
 | 同一探针 epoch/生命周期内 `renderCall` 先于 `renderResult` | 是；5 组 partial/final 全部先 call 后 result。未记录宿主 updateDisplay id，不能证明同一 updateDisplay |
-| 每帧 call/result 宽度一致 | 是；self shell 100，default shell 98 |
+| 每帧 call/result 宽度一致 | 是；self shell 40/80/100，default shell 38/78/98 |
 | 初始 args 流 / executionStarted 无 result | 多次 call callback，未提前渲染 result；无虚假成功 |
 | result 提交后 call 隐藏 | 是；call 仍被宿主 render，但返回零行，内容准备发生在 result preflight |
 | preflight 失败 | call 保持可见，result gate 输出安全回退，屏幕同时含 `OMPSLOT_CALL` 与 `OMPSLOT_FALLBACK` |
 | final 后可见 call | 无（正常路径） |
-| default shell 宽度 | 终端 100 → 子组件 98，`outputPad=1`；`W_eff=W` 已由 Box 扣减 |
+| default shell 宽度 | 终端 40/80/100 → 子组件 38/78/98，`outputPad=1`；`W_eff=W` 已由 Box 扣减 |
 | 新增 timer/轮询 | 未观测到自定义 timer；原生 partial 生命周期仍由宿主管理 |
 
 ### Read/Write/Edit 最小探针
@@ -148,3 +148,7 @@ PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
 - peer 省略时 `./views/approval` 因导入 pi-tui 失败，属既有可选 peer 行为；Pi 运行时提供。
 - **renderer 接线**：`src/index.ts`、`renderers/{bash,read,write,diff}.ts` 已传递 `layout`，Bash 在 omp 下启用命令显示与注入高亮。该改动在 0.8.1 上类型检查与 62 个旧测试通过（额外字段被忽略，无行为变化）；在候选 tarball 上额外验证 Bash/Read/Write omp 渲染（`l6-wiring.test.ts`）。
 - **阻断**：发布前需用户授权 bump 版本（候选 0.9.0）并发布；在此之前 `layout: "omp"` 对生产无效。
+
+## 9. G5 性能预检（partial）
+
+`uv run --with pyte python tests/pty/layout-perf.py` 采集 A/B/C 启动与空闲 RSS（20 次交替）：C legacy 相对 B `+3.25ms`、`-0.06MiB`；C omp 相对 B `-4.28ms`、`-0.34MiB`，满足相对与绝对门禁。OMP 100 行组件首渲染/热渲染/resize p95 均低于绝对阈值。原始数据见 `docs/evidence/layout-performance.json`。PTY 输入可见延迟、1000 历史 retained heap、1000 partial 更新仍 pending，因此 G5 未签署。
