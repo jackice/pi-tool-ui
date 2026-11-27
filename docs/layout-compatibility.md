@@ -85,8 +85,53 @@
 | Gate | 状态 | 阻塞/依据 |
 |---|---|---|
 | G0-Base | 部分（本地构建/静态） | L0-03/09/10 证据待补 |
-| G0-Slot(Bash/Read/Write/Edit) | pending | 需真实 Pi PTY 探针（L0-04..07） |
+| G0-Slot(Bash) | 部分通过（本地 PTY） | `docs/evidence/slot-probe*.json`：call 先于 result、同帧同宽、preflight 失败保留可见 call；resize/媒体/默认 shell 全面矩阵仍待补 |
+| G0-Slot(Read/Write/Edit) | 部分通过（本地 PTY 最小探针） | `slot-probe-{read,write,edit}.json`：单一 final 回调下 call 先于 result、同帧同宽、隐藏 call 正常；流式/错误/媒体/回退矩阵仍待补 |
 | G1-Shared | pending | L1 实施中 |
 | G2–G6 | pending | 依赖前置门禁 |
 
 未测项一律保持 pending，不以静态推断代替真实宿主验证。
+
+## 6. L0-04/05/06 双 slot 探针（Bash，2026-11-27）
+
+命令：
+
+```bash
+cd pi-tool-ui
+uv run tests/pty/layout-slot.py
+PI_SLOT_FAIL=1 uv run tests/pty/layout-slot.py
+PI_SLOT_SHELL=default uv run tests/pty/layout-slot.py
+```
+
+证据：`docs/evidence/slot-probe.json`、`slot-probe-fail.json`、`slot-probe-default-shell.json`。使用 Pi 1.6.0 + faux provider，真实 bash 执行 `printf first; sleep 0.5; printf second`，renderer 只做日志与最小组件。
+
+| 观测 | 结果 |
+|---|---|
+| 同一 updateDisplay 内 `renderCall` 先于 `renderResult` | 是；5 组 partial/final 全部先 call 后 result |
+| 每帧 call/result 宽度一致 | 是；self shell 100，default shell 98 |
+| 初始 args 流 / executionStarted 无 result | 多次 call callback，未提前渲染 result；无虚假成功 |
+| result 提交后 call 隐藏 | 是；call 仍被宿主 render，但返回零行，内容准备发生在 result preflight |
+| preflight 失败 | call 保持可见，result gate 输出安全回退，屏幕同时含 `OMPSLOT_CALL` 与 `OMPSLOT_FALLBACK` |
+| final 后可见 call | 无（正常路径） |
+| default shell 宽度 | 终端 100 → 子组件 98，`outputPad=1`；`W_eff=W` 已由 Box 扣减 |
+| 新增 timer/轮询 | 未观测到自定义 timer；原生 partial 生命周期仍由宿主管理 |
+
+### Read/Write/Edit 最小探针
+
+命令：
+
+```bash
+PI_SLOT_TOOL=read  uv run tests/pty/layout-slot-tools.py
+PI_SLOT_TOOL=write uv run tests/pty/layout-slot-tools.py
+PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
+```
+
+证据：`docs/evidence/slot-probe-read.json`、`slot-probe-write.json`、`slot-probe-edit.json`。
+
+| 工具 | call callback | result callback | 配对 | 宽度 | 结论 |
+|---|---:|---:|---:|---:|---|
+| read | 7 | 1（final） | 1 | 100 | call 先于 result；result 后 call 隐藏 |
+| write | 7 | 1（final） | 1 | 100 | 同上；参数流阶段无结果渲染 |
+| edit | 7 | 1（final） | 1 | 100 | 同上；原生 edit 执行一次 |
+
+未覆盖并保持 pending：resize 中途重排、媒体/未知结果、Read 图片/无 result 空窗、Write 参数流结束到 final 的可见性、Edit 失败/未知 patch 回退、历史 replay、审批等待期间的同帧表现。上述结果只解除“同帧同宽 preflight 可行性”，不等于 G2/G3/G4 通过。

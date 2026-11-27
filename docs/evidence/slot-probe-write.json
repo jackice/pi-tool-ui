@@ -1,0 +1,108 @@
+{
+  "candidate": "A-tool-probe",
+  "host": "Pi 1.6.0",
+  "tool": "write",
+  "renderer_shell": "self",
+  "paired_result_callbacks": 1,
+  "frames": 1,
+  "widths": [
+    100
+  ],
+  "output_pad": [
+    1
+  ],
+  "call_rendered_before_result": true,
+  "call_hidden_after_result": true,
+  "screen_has_result": true,
+  "events": [
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "outputPad": 1,
+      "args": "{\"path\":\"written.txt\",\"content\":\"hello\\nworld\\n\"}"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "outputPad": 1,
+      "args": "{\"path\":\"written.txt\",\"content\":\"hello\\nworld\\n\"}"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "argsComplete": true,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "outputPad": 1,
+      "args": "{\"path\":\"written.txt\",\"content\":\"hello\\nworld\\n\"}"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "outputPad": 1,
+      "args": "{\"path\":\"written.txt\",\"content\":\"hello\\nworld\\n\"}"
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "outputPad": 1,
+      "args": "{\"path\":\"written.txt\",\"content\":\"hello\\nworld\\n\"}"
+    },
+    {
+      "event": "render-call",
+      "frame": 1,
+      "width": 100,
+      "hidden": false,
+      "callRenders": 1
+    },
+    {
+      "event": "callback-call",
+      "frame": 1,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": false,
+      "expanded": false,
+      "outputPad": 1,
+      "args": "{\"path\":\"written.txt\",\"content\":\"hello\\nworld\\n\"}"
+    },
+    {
+      "event": "callback-result",
+      "frame": 1,
+      "isPartial": false,
+      "isError": false,
+      "durationMs": 18,
+      "content": "[{\"type\":\"text\",\"text\":\"Successfully wrote to written.txt\"}]"
+    },
+    {
+      "event": "render-call",
+      "frame": 1,
+      "width": 100,
+      "hidden": true,
+      "callRenders": 2
+    },
+    {
+      "event": "render-result",
+      "frame": 1,
+      "width": 100,
+      "resultRenders": 1,
+      "callHiddenBeforeResult": true
+    }
+  ]
+}
