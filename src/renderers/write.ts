@@ -6,6 +6,7 @@ import { adaptWrite } from '../adapters/write.js';
 import { DEFAULT_CONFIG, type ToolUiConfig } from '../config.js';
 import { loadPiUi } from '../integration/pi-ui-lazy.js';
 import type { RendererLike, RendererPatch } from '../integration/resolver.js';
+import { createPairCall, createPairResult, createPairState, resetPair, type PairRenderable, type PairState } from '../integration/slot-pair.js';
 
 interface ResultContext {
   state: Record<PropertyKey, unknown>;
@@ -17,6 +18,7 @@ interface ResultContext {
 
 const cacheKey = Symbol('pi-tool-ui-write');
 const callKey = Symbol('pi-tool-ui-write-call');
+const pairKey = Symbol('pi-tool-ui-write-pair');
 
 interface CachedCall {
   path: string;
@@ -39,6 +41,7 @@ interface Cached {
   config: string;
   themeKey: string;
   view: import('@jackice/pi-ui/views/write').WriteView;
+  gate: PairRenderable;
 }
 
 export function writeThemeRevision(theme: Theme): string {
@@ -70,15 +73,23 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
       const path = typeof record.path === 'string' ? record.path : undefined;
       const themeKey = theme.fg('text', 'x');
       const themeRevision = () => writeThemeRevision(theme);
-      if (context.argsComplete || !context.isPartial) {
+      const layout = getConfig().tools.write.layout;
+      const rawContent = typeof record.content === 'string' ? record.content : undefined;
+      if (layout !== 'omp' && (context.argsComplete || !context.isPartial)) {
         return new deps.Container();
       }
-      const rawContent = typeof record.content === 'string' ? record.content : undefined;
+      const pair = (context.state[pairKey] ??= createPairState()) as PairState;
+      if (layout === 'omp' && rawContent === undefined) {
+        const text = new deps.Text(`write ${path ?? ''}`.trim(), 0, 0);
+        return createPairCall(pair, text);
+      }
       const content = rawContent === undefined ? undefined : rawContent.replace(/\r\n/g, '\n');
       const write = getConfig().tools.write;
       const config = JSON.stringify(write);
       const cached = context.state[callKey] as CachedCall | undefined;
-      if (cached !== undefined && cached.path === (path ?? '') && cached.content === content && cached.config === config && cached.themeKey === themeKey) return cached.view;
+      if (cached !== undefined && cached.path === (path ?? '') && cached.content === content && cached.config === config && cached.themeKey === themeKey) {
+        return layout === 'omp' ? createPairCall(pair, cached.view) : cached.view;
+      }
       const lineCount = content === undefined || content.length === 0
         ? undefined
         : content.endsWith('\n') ? content.split('\n').length - 1 : content.split('\n').length;
@@ -104,7 +115,7 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
         config: callConfig,
       });
       context.state[callKey] = { path: path ?? '', content, config, themeKey, view };
-      return view;
+      return layout === 'omp' ? createPairCall(pair, view) : view;
     },
     renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
       try {
@@ -123,7 +134,7 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           && cached.args === context.args
           && cached.config === config
           && cached.themeKey === themeKey;
-        if (same) return cached.view;
+        if (same) return cached.gate;
         const model = adaptWrite({
           args: context.args,
           result: { content: result.content, details: result.details },
@@ -150,12 +161,17 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           expanded: options.expanded,
           config: resultConfig,
         });
+        const pair = (context.state[pairKey] ??= createPairState()) as PairState;
+        resetPair(pair, view);
+        const content = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n').slice(0, 10_000);
+        const fallback = new deps.Text(content.length === 0 ? 'Write result could not be rendered' : content, 0, 0);
+        const gate = createPairResult(pair, view, fallback);
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,
           isPartial: options.isPartial, isError: context.isError === true, argsComplete: context.argsComplete,
-          args: context.args, config, themeKey, view,
+          args: context.args, config, themeKey, view, gate,
         };
-        return view;
+        return gate;
       } catch {
         // 失败时回退原生 renderer。
       }

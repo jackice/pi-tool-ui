@@ -12,9 +12,9 @@ export type RendererFactory = (original: RendererLike) => RendererPatch;
 export type ToolRendererResolver = <T extends RendererLike | undefined>(name: string, next: () => T) => T;
 
 const allowed: Partial<Record<ToolName, readonly (keyof RendererLike)[]>> = {
-  edit: ['renderResult'],
-  hashline: ['renderShell', 'renderResult'],
-  bash: ['renderResult'],
+  edit: ['renderCall', 'renderResult'],
+  hashline: ['renderShell', 'renderCall', 'renderResult'],
+  bash: ['renderCall', 'renderResult'],
   write: ['renderCall', 'renderResult'],
   read: ['renderCall', 'renderResult'],
 };

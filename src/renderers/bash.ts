@@ -6,6 +6,7 @@ import { adaptBash } from '../adapters/bash.js';
 import { DEFAULT_CONFIG, type ToolUiConfig } from '../config.js';
 import { loadPiUi } from '../integration/pi-ui-lazy.js';
 import type { RendererLike, RendererPatch } from '../integration/resolver.js';
+import { createPairCall, createPairResult, createPairState, resetPair, type PairState } from '../integration/slot-pair.js';
 
 interface ResultContext {
   state: Record<PropertyKey, unknown>;
@@ -17,6 +18,7 @@ interface ResultContext {
 }
 
 const cacheKey = Symbol('pi-tool-ui-bash');
+const pairKey = Symbol('pi-tool-ui-bash-pair');
 
 interface Cached {
   content: unknown;
@@ -29,16 +31,29 @@ interface Cached {
   config: string;
   theme: Theme;
   view: import('@jackice/pi-ui/views/bash').BashView;
+  gate: ReturnType<typeof createPairResult>;
 }
 
 export interface BashDeps {
   highlightCode: (code: string, language?: string) => readonly string[];
+  Text: new (text: string, paddingX: number, paddingY: number) => { render(width: number): readonly string[]; invalidate?(): void };
 }
 
-export const defaultBashDeps: BashDeps = { highlightCode: () => [] };
+export const defaultBashDeps: BashDeps = {
+  highlightCode: () => [],
+  Text: class { constructor(public text: string) {} render() { return [this.text]; } } as never,
+};
 
 export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: BashDeps = defaultBashDeps): (original: RendererLike) => RendererPatch {
   return (original) => ({
+    renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown> }) {
+      const bash = getConfig().tools.bash;
+      if (bash.layout !== 'omp') return original.renderCall?.(args, theme, context);
+      const command = commandFrom(args);
+      const text = new deps.Text(command.length === 0 ? 'bash' : `$ ${command}`, 0, 0);
+      const pair = (context.state[pairKey] ??= createPairState()) as PairState;
+      return createPairCall(pair, text);
+    },
     renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
       try {
         const bash = getConfig().tools.bash;
@@ -54,7 +69,7 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           && cached.args === context.args
           && cached.config === config
           && cached.theme === theme;
-        if (same) return cached.view;
+        if (same) return cached.gate;
         const model = adaptBash({
           args: context.args,
           result: { content: result.content, details: result.details },
@@ -80,12 +95,17 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           showCommand: bash.layout === 'omp',
           config: viewConfig,
         });
+        const pair = (context.state[pairKey] ??= createPairState()) as PairState;
+        resetPair(pair, view);
+        const content = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n').slice(0, 10_000);
+        const fallback = new deps.Text(['$ ' + (commandFrom(context.args) || 'bash'), content].filter(Boolean).join('\n') || 'Bash result could not be rendered', 0, 0);
+        const gate = createPairResult(pair, view, fallback);
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,
           isPartial: options.isPartial, isError: context.isError === true, durationMs: context.durationMs,
-          args: context.args, config, theme, view,
+          args: context.args, config, theme, view, gate,
         };
-        return view;
+        return gate;
       } catch {
         // 适配或渲染失败时交还原生 renderer。
       }
@@ -93,6 +113,12 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
       return undefined;
     },
   } as RendererPatch);
+}
+
+function commandFrom(args: unknown): string {
+  if (typeof args !== 'object' || args === null) return '';
+  const command = (args as Record<string, unknown>).command;
+  return typeof command === 'string' ? command : '';
 }
 
 export const bashFactory = createBashFactory();

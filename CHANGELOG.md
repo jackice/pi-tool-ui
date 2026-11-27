@@ -1,3 +1,11 @@
+# 1.2.0
+
+- 新增 `toolUi.tools.{bash,read,write,edit,hashline}.layout`：缺省 `legacy`，可选 `omp`。
+- `omp`：Bash 无默认标题、命令/输出同框、底部状态；Read 路径/requested 或 actualRange 入顶边；Write 路径/final 行数入顶边；Edit 单文件路径/统计入顶边。
+- Bash/Read/Write/Edit 使用共享双 slot gate：result 准备成功后同帧隐藏 call；准备失败保留可见 call 与安全回退。
+- 依赖 `@jackice/pi-ui@0.9.0`。
+- 验证：72 单测；真实 Pi 1.6.0 PTY 覆盖 Bash/Edit/Read/Write omp 单卡片。
+
 # 1.1.1
 
 - Hashline Read 不再在卡片内重复路径；锚点原文已含路径。

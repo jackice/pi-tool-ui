@@ -138,7 +138,7 @@ PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
 
 ## 7. 配置 `layout`（L7 预置）
 
-`tools.{bash,read,write,edit,hashline}.layout` 已加入严格解析器：仅接受 `legacy`（缺省）与 `omp`；无效值关闭对应工具并给出一条诊断，不影响其他工具。renderer 接线依赖 pi-ui 候选包（当前 1.1.1 锁定 0.8.1，不含新 View 配置），将在 L6 候选 tarball 安装后启用。测试：`tests/unit/config.test.ts` 13 用例。
+`tools.{bash,read,write,edit,hashline}.layout` 已加入严格解析器：仅接受 `legacy`（缺省）与 `omp`；无效值关闭对应工具并给出一条诊断，不影响其他工具。renderer 已透传 `layout`，依赖 pi-ui 0.9.0。测试：`tests/unit/config.test.ts` 13 用例。
 
 ## 8. L6-01 候选包预检（未发布）
 

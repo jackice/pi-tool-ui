@@ -32,27 +32,27 @@ describe('renderer resolver', () => {
     expect(resolve('edit', () => undefined)).toBeUndefined();
   });
 
-  test('Edit 只替换 renderResult，保留 shell 与 call', () => {
+  test('Edit 允许替换 renderCall/renderResult，保留 shell', () => {
     const resolve = createResolver(() => config({ edit: { enabled: true, layout: 'legacy' } }), { edit: factory });
     const result = resolve('edit', () => original)!;
     expect(result.renderResult).not.toBe(original.renderResult);
-    expect(result.renderCall).toBe(original.renderCall);
+    expect(result.renderCall).not.toBe(original.renderCall);
     expect(result.renderShell).toBe('default');
   });
 
-  test('Hashline 允许替换 shell 与 renderResult', () => {
+  test('Hashline 允许替换 shell、renderCall 与 renderResult', () => {
     const resolve = createResolver(() => config({ hashline: { enabled: true, layout: 'legacy' } }), { hashline: factory });
     const result = resolve('hashline', () => original)!;
     expect(result.renderShell).toBe('self');
     expect(result.renderResult).not.toBe(original.renderResult);
-    expect(result.renderCall).toBe(original.renderCall);
+    expect(result.renderCall).not.toBe(original.renderCall);
   });
 
-  test('Bash 只替换 renderResult，保留 shell 与 call', () => {
+  test('Bash 允许替换 renderCall/renderResult，保留 shell', () => {
     const resolve = createResolver(() => config({ bash: { ...DEFAULT_CONFIG.tools.bash, enabled: true } }), { bash: factory });
     const result = resolve('bash', () => original)!;
     expect(result.renderResult).not.toBe(original.renderResult);
-    expect(result.renderCall).toBe(original.renderCall);
+    expect(result.renderCall).not.toBe(original.renderCall);
     expect(result.renderShell).toBe('default');
   });
 

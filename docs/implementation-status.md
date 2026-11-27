@@ -1,6 +1,18 @@
 # 实施状态
 
-当前批次：1.0.0 已发布到 `latest`；未改生产设置、未切换生产。基线与指纹见 [compatibility.md](compatibility.md)，门禁见文末。
+当前批次：1.2.0 候选（`next`，依赖 pi-ui 0.9.0）；1.0.0/1.1.1 仍在 `latest`。未改生产设置、未切换生产。基线与指纹见 [compatibility.md](compatibility.md)，门禁见文末。
+
+## 1.2.0 OMP 布局候选
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| `layout` 配置 | 完成 | 缺省 legacy；无效值关闭该工具；13 个配置测试 |
+| Bash omp | 组件+PTY 通过 | 无标题、命令一次、Output 分隔、footer；`tests/pty/bash-omp-pty.py` |
+| Edit omp | 组件+PTY 通过 | 单文件路径/统计一次；`tests/pty/edit-omp-pty.py` |
+| Read/Write omp | 组件+PTY 通过 | 路径一次、requested 范围、Write 行数；`tests/pty/read-write-omp-pty.py` |
+| 双 slot gate | 完成（Bash/Read/Write/Edit） | result preflight 成功才隐藏 call；失败保留 call + fallback；`slot-pair.ts` |
+| 性能门禁 | pending | 尚无 A/B/C raw samples；不宣称 G5 |
+| 生产切换 | 未执行 | 需用户批准；候选为 `next` |
 
 | ID | 状态 | 证据与缺口 |
 |---|---|---|

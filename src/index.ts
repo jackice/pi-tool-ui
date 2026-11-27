@@ -12,7 +12,7 @@ import { migrateSettingsFile, migrationReport } from './migration.js';
 
 const requireLocal = createRequire(import.meta.url);
 const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
-const bashDeps = { highlightCode };
+const bashDeps = { highlightCode, Text };
 
 function lazyViewFactory(path: string, exportName: string, config: () => ToolUiConfig, deps: object): RendererFactory {
   return (original: RendererLike) => {

@@ -86,3 +86,52 @@ describe('Bash renderer', () => {
     expect(value).toBe(sentinel);
   });
 });
+
+describe('Bash omp pair gate', () => {
+  const plain = { fg: (_token: string, text: string) => text, bold: (text: string) => text } as never;
+  class Text {
+    constructor(public text: string) {}
+    render(width: number) { return this.text.split('\n').map((line) => line.slice(0, Math.max(0, width))); }
+  }
+
+  function ompConfig() {
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.enabled = true;
+    Object.assign(config.tools.bash, { enabled: true, layout: 'omp' as const });
+    return config;
+  }
+
+  function setup() {
+    const factory = createBashFactory(() => ompConfig(), { highlightCode: () => [], Text: Text as never });
+    const sentinelCall = { kind: 'native-call' };
+    const patch = factory({ renderCall: () => sentinelCall, renderResult: () => undefined });
+    const ctx = context();
+    return { patch, ctx, sentinelCall };
+  }
+
+  test('call 在 result 前显示命令，result 准备成功后同帧隐藏', () => {
+    const { patch, ctx } = setup();
+    const call = patch.renderCall!({ command: 'pnpm test' }, plain, ctx) as { render: (w: number) => string[] };
+    expect(call.render(40).join('\n')).toContain('$ pnpm test');
+    const gate = patch.renderResult!(result, options, plain, ctx) as { render: (w: number) => string[] };
+    expect(call.render(40)).toEqual([]);
+    const text = gate.render(40).join('\n');
+    expect(text).not.toContain('Bash');
+    expect(text).toContain('$ pnpm test');
+    expect(text).toContain('ok');
+  });
+
+  test('相同结果复用同一 gate', () => {
+    const { patch, ctx } = setup();
+    const first = patch.renderResult!(result, options, plain, ctx);
+    const second = patch.renderResult!(result, options, plain, ctx);
+    expect(second).toBe(first);
+  });
+
+  test('legacy layout 交还原生 call', () => {
+    const factory = createBashFactory();
+    const sentinel = { kind: 'native-call' };
+    const patch = factory({ renderCall: () => sentinel, renderResult: () => undefined });
+    expect(patch.renderCall!({ command: 'x' }, plain, context())).toBe(sentinel);
+  });
+});
