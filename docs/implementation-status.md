@@ -11,7 +11,7 @@
 | Edit omp | 组件+PTY 通过 | 单文件路径/统计一次；`tests/pty/edit-omp-pty.py` |
 | Read/Write omp | 组件+PTY 通过 | 路径一次、requested 范围、Write 行数；`tests/pty/read-write-omp-pty.py` |
 | 双 slot gate | 完成（Bash/Read/Write/Edit） | result preflight 成功才隐藏 call；失败保留 call + fallback；`slot-pair.ts` |
-| 性能门禁 | failed | A/B/C 启动/RSS 与组件绝对门禁通过；PTY input-to-visible 相对门禁失败（C 28.76ms vs B 21.96ms，允许 24.16ms，`docs/evidence/layout-latency.json`）；G5 未签署 |
+| 性能门禁 | failed（仅 omp） | A/B/C 启动/RSS 与组件绝对门禁通过；PTY latency legacy 与 B 持平（29.36 vs 29.44ms），omp 43.65ms 超门禁（允许 31.44ms）；G5 未签署 |
 | 生产切换 | 未执行 | 需用户批准；候选为 `next` |
 
 | ID | 状态 | 证据与缺口 |

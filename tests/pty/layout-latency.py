@@ -66,7 +66,7 @@ def measure(root, variant):
                PI_TOOL_UI_PROBE_RENDER='0')
     process = subprocess.Popen([pi, '--offline', '--no-approve', '--no-mcp', '-nc', '--no-session',
                                 '-e', str(repo / 'tests/pty/bash-cases-provider.ts'),
-                                '--model', 'tool-ui-probe/local', '--tools', 'bash', 'Run'],
+                                '--model', 'tool-ui-probe/local', '--tools', 'bash'],
                                stdin=slave, stdout=slave, stderr=slave, cwd=work, env=env)
     os.close(slave)
     output = bytearray()
@@ -101,10 +101,13 @@ with tempfile.TemporaryDirectory(prefix='pi-layout-latency-') as directory:
     install(b_dir, [pack('@jackice/pi-tool-ui@1.1.1', packs), pack('@jackice/pi-ui@0.8.1', packs)])
     install(c_dir, [pack('@jackice/pi-tool-ui@1.2.1', packs), pack('@jackice/pi-ui@0.9.0', packs)])
     variants = [
-        {'name': 'A-native', 'package': None, 'layout': 'legacy'},
-        {'name': 'B-1.1.1-legacy', 'package': b_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'legacy'},
-        {'name': 'C-candidate-legacy', 'package': Path(os.environ['LAYOUT_C_PACKAGE']) if os.environ.get('LAYOUT_C_PACKAGE') else c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'legacy'},
-        {'name': 'C-candidate-omp', 'package': Path(os.environ['LAYOUT_C_PACKAGE']) if os.environ.get('LAYOUT_C_PACKAGE') else c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'omp'},
+        {'name': 'A-native', 'package': None, 'layout': None},
+        {'name': 'B-1.1.1-legacy', 'package': Path(os.environ['LAYOUT_B_PACKAGE']) if os.environ.get('LAYOUT_B_PACKAGE') else b_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': None},
+        {'name': 'C-1.2.1-legacy', 'package': Path(os.environ['LAYOUT_C_PACKAGE']) if os.environ.get('LAYOUT_C_PACKAGE') else c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': None},
+        {'name': 'C-1.2.1-omp', 'package': Path(os.environ['LAYOUT_C_PACKAGE']) if os.environ.get('LAYOUT_C_PACKAGE') else c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'omp'},
+        {'name': 'C-1.2.1-omp-nohighlight', 'package': Path(os.environ['LAYOUT_C_PACKAGE']) if os.environ.get('LAYOUT_C_PACKAGE') else c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'omp', 'highlight': False},
+        *([{'name': 'B-1.1.1-ui0.9', 'package': Path(os.environ['LAYOUT_B09_PACKAGE']), 'layout': None}] if os.environ.get('LAYOUT_B09_PACKAGE') else []),
+        *([{'name': 'C-1.2.1-ui0.8', 'package': Path(os.environ['LAYOUT_C08_PACKAGE']), 'layout': None}] if os.environ.get('LAYOUT_C08_PACKAGE') else []),
     ]
     samples = {variant['name']: [] for variant in variants}
     for index in range(runs):
@@ -125,7 +128,7 @@ with tempfile.TemporaryDirectory(prefix='pi-layout-latency-') as directory:
             'samples': len(values),
             'failures': runs - len(values),
         }
-    for name in ('C-candidate-legacy', 'C-candidate-omp'):
+    for name in ('C-1.2.1-legacy', 'C-1.2.1-omp'):
         report[name]['delta_p95_vs_B'] = report[name]['input_to_visible_ms_p95'] - report['B-1.1.1-legacy']['input_to_visible_ms_p95']
     evidence = repo / 'docs/evidence/layout-latency.json'
     evidence.write_text(json.dumps({

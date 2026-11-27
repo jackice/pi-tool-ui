@@ -43,7 +43,7 @@ export function createPairCall(pair: PairState, call: PairRenderable): PairRende
   };
 }
 
-export function createPairResult(pair: PairState, view: PairRenderable, fallback: PairRenderable): PairRenderable {
+export function createPairResult(pair: PairState, view: PairRenderable, fallback: PairRenderable | (() => PairRenderable)): PairRenderable {
   return {
     render(width: number) {
       const prepared = pair.prepared;
@@ -54,7 +54,8 @@ export function createPairResult(pair: PairState, view: PairRenderable, fallback
         pair.prepared = { width, rows };
         return rows;
       } catch {
-        return fallback.render(width);
+        const component = typeof fallback === 'function' ? fallback() : fallback;
+        return component.render(width);
       }
     },
     invalidate() {

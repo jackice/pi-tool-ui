@@ -44,9 +44,9 @@ def install(work, tarballs):
 
 def settings_for(variant):
     tools = {
-        'bash': {'enabled': True, 'layout': variant['layout']},
-        'write': {'enabled': True, 'layout': variant['layout']},
-        'read': {'enabled': True, 'layout': variant['layout']},
+        'bash': {'enabled': True, **({'layout': variant['layout']} if variant.get('layout') else {})},
+        'write': {'enabled': True, **({'layout': variant['layout']} if variant.get('layout') else {})},
+        'read': {'enabled': True, **({'layout': variant['layout']} if variant.get('layout') else {})},
     }
     return {
         'packages': [] if variant['package'] is None else [str(variant['package'])],
@@ -103,9 +103,9 @@ with tempfile.TemporaryDirectory(prefix='pi-layout-perf-') as directory:
     install(b_dir, [pack('@jackice/pi-tool-ui@1.1.1', packs), pack('@jackice/pi-ui@0.8.1', packs)])
     install(c_dir, [pack('@jackice/pi-tool-ui@1.2.1', packs), pack('@jackice/pi-ui@0.9.0', packs)])
     variants = [
-        {'name': 'A-native', 'package': None, 'layout': 'legacy'},
-        {'name': 'B-1.1.1-legacy', 'package': b_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'legacy'},
-        {'name': 'C-1.2.1-legacy', 'package': c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'legacy'},
+        {'name': 'A-native', 'package': None, 'layout': None},
+        {'name': 'B-1.1.1-legacy', 'package': b_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': None},
+        {'name': 'C-1.2.1-legacy', 'package': c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': None},
         {'name': 'C-1.2.1-omp', 'package': c_dir / 'node_modules/@jackice/pi-tool-ui', 'layout': 'omp'},
     ]
     samples = {variant['name']: [] for variant in variants}

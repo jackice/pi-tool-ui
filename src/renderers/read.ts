@@ -103,7 +103,7 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
         const pair = (context.state[pairKey] ??= createPairState()) as PairState;
         resetPair(pair, view);
         const content = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n').slice(0, 10_000);
-        const fallback = new deps.Text(content.length === 0 ? 'Read result could not be rendered' : content, 0, 0);
+        const fallback = () => new deps.Text(content.length === 0 ? 'Read result could not be rendered' : content, 0, 0);
         const gate = createPairResult(pair, view, fallback);
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,

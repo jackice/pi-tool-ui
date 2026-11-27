@@ -46,14 +46,14 @@ export const defaultBashDeps: BashDeps = {
 
 export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: BashDeps = defaultBashDeps): (original: RendererLike) => RendererPatch {
   return (original) => ({
-    renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown> }) {
-      const bash = getConfig().tools.bash;
-      if (bash.layout !== 'omp') return original.renderCall?.(args, theme, context);
-      const command = commandFrom(args);
-      const text = new deps.Text(command.length === 0 ? 'bash' : `$ ${command}`, 0, 0);
-      const pair = (context.state[pairKey] ??= createPairState()) as PairState;
-      return createPairCall(pair, text);
-    },
+    ...(getConfig().tools.bash.layout === 'omp' ? {
+      renderCall(args: unknown, _theme: Theme, context: { state: Record<PropertyKey, unknown> }) {
+        const command = commandFrom(args);
+        const text = new deps.Text(command.length === 0 ? 'bash' : `$ ${command}`, 0, 0);
+        const pair = (context.state[pairKey] ??= createPairState()) as PairState;
+        return createPairCall(pair, text);
+      },
+    } : {}),
     renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
       try {
         const bash = getConfig().tools.bash;
@@ -95,10 +95,18 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           showCommand: bash.layout === 'omp',
           config: viewConfig,
         });
+        if (bash.layout !== 'omp') {
+          context.state[cacheKey] = {
+            content: result.content, details: result.details, expanded: options.expanded,
+            isPartial: options.isPartial, isError: context.isError === true, durationMs: context.durationMs,
+            args: context.args, config, theme, view, gate: view,
+          };
+          return view;
+        }
         const pair = (context.state[pairKey] ??= createPairState()) as PairState;
         resetPair(pair, view);
         const content = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n').slice(0, 10_000);
-        const fallback = new deps.Text(['$ ' + (commandFrom(context.args) || 'bash'), content].filter(Boolean).join('\n') || 'Bash result could not be rendered', 0, 0);
+        const fallback = () => new deps.Text(['$ ' + (commandFrom(context.args) || 'bash'), content].filter(Boolean).join('\n') || 'Bash result could not be rendered', 0, 0);
         const gate = createPairResult(pair, view, fallback);
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,

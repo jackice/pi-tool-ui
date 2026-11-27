@@ -128,10 +128,9 @@ describe('Bash omp pair gate', () => {
     expect(second).toBe(first);
   });
 
-  test('legacy layout 交还原生 call', () => {
+  test('legacy layout 不接管 call', () => {
     const factory = createBashFactory();
-    const sentinel = { kind: 'native-call' };
-    const patch = factory({ renderCall: () => sentinel, renderResult: () => undefined });
-    expect(patch.renderCall!({ command: 'x' }, plain, context())).toBe(sentinel);
+    const patch = factory({ renderCall: () => ({ kind: 'native-call' }), renderResult: () => undefined });
+    expect(patch.renderCall).toBeUndefined();
   });
 });

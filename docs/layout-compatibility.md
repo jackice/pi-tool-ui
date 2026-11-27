@@ -151,4 +151,6 @@ PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
 
 ## 9. G5 性能预检（partial）
 
-`uv run --with pyte python tests/pty/layout-perf.py` 采集 A/B/C 启动与空闲 RSS（20 次交替）：C legacy 相对 B `+3.25ms`、`-0.06MiB`；C omp 相对 B `-4.28ms`、`-0.34MiB`，满足相对与绝对门禁。OMP 100 行组件首渲染/热渲染/resize p95 均低于绝对阈值。原始数据见 `docs/evidence/layout-performance.json`。PTY 输入可见延迟、1000 历史 retained heap、1000 partial 更新仍 pending，因此 G5 未签署。
+`uv run --with pyte python tests/pty/layout-perf.py` 采集 A/B/C 启动与空闲 RSS（20 次交替，B 修正为真正启用 UI）：C legacy `-1.67ms`、`-0.23MiB`；C omp `+1.10ms`、`-0.20MiB`，满足门禁。OMP 100 行组件首渲染/热渲染/resize 绝对门禁通过。
+
+PTY input-to-visible（100 次）：B p95 `29.44ms`，C legacy `29.36ms` 持平；C omp `43.65ms`，超过允许 `31.44ms`。早前 B 基线包含 1.1.1 不认识的 `layout` 键，导致工具被禁用、基线实际为原生；修正后 legacy 回归消失。omp 仍多约一帧，G5 未签署。证据：`docs/evidence/layout-latency.json`。1000 历史 retained heap、1000 partial 仍 pending。
