@@ -9,12 +9,13 @@
     "dist_tag_verified": "0.9.0"
   },
   "pi_tool_ui": {
-    "version": "1.2.1",
+    "version": "1.2.2",
     "dist_tag_target": "next",
     "shasum_1_2_1": "35e90743618c2c4f3829ae547df1790497240777",
     "shasum_1_2_0": "657e416ceaafc86a063446a3d4df762aca01d157",
     "dist_tag_verified": "1.2.1",
-    "readme_language": "en"
+    "readme_language": "en",
+    "shasum_1_2_2": "0b1b69d35a415beeb8f0c1c766632e72df3b1ab1935a08c6b3b4fc8415949b0b"
   },
   "isolated_install": {
     "dir": "/tmp/toolui-consumer",
@@ -62,6 +63,7 @@
   "notes": [
     "1.2.0 tarball carried the Chinese README; 1.2.1 republishes English README/metadata with no runtime changes",
     "G5 performance gates remain pending",
-    "1.2.1 is live on next with the English README; latest remains 1.1.1"
+    "1.2.1 is live on next with the English README; latest remains 1.1.1",
+    "1.2.2 performance candidate published to next; latest remains 1.1.1"
   ]
 }
