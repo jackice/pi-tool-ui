@@ -374,7 +374,8 @@
     "A/B/C startup and idle RSS pass relative/absolute gates",
     "OMP component 100-line first/hot/resize pass absolute gates",
     "PTY input-to-visible latency, 1000 historical cards retained heap, 1000 partial updates still pending",
-    "B is pi-tool-ui 1.1.1 + pi-ui 0.8.1; C is 1.2.1 + 0.9.0"
+    "B is pi-tool-ui 1.1.1 + pi-ui 0.8.1; C is 1.2.1 + 0.9.0",
+    "PTY input-to-visible latency gate failed for 1.2.1; G5 not signed"
   ],
   "component_omp": {
     "Bash": {
@@ -443,5 +444,10 @@
     "omp_startup_vs_B_oms": -4.283228496205993,
     "omp_rss_vs_B_mib": -0.3359375,
     "component_absolutes": "pass: 100-line first p95 <=0.07ms, hot <=0.10ms, resize <=0.15ms"
+  },
+  "latency_gate": {
+    "status": "failed",
+    "evidence": "docs/evidence/layout-latency.json",
+    "detail": "C p95 28.76ms vs B 21.96ms; allowed 24.16ms"
   }
 }

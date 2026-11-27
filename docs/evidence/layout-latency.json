@@ -1,0 +1,46 @@
+{
+  "id": "G5-Perf/ptY-input-visible",
+  "status": "failed",
+  "host": "Pi 1.6.0",
+  "runs": 100,
+  "variants": {
+    "A-native": {
+      "input_to_visible_ms_median": 21.332250005798414,
+      "input_to_visible_ms_p95": 22.445374983362854,
+      "samples": 100,
+      "failures": 0
+    },
+    "B-1.1.1-legacy": {
+      "input_to_visible_ms_median": 21.125937506440096,
+      "input_to_visible_ms_p95": 21.964041981846094,
+      "samples": 100,
+      "failures": 0
+    },
+    "C-1.2.1-legacy": {
+      "input_to_visible_ms_median": 27.30381250148639,
+      "input_to_visible_ms_p95": 28.76116699189879,
+      "samples": 100,
+      "failures": 0,
+      "delta_p95_vs_B": 6.797125010052696
+    },
+    "C-1.2.1-omp": {
+      "input_to_visible_ms_median": 27.07760401244741,
+      "input_to_visible_ms_p95": 28.45849998993799,
+      "samples": 100,
+      "failures": 0,
+      "delta_p95_vs_B": 6.494458008091897
+    }
+  },
+  "notes": [
+    "Time from prompt submit to LATENCY_OK visible; includes faux model and bash execution",
+    "A/B/C share the same fixture and injection"
+  ],
+  "verdicts": {
+    "B_p95_ms": 21.964041981846094,
+    "allowed_C_p95_ms": 24.160446180030704,
+    "C_legacy_p95_ms": 28.76116699189879,
+    "C_omp_p95_ms": 28.45849998993799,
+    "result": "fail",
+    "reason": "C p95 exceeds B + max(10%,2ms): 24.16ms allowed, 28.76ms measured (legacy); omp similar"
+  }
+}

@@ -5,6 +5,7 @@ import { appendFileSync } from 'node:fs';
 
 const cases: Record<string, string> = {
   success: "printf 'ok\\n'",
+  latency: "printf 'LAT%s\\n' 'ENCY_OK'",
   empty: 'true',
   error: "sh -c 'exit 3'",
   nonzero: 'false',
