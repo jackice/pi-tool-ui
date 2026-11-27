@@ -84,6 +84,14 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
         : content.endsWith('\n') ? content.split('\n').length - 1 : content.split('\n').length;
       const { WriteView } = loadPiUi<typeof WriteViewModule>('@jackice/pi-ui/views/write');
       const { fromPiTheme } = loadPiUi<typeof ThemeModule>('@jackice/pi-ui/core/theme');
+      const callConfig = {
+        layout: write.layout,
+        previewLines: write.previewLines,
+        streamingPreviewLines: write.streamingPreviewLines,
+        maxPreviewRows: write.maxPreviewRows,
+        lineNumbers: write.lineNumbers,
+        ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
+      };
       const view = new WriteView(fromPiTheme(theme), {
         model: {
           status: 'streaming',
@@ -93,13 +101,7 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           ...(lineCount === undefined ? {} : { lineCount }),
         },
         expanded: false,
-        config: {
-          previewLines: write.previewLines,
-          streamingPreviewLines: write.streamingPreviewLines,
-          maxPreviewRows: write.maxPreviewRows,
-          lineNumbers: write.lineNumbers,
-          ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
-        },
+        config: callConfig,
       });
       context.state[callKey] = { path: path ?? '', content, config, themeKey, view };
       return view;
@@ -134,17 +136,19 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           const language = deps.getLanguageFromPath(model.path);
           if (language !== undefined) model.language = language;
         }
+        const resultConfig = {
+          layout: write.layout,
+          previewLines: write.previewLines,
+          streamingPreviewLines: write.streamingPreviewLines,
+          maxPreviewRows: write.maxPreviewRows,
+          lineNumbers: write.lineNumbers,
+          showPath: true,
+          ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
+        };
         const view = new WriteView(fromPiTheme(theme), {
           model,
           expanded: options.expanded,
-          config: {
-            previewLines: write.previewLines,
-            streamingPreviewLines: write.streamingPreviewLines,
-            maxPreviewRows: write.maxPreviewRows,
-            lineNumbers: write.lineNumbers,
-            showPath: true,
-            ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
-          },
+          config: resultConfig,
         });
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,

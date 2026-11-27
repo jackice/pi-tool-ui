@@ -31,7 +31,13 @@ interface Cached {
   view: import('@jackice/pi-ui/views/bash').BashView;
 }
 
-export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG): (original: RendererLike) => RendererPatch {
+export interface BashDeps {
+  highlightCode: (code: string, language?: string) => readonly string[];
+}
+
+export const defaultBashDeps: BashDeps = { highlightCode: () => [] };
+
+export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: BashDeps = defaultBashDeps): (original: RendererLike) => RendererPatch {
   return (original) => ({
     renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
       try {
@@ -57,19 +63,22 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
         });
         const { BashView } = loadPiUi<typeof BashViewModule>('@jackice/pi-ui/views/bash');
         const { fromPiTheme } = loadPiUi<typeof ThemeModule>('@jackice/pi-ui/core/theme');
+        const viewConfig = {
+          layout: bash.layout,
+          commandRows: bash.command.previewRows,
+          outputRows: bash.output.previewRows,
+          ansi: bash.output.ansi,
+          showTruncation: bash.output.showTruncation,
+          showFullOutputPath: bash.output.showFullOutputPath,
+          showDuration: bash.showDuration,
+          showCwd: bash.showCwd,
+          ...(bash.command.highlight ? { highlight: (code: string, language?: string) => deps.highlightCode(code, language || 'bash') } : {}),
+        };
         const view = new BashView(fromPiTheme(theme), {
           model,
           expanded: options.expanded,
-          showCommand: false,
-          config: {
-            commandRows: bash.command.previewRows,
-            outputRows: bash.output.previewRows,
-            ansi: bash.output.ansi,
-            showTruncation: bash.output.showTruncation,
-            showFullOutputPath: bash.output.showFullOutputPath,
-            showDuration: bash.showDuration,
-            showCwd: bash.showCwd,
-          },
+          showCommand: bash.layout === 'omp',
+          config: viewConfig,
         });
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,

@@ -78,16 +78,18 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           const language = deps.getLanguageFromPath(model.path);
           if (language !== undefined) model.language = language;
         }
+        const viewConfig = {
+          layout: read.layout,
+          previewLines: read.previewLines,
+          maxPreviewRows: read.maxPreviewRows,
+          lineNumbers: read.lineNumbers,
+          showPath: model.source !== 'hashline',
+          ...(read.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language) } : {}),
+        };
         const view = new ReadView(fromPiTheme(theme), {
           model,
           expanded: options.expanded,
-          config: {
-            previewLines: read.previewLines,
-            maxPreviewRows: read.maxPreviewRows,
-            lineNumbers: read.lineNumbers,
-            showPath: model.source !== 'hashline',
-            ...(read.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language) } : {}),
-          },
+          config: viewConfig,
         });
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,

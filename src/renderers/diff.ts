@@ -4,6 +4,7 @@ import type * as ThemeModule from '@jackice/pi-ui/core/theme';
 import type * as EditViewModule from '@jackice/pi-ui/views/edit';
 
 import { adaptNativeEdit } from '../adapters/native-edit.js';
+import { DEFAULT_CONFIG, type ToolUiConfig } from '../config.js';
 import { loadPiUi } from '../integration/pi-ui-lazy.js';
 import type { RendererLike, RendererPatch } from '../integration/resolver.js';
 
@@ -30,7 +31,7 @@ export type DiffFactory = (original: RendererLike) => RendererPatch;
 
 export interface DiffDeps { Text: new (text: string, paddingX: number, paddingY: number) => { render(width: number): string[] } }
 
-export function createDiffFactory(mode: 'edit' | 'hashline', deps: DiffDeps = { Text: class { constructor(public text: string) {} render() { return [this.text]; } } as never }): DiffFactory {
+export function createDiffFactory(mode: 'edit' | 'hashline', deps: DiffDeps = { Text: class { constructor(public text: string) {} render() { return [this.text]; } } as never }, getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG): DiffFactory {
   const native = mode === 'edit';
   return (original) => ({
     ...(native ? {} : { renderShell: 'self' as const }),
@@ -48,7 +49,8 @@ export function createDiffFactory(mode: 'edit' | 'hashline', deps: DiffDeps = { 
         if (model !== undefined) {
           const { EditView } = loadPiUi<typeof EditViewModule>('@jackice/pi-ui/views/edit');
           const { fromPiTheme } = loadPiUi<typeof ThemeModule>('@jackice/pi-ui/core/theme');
-          const view = new EditView(fromPiTheme(theme), { model, expanded: options.expanded });
+          const viewConfig = { layout: getConfig().tools[mode].layout };
+          const view = new EditView(fromPiTheme(theme), { model, expanded: options.expanded, ...viewConfig });
           context.state[cacheKey] = { details: result.details, durationMs, theme, expanded: options.expanded, model, view };
           return view;
         }

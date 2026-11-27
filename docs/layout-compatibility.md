@@ -146,4 +146,5 @@ PI_SLOT_TOOL=edit  uv run tests/pty/layout-slot-tools.py
 - 隔离目录 `pnpm add --offline` 安装该 tarball，`get-east-asian-width` 单运行时依赖；9 个 exports 全部可导入（安装 pi-tui peer 后）。
 - 实测 Bash/Read/Write/Edit omp 与 Panel frame 渲染通过。
 - peer 省略时 `./views/approval` 因导入 pi-tui 失败，属既有可选 peer 行为；Pi 运行时提供。
-- **阻断**：发布前需用户授权 bump 版本（候选 0.9.0）；pi-tool-ui 依赖与 renderer 接线必须在候选版本可用后进行，当前 `layout` 配置无产品效果。
+- **renderer 接线**：`src/index.ts`、`renderers/{bash,read,write,diff}.ts` 已传递 `layout`，Bash 在 omp 下启用命令显示与注入高亮。该改动在 0.8.1 上类型检查与 62 个旧测试通过（额外字段被忽略，无行为变化）；在候选 tarball 上额外验证 Bash/Read/Write omp 渲染（`l6-wiring.test.ts`）。
+- **阻断**：发布前需用户授权 bump 版本（候选 0.9.0）并发布；在此之前 `layout: "omp"` 对生产无效。

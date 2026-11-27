@@ -12,6 +12,7 @@ import { migrateSettingsFile, migrationReport } from './migration.js';
 
 const requireLocal = createRequire(import.meta.url);
 const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
+const bashDeps = { highlightCode };
 
 function lazyViewFactory(path: string, exportName: string, config: () => ToolUiConfig, deps: object): RendererFactory {
   return (original: RendererLike) => {
@@ -21,10 +22,10 @@ function lazyViewFactory(path: string, exportName: string, config: () => ToolUiC
   };
 }
 
-function lazyDiffFactory(mode: 'edit' | 'hashline'): RendererFactory {
+function lazyDiffFactory(mode: 'edit' | 'hashline', config: () => ToolUiConfig): RendererFactory {
   return (original: RendererLike) => {
-    const module = requireLocal('./renderers/diff.js') as { createDiffFactory: (mode: string, deps: object) => RendererFactory };
-    return module.createDiffFactory(mode, { Text })(original);
+    const module = requireLocal('./renderers/diff.js') as { createDiffFactory: (mode: string, deps: object, config: () => ToolUiConfig) => RendererFactory };
+    return module.createDiffFactory(mode, { Text }, config)(original);
   };
 }
 
@@ -104,9 +105,9 @@ export default async function (pi: ExtensionAPI) {
   });
 
   pi.registerToolRenderer(createResolver(() => config, {
-    edit: lazyDiffFactory('edit'),
-    hashline: lazyDiffFactory('hashline'),
-    bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, {}),
+    edit: lazyDiffFactory('edit', () => config),
+    hashline: lazyDiffFactory('hashline', () => config),
+    bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, bashDeps),
     write: lazyViewFactory('./renderers/write.js', 'createWriteFactory', () => config, uiDeps),
     read: lazyViewFactory('./renderers/read.js', 'createReadFactory', () => config, uiDeps),
   }) as never);

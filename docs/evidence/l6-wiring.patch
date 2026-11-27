@@ -1,0 +1,218 @@
+diff --git a/src/index.ts b/src/index.ts
+index 4241ddd..c7cbca5 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -12,19 +12,20 @@ import { migrateSettingsFile, migrationReport } from './migration.js';
+ 
+ const requireLocal = createRequire(import.meta.url);
+ const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
++const bashDeps = { highlightCode };
+ 
+ function lazyViewFactory(path: string, exportName: string, config: () => ToolUiConfig, deps: object): RendererFactory {
+   return (original: RendererLike) => {
+     const module = requireLocal(path) as Record<string, unknown>;
+     const create = module[exportName] as (config: () => ToolUiConfig, deps: object) => RendererFactory;
+     return create(config, deps)(original);
+   };
+ }
+ 
+-function lazyDiffFactory(mode: 'edit' | 'hashline'): RendererFactory {
++function lazyDiffFactory(mode: 'edit' | 'hashline', config: () => ToolUiConfig): RendererFactory {
+   return (original: RendererLike) => {
+-    const module = requireLocal('./renderers/diff.js') as { createDiffFactory: (mode: string, deps: object) => RendererFactory };
+-    return module.createDiffFactory(mode, { Text })(original);
++    const module = requireLocal('./renderers/diff.js') as { createDiffFactory: (mode: string, deps: object, config: () => ToolUiConfig) => RendererFactory };
++    return module.createDiffFactory(mode, { Text }, config)(original);
+   };
+ }
+ 
+@@ -104,9 +105,9 @@ export default async function (pi: ExtensionAPI) {
+   });
+ 
+   pi.registerToolRenderer(createResolver(() => config, {
+-    edit: lazyDiffFactory('edit'),
+-    hashline: lazyDiffFactory('hashline'),
+-    bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, {}),
++    edit: lazyDiffFactory('edit', () => config),
++    hashline: lazyDiffFactory('hashline', () => config),
++    bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, bashDeps),
+     write: lazyViewFactory('./renderers/write.js', 'createWriteFactory', () => config, uiDeps),
+     read: lazyViewFactory('./renderers/read.js', 'createReadFactory', () => config, uiDeps),
+   }) as never);
+diff --git a/src/renderers/bash.ts b/src/renderers/bash.ts
+index 27becad..d9e88b8 100644
+--- a/src/renderers/bash.ts
++++ b/src/renderers/bash.ts
+@@ -31,7 +31,13 @@ interface Cached {
+   view: import('@jackice/pi-ui/views/bash').BashView;
+ }
+ 
+-export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG): (original: RendererLike) => RendererPatch {
++export interface BashDeps {
++  highlightCode: (code: string, language?: string) => readonly string[];
++}
++
++export const defaultBashDeps: BashDeps = { highlightCode: () => [] };
++
++export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: BashDeps = defaultBashDeps): (original: RendererLike) => RendererPatch {
+   return (original) => ({
+     renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
+       try {
+@@ -57,19 +63,22 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
+         });
+         const { BashView } = loadPiUi<typeof BashViewModule>('@jackice/pi-ui/views/bash');
+         const { fromPiTheme } = loadPiUi<typeof ThemeModule>('@jackice/pi-ui/core/theme');
++        const viewConfig = {
++          layout: bash.layout,
++          commandRows: bash.command.previewRows,
++          outputRows: bash.output.previewRows,
++          ansi: bash.output.ansi,
++          showTruncation: bash.output.showTruncation,
++          showFullOutputPath: bash.output.showFullOutputPath,
++          showDuration: bash.showDuration,
++          showCwd: bash.showCwd,
++          ...(bash.command.highlight ? { highlight: (code: string, language?: string) => deps.highlightCode(code, language || 'bash') } : {}),
++        };
+         const view = new BashView(fromPiTheme(theme), {
+           model,
+           expanded: options.expanded,
+-          showCommand: false,
+-          config: {
+-            commandRows: bash.command.previewRows,
+-            outputRows: bash.output.previewRows,
+-            ansi: bash.output.ansi,
+-            showTruncation: bash.output.showTruncation,
+-            showFullOutputPath: bash.output.showFullOutputPath,
+-            showDuration: bash.showDuration,
+-            showCwd: bash.showCwd,
+-          },
++          showCommand: bash.layout === 'omp',
++          config: viewConfig,
+         });
+         context.state[cacheKey] = {
+           content: result.content, details: result.details, expanded: options.expanded,
+diff --git a/src/renderers/diff.ts b/src/renderers/diff.ts
+index 4344e24..aee1094 100644
+--- a/src/renderers/diff.ts
++++ b/src/renderers/diff.ts
+@@ -4,6 +4,7 @@ import type * as ThemeModule from '@jackice/pi-ui/core/theme';
+ import type * as EditViewModule from '@jackice/pi-ui/views/edit';
+ 
+ import { adaptNativeEdit } from '../adapters/native-edit.js';
++import { DEFAULT_CONFIG, type ToolUiConfig } from '../config.js';
+ import { loadPiUi } from '../integration/pi-ui-lazy.js';
+ import type { RendererLike, RendererPatch } from '../integration/resolver.js';
+ 
+@@ -30,7 +31,7 @@ export type DiffFactory = (original: RendererLike) => RendererPatch;
+ 
+ export interface DiffDeps { Text: new (text: string, paddingX: number, paddingY: number) => { render(width: number): string[] } }
+ 
+-export function createDiffFactory(mode: 'edit' | 'hashline', deps: DiffDeps = { Text: class { constructor(public text: string) {} render() { return [this.text]; } } as never }): DiffFactory {
++export function createDiffFactory(mode: 'edit' | 'hashline', deps: DiffDeps = { Text: class { constructor(public text: string) {} render() { return [this.text]; } } as never }, getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG): DiffFactory {
+   const native = mode === 'edit';
+   return (original) => ({
+     ...(native ? {} : { renderShell: 'self' as const }),
+@@ -48,7 +49,8 @@ export function createDiffFactory(mode: 'edit' | 'hashline', deps: DiffDeps = {
+         if (model !== undefined) {
+           const { EditView } = loadPiUi<typeof EditViewModule>('@jackice/pi-ui/views/edit');
+           const { fromPiTheme } = loadPiUi<typeof ThemeModule>('@jackice/pi-ui/core/theme');
+-          const view = new EditView(fromPiTheme(theme), { model, expanded: options.expanded });
++          const viewConfig = { layout: getConfig().tools[mode].layout };
++          const view = new EditView(fromPiTheme(theme), { model, expanded: options.expanded, ...viewConfig });
+           context.state[cacheKey] = { details: result.details, durationMs, theme, expanded: options.expanded, model, view };
+           return view;
+         }
+diff --git a/src/renderers/read.ts b/src/renderers/read.ts
+index 7f50de1..a839d23 100644
+--- a/src/renderers/read.ts
++++ b/src/renderers/read.ts
+@@ -78,16 +78,18 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
+           const language = deps.getLanguageFromPath(model.path);
+           if (language !== undefined) model.language = language;
+         }
++        const viewConfig = {
++          layout: read.layout,
++          previewLines: read.previewLines,
++          maxPreviewRows: read.maxPreviewRows,
++          lineNumbers: read.lineNumbers,
++          showPath: model.source !== 'hashline',
++          ...(read.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language) } : {}),
++        };
+         const view = new ReadView(fromPiTheme(theme), {
+           model,
+           expanded: options.expanded,
+-          config: {
+-            previewLines: read.previewLines,
+-            maxPreviewRows: read.maxPreviewRows,
+-            lineNumbers: read.lineNumbers,
+-            showPath: model.source !== 'hashline',
+-            ...(read.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language) } : {}),
+-          },
++          config: viewConfig,
+         });
+         context.state[cacheKey] = {
+           content: result.content, details: result.details, expanded: options.expanded,
+diff --git a/src/renderers/write.ts b/src/renderers/write.ts
+index cc53b2a..b4eb403 100644
+--- a/src/renderers/write.ts
++++ b/src/renderers/write.ts
+@@ -84,22 +84,24 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
+         : content.endsWith('\n') ? content.split('\n').length - 1 : content.split('\n').length;
+       const { WriteView } = loadPiUi<typeof WriteViewModule>('@jackice/pi-ui/views/write');
+       const { fromPiTheme } = loadPiUi<typeof ThemeModule>('@jackice/pi-ui/core/theme');
++      const callConfig = {
++        layout: write.layout,
++        previewLines: write.previewLines,
++        streamingPreviewLines: write.streamingPreviewLines,
++        maxPreviewRows: write.maxPreviewRows,
++        lineNumbers: write.lineNumbers,
++        ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
++      };
+       const view = new WriteView(fromPiTheme(theme), {
+         model: {
+           status: 'streaming',
+           argsComplete: false,
+           ...(path === undefined ? {} : { path }),
+           ...(content === undefined ? {} : { content }),
+           ...(lineCount === undefined ? {} : { lineCount }),
+         },
+         expanded: false,
+-        config: {
+-          previewLines: write.previewLines,
+-          streamingPreviewLines: write.streamingPreviewLines,
+-          maxPreviewRows: write.maxPreviewRows,
+-          lineNumbers: write.lineNumbers,
+-          ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
+-        },
++        config: callConfig,
+       });
+       context.state[callKey] = { path: path ?? '', content, config, themeKey, view };
+       return view;
+@@ -134,17 +136,19 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
+           const language = deps.getLanguageFromPath(model.path);
+           if (language !== undefined) model.language = language;
+         }
++        const resultConfig = {
++          layout: write.layout,
++          previewLines: write.previewLines,
++          streamingPreviewLines: write.streamingPreviewLines,
++          maxPreviewRows: write.maxPreviewRows,
++          lineNumbers: write.lineNumbers,
++          showPath: true,
++          ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
++        };
+         const view = new WriteView(fromPiTheme(theme), {
+           model,
+           expanded: options.expanded,
+-          config: {
+-            previewLines: write.previewLines,
+-            streamingPreviewLines: write.streamingPreviewLines,
+-            maxPreviewRows: write.maxPreviewRows,
+-            lineNumbers: write.lineNumbers,
+-            showPath: true,
+-            ...(write.highlight ? { highlighter: (code: string, language?: string) => deps.highlightCode(code, language), themeRevision } : {}),
+-          },
++          config: resultConfig,
+         });
+         context.state[cacheKey] = {
+           content: result.content, details: result.details, expanded: options.expanded,
