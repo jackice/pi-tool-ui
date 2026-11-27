@@ -1,10 +1,14 @@
+# 1.2.1
+
+- English README and release metadata for npm/GitHub consumers. No runtime changes.
+
 # 1.2.0
 
-- 新增 `toolUi.tools.{bash,read,write,edit,hashline}.layout`：缺省 `legacy`，可选 `omp`。
-- `omp`：Bash 无默认标题、命令/输出同框、底部状态；Read 路径/requested 或 actualRange 入顶边；Write 路径/final 行数入顶边；Edit 单文件路径/统计入顶边。
-- Bash/Read/Write/Edit 使用共享双 slot gate：result 准备成功后同帧隐藏 call；准备失败保留可见 call 与安全回退。
-- 依赖 `@jackice/pi-ui@0.9.0`。
-- 验证：72 单测；真实 Pi 1.6.0 PTY 覆盖 Bash/Edit/Read/Write omp 单卡片。
+- Added `toolUi.tools.{bash,read,write,edit,hashline}.layout`: defaults to `legacy`, accepts `omp`.
+- `omp`: Bash hides the default title and renders command/output in one card with a footer status; Read puts the path plus requested/actual range in the header; Write puts the path and final line count in the header; Edit puts single-file path/stats in the header.
+- Bash/Read/Write/Edit share a two-slot gate: the call is hidden in the same frame only after the result preflight succeeds; failures keep the call visible with a safe fallback.
+- Requires `@jackice/pi-ui@0.9.0`.
+- Verified with 72 unit tests and real Pi 1.6.0 PTY runs for Bash/Edit/Read/Write omp cards.
 
 # 1.1.1
 
