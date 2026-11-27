@@ -1,6 +1,6 @@
 # 实施状态
 
-当前批次：1.2.0 候选（`next`，依赖 pi-ui 0.9.0）；1.0.0/1.1.1 仍在 `latest`。未改生产设置、未切换生产。基线与指纹见 [compatibility.md](compatibility.md)，门禁见文末。
+当前批次：1.2.2 已提升到 `latest` 并部署生产（依赖 pi-ui 0.9.0）。生产配置 `toolUi.tools.*.layout=omp`，备份见 `docs/evidence/production-deploy.json`。基线与指纹见 [compatibility.md](compatibility.md)，门禁见文末。
 
 ## 1.2.0 OMP 布局候选
 

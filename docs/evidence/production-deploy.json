@@ -1,0 +1,40 @@
+{
+  "id": "L6-06/production-deploy",
+  "status": "passed",
+  "date": "2026-11-27",
+  "dist_tags": {
+    "pi-tool-ui": {
+      "latest": "1.2.2",
+      "next": "1.2.2"
+    },
+    "pi-ui": {
+      "latest": "0.4.2",
+      "next": "0.9.0"
+    }
+  },
+  "install": {
+    "command": "pi install npm:@jackice/pi-tool-ui@1.2.2 --no-approve",
+    "installed_version": "1.2.2",
+    "settings_package": "npm:@jackice/pi-tool-ui@1.2.2"
+  },
+  "settings": {
+    "path": "~/.pi/agent/settings.json",
+    "backup": "~/.pi/agent/settings.json.bak-2026-11-27-omplayout",
+    "toolUi": "enabled; bash/read/write/edit/hashline layout=omp"
+  },
+  "smoke": {
+    "host": "Pi 1.6.0",
+    "method": "production agent dir + faux provider, bash stream",
+    "result": {
+      "BASH_DONE": true,
+      "first": true,
+      "second": true,
+      "no_bash_title": true,
+      "output_divider": true
+    }
+  },
+  "rollback": {
+    "settings": "restore backup",
+    "package": "pi install npm:@jackice/pi-tool-ui@1.1.1 --no-approve"
+  }
+}
