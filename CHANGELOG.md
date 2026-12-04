@@ -1,3 +1,27 @@
+# 1.2.7
+
+- Use `@jackice/pi-ui ^0.10.0` so Pi installations keep one UI copy alongside Gate/Subagents.
+
+# 1.2.6
+
+- Card First is now enabled by default for OMP Write and Bash: the first visible Call is a real panel, missing `path`/`content`/`command` use a same-shape placeholder, status follows `argsComplete`/`executionStarted`, and no bare input frame is emitted. Set `cardFirst: false` to restore the previous first frame.
+- Add `toolUi.tools.write.stableStreamingViewport` (default `true`, OMP only) and `streamingViewportRows` (default `12`, `2..100`): the streaming Write card grows monotonically, keeps the newest lines, and holds a fixed height after saturation; the summary row is inside the budget and the omission hint moves to the bottom border when `maxPreviewRows: 1`.
+- Add opt-in `toolUi.tools.bash.stableStreamingViewport` (default `false`) and `streamingViewportRows` (default `12`): OMP Bash freezes the Output body height after saturation, keeps the newest rows, and counts the summary inside the budget; the command section, truncation notices, and final preview are unchanged.
+- Follow the real content tail with four-digit streaming gutter numbers instead of previewing the file head; inputs above 1 MiB or 20,000 lines degrade explicitly.
+- Release the active viewport on final success/error and ignore late partial results; a new args round no longer inherits stale prepared rows.
+- Requires `@jackice/pi-ui@0.9.3`.
+
+# 1.2.5
+
+- Remove the outer vertical padding from Read and Write OMP cards. Adjacent Bash, Read, and Write OMP cards use one host separator row.
+- Preserve horizontal inset, native image handling, and readable downstream fallback.
+
+# 1.2.4
+
+- Bash omp removes the two extra outer padding rows while preserving horizontal inset, card content, and the normal tool separator. Legacy and disabled Bash paths retain their existing layout.
+- Bash renderer failures use the downstream renderer when available and keep a bounded diagnostic if it also fails.
+- Pins pi-ui to 0.9.2 and declares host SDK packages as wildcard peers. Verified with Pi 1.7.0.
+
 # 1.2.3
 
 - Fix: omp Read keeps the Hashline source path in the frame header instead of only in the raw `[path#TAG]` body.
