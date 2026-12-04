@@ -1,0 +1,9 @@
+{
+  "host": "Pi image frame + ProcessTerminal + real PTY input",
+  "cancel_received_during_upload": true,
+  "first_image_id": 8388608,
+  "targeted_abort_before_next_image": true,
+  "second_image_uploaded_and_placed": true,
+  "first_image_final_chunk_sent": false,
+  "bytes_captured": 8532
+}

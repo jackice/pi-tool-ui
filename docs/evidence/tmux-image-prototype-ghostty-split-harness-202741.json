@@ -1,0 +1,16 @@
+{
+  "recording": "Recording 2026-12-02 at 20-27-41.mp4",
+  "duration_seconds": 23.225,
+  "sha256": "931aa31d1f2fd4291f4ce58b5eb32e553e49f6e64c9392f55e82371a1817da68",
+  "scenario": "regular horizontal split with two independent PNG reads",
+  "observations": {
+    "first_sample": "left pane showed expanded tool output; right pane showed collapsed tool output",
+    "later_sample": "both panes showed collapsed tool output",
+    "reported_wrapped_apc_commands": 0,
+    "reported_uploads": 0,
+    "reported_placements": 0,
+    "reported_placeholder_cells": 0,
+    "trace_printed_while_tmux_client_attached": true
+  },
+  "assessment": "INCONCLUSIVE. The harness printed its trace into the same TTY while tmux was still attached, visibly contaminating the Pi screen. The capture counters and pane appearance from this run are not reliable evidence of renderer output. The harness now defers diagnostics until the client exits and records per-pane image-result expansion state alongside raw PTY graphics bytes."
+}

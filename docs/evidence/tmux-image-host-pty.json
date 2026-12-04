@@ -1,0 +1,336 @@
+{
+  "pi_version": "1.7.0",
+  "host": "PTY with simulated tmux detection",
+  "cases": {
+    "fullscreen": {
+      "image_order": {
+        "final": {
+          "event": "image_order_result",
+          "toolCallId": "image-order-probe",
+          "kinds": [
+            "text",
+            "image",
+            "text",
+            "image",
+            "text"
+          ],
+          "text": [
+            "ORDER_TEXT_BEFORE",
+            "ORDER_TEXT_MIDDLE",
+            "ORDER_TEXT_AFTER"
+          ],
+          "mimeTypes": [
+            "image/png",
+            "image/png"
+          ],
+          "imageHashes": [
+            "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+            "4bb1400dcc2a6ab116a6c6277ff692e97bbc5de67d730cd74593c04138e425b9"
+          ]
+        },
+        "marker_count": 1
+      },
+      "auto": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 0,
+        "native_deletes": 0,
+        "native_uploads": 0,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "disabled": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 0,
+        "native_deletes": 0,
+        "native_uploads": 0,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "hidden": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": false,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 1,
+        "native_deletes": 1,
+        "native_uploads": 0,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "setting_kitty": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 3,
+        "native_deletes": 2,
+        "native_uploads": 1,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "env_kitty": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 3,
+        "native_deletes": 2,
+        "native_uploads": 1,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "control_line": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 0,
+        "native_deletes": 0,
+        "native_uploads": 0,
+        "tmux_dcs_count": 1,
+        "literal_placement_count": 1,
+        "placeholder_count": 1,
+        "line_metrics": {
+          "event": "line",
+          "placeholderWidth": 1,
+          "dcsWidth": 7
+        }
+      }
+    },
+    "regular": {
+      "image_order": {
+        "final": {
+          "event": "image_order_result",
+          "toolCallId": "image-order-probe",
+          "kinds": [
+            "text",
+            "image",
+            "text",
+            "image",
+            "text"
+          ],
+          "text": [
+            "ORDER_TEXT_BEFORE",
+            "ORDER_TEXT_MIDDLE",
+            "ORDER_TEXT_AFTER"
+          ],
+          "mimeTypes": [
+            "image/png",
+            "image/png"
+          ],
+          "imageHashes": [
+            "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+            "4bb1400dcc2a6ab116a6c6277ff692e97bbc5de67d730cd74593c04138e425b9"
+          ]
+        },
+        "marker_count": 1
+      },
+      "auto": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 0,
+        "native_deletes": 0,
+        "native_uploads": 0,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "disabled": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 0,
+        "native_deletes": 0,
+        "native_uploads": 0,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "hidden": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": false,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 0,
+        "native_deletes": 0,
+        "native_uploads": 0,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "setting_kitty": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 1,
+        "native_deletes": 0,
+        "native_uploads": 1,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "env_kitty": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 1,
+        "native_deletes": 0,
+        "native_uploads": 1,
+        "tmux_dcs_count": 0,
+        "literal_placement_count": 0,
+        "placeholder_count": 0,
+        "line_metrics": null
+      },
+      "control_line": {
+        "final": {
+          "event": "result",
+          "toolCallId": "read-image-probe",
+          "partial": false,
+          "showImages": true,
+          "kinds": [
+            "text",
+            "image"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ]
+        },
+        "raw_kitty_apc_count": 0,
+        "native_deletes": 0,
+        "native_uploads": 0,
+        "tmux_dcs_count": 1,
+        "literal_placement_count": 1,
+        "placeholder_count": 1,
+        "line_metrics": {
+          "event": "line",
+          "placeholderWidth": 1,
+          "dcsWidth": 7
+        }
+      }
+    }
+  }
+}

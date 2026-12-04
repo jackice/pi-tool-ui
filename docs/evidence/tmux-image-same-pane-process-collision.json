@@ -1,0 +1,17 @@
+{
+  "host": "Pi TUI source prototype, two fresh Node processes",
+  "command": "python3 tests/pty/tmux-image-process-collision.py --prototype ../pi-tmux-host-prototype",
+  "exit_code": 0,
+  "pane": "%0",
+  "seed_mode": "independent random seeds",
+  "image_ids": [8084711, 9196284],
+  "collision": false,
+  "forced_collision_check": {
+    "command": "python3 tests/pty/tmux-image-process-collision.py --prototype ../pi-tmux-host-prototype --seed 0x800000",
+    "exit_code": 0,
+    "image_ids": [8388608, 8388608],
+    "collision": true
+  },
+  "cause": "Each process starts its image-frame seed independently at random, then advances by 0x10000 per frame; images within a frame use consecutive IDs. This matches OMP's probabilistic allocation model.",
+  "scope_limit": "The random sample shows different IDs, not a uniqueness guarantee. Forced identical seeds reproduce a collision. The probe does not transmit uploads to Ghostty or observe terminal-side overwrite/delete behavior."
+}

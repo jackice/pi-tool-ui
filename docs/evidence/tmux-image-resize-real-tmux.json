@@ -1,0 +1,51 @@
+{
+  "host": "Pi source and real tmux with synthetic outer PTY",
+  "resize": {
+    "fullscreen": {
+      "original_placement": {
+        "a": "p",
+        "U": "1",
+        "i": "6932600",
+        "c": "24",
+        "r": "12",
+        "q": "2"
+      },
+      "resized_placement": {
+        "a": "p",
+        "U": "1",
+        "i": "6932600",
+        "c": "8",
+        "r": "4",
+        "q": "2"
+      },
+      "resize_uploads": 0,
+      "placement_updates": 1,
+      "targeted_placement_deletes": 1,
+      "neighbor_pane_graphics": 0,
+      "tool_executions": 1
+    },
+    "regular": {
+      "original_placement": {
+        "a": "p",
+        "U": "1",
+        "i": "4388263",
+        "c": "24",
+        "r": "12",
+        "q": "2"
+      },
+      "resized_placement": {
+        "a": "p",
+        "U": "1",
+        "i": "4388263",
+        "c": "8",
+        "r": "4",
+        "q": "2"
+      },
+      "resize_uploads": 0,
+      "placement_updates": 1,
+      "targeted_placement_deletes": 1,
+      "neighbor_pane_graphics": 0,
+      "tool_executions": 1
+    }
+  }
+}

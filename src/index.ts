@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 import { getLanguageFromPath, highlightCode, type ExtensionAPI } from '@earendil-works/pi-coding-agent';
-import { Container, Text } from '@earendil-works/pi-tui';
+import { Box, Container, Text } from '@earendil-works/pi-tui';
 
 import { cloneDefaultConfig, mapLegacyConfig, type ToolUiConfig } from './config.js';
 import { createRequire } from 'node:module';
@@ -12,7 +12,7 @@ import { migrateSettingsFile, migrationReport } from './migration.js';
 
 const requireLocal = createRequire(import.meta.url);
 const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
-const bashDeps = { highlightCode, Text };
+const bashDeps = { highlightCode, Text, Box };
 
 function lazyViewFactory(path: string, exportName: string, config: () => ToolUiConfig, deps: object): RendererFactory {
   return (original: RendererLike) => {
@@ -108,7 +108,7 @@ export default async function (pi: ExtensionAPI) {
     edit: lazyDiffFactory('edit', () => config),
     hashline: lazyDiffFactory('hashline', () => config),
     bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, bashDeps),
-    write: lazyViewFactory('./renderers/write.js', 'createWriteFactory', () => config, uiDeps),
-    read: lazyViewFactory('./renderers/read.js', 'createReadFactory', () => config, uiDeps),
+    write: lazyViewFactory('./renderers/write.js', 'createWriteFactory', () => config, { ...uiDeps, Box }),
+    read: lazyViewFactory('./renderers/read.js', 'createReadFactory', () => config, { ...uiDeps, Box }),
   }) as never);
 }

@@ -1,0 +1,54 @@
+{
+  "pi_version": "1.7.0",
+  "cases": {
+    "success": {
+      "args_equal": true,
+      "result_equal": true,
+      "files_equal": true,
+      "executions": 1,
+      "files": [
+        "out.txt"
+      ],
+      "result_preview": "Successfully wrote to out.txt"
+    },
+    "many": {
+      "args_equal": true,
+      "result_equal": true,
+      "files_equal": true,
+      "executions": 1,
+      "files": [
+        "many.txt"
+      ],
+      "result_preview": "Successfully wrote to many.txt"
+    },
+    "unicode": {
+      "args_equal": true,
+      "result_equal": true,
+      "files_equal": true,
+      "executions": 1,
+      "files": [
+        "unicode.txt"
+      ],
+      "result_preview": "Successfully wrote to unicode.txt"
+    },
+    "empty": {
+      "args_equal": true,
+      "result_equal": true,
+      "files_equal": true,
+      "executions": 1,
+      "files": [
+        "empty.txt"
+      ],
+      "result_preview": "Successfully wrote to empty.txt"
+    },
+    "error": {
+      "args_equal": true,
+      "result_equal": true,
+      "files_equal": true,
+      "executions": 1,
+      "files": [],
+      "result_preview": "EISDIR: illegal operation on a directory, open '/private<work>/dir'"
+    }
+  },
+  "passed": true
+}

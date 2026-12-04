@@ -1,6 +1,84 @@
 # 实施状态
 
-当前批次：1.2.2 已提升到 `latest` 并部署生产（依赖 pi-ui 0.9.0）。生产配置 `toolUi.tools.*.layout=omp`，备份见 `docs/evidence/production-deploy.json`。基线与指纹见 [compatibility.md](compatibility.md)，门禁见文末。
+当前批次：pi-ui 0.9.3 / pi-tool-ui 1.2.6 已发布并提升 `latest`，生产扩展树已切换；生产 settings 未改，运行中的 Pi 需重启/reload 生效。生产配置 `toolUi.tools.*.layout=omp`，备份见 `docs/evidence/production-deploy-1.2.6.json` 与 `~/.pi/agent/backups/tool-ui-1.2.6-20261201-171003`。基线与指纹见 [compatibility.md](compatibility.md)，门禁见文末。
+
+## 稳定流式视口（Write，SV0–SV2）
+
+实施依据 `dotfiles/docs/pi-ui/pi-tool-ui-stable-streaming-viewport-plan-v1.1.md`。状态只使用 passed/running/pending/blocked/not-enabled。
+
+版本与基线（2026-12-01）：
+
+| 项 | 实际值 |
+|---|---|
+| Pi / Node | 1.7.0 / v25.9.0 |
+| pi-ui HEAD | `8b93018` + 工作树（0.9.3 未发布；本机候选 tarball） |
+| pi-tool-ui HEAD | `047f29e` + 工作树（1.2.5） |
+| 生产安装 | `@jackice/pi-tool-ui@1.2.5`（sha512-t8Rwgyig4uL+TA8NrUmMToM7J3YMN5MePuzPsVsZLjezImYntM3G7LBvLXabpZGiLhoirF541qYefeFn7HvSGA==），`@jackice/pi-ui@0.9.2`（sha512-GWUkDJj2EaVcH+jk2RwFz7FyUKaolnAOLTyBPkVw30Naw11Uq/4rIQAIGwboeQsz3XfmiWlxB6n2B7lNoI9eXw==） |
+| 基线测试 | pi-ui 246、pi-tool-ui 74，改动前全绿 |
+
+F01–F12 复核：F01/F02/F03/F05/F07/F08 仍存在并已在本切片修正（Write 稳定路径）；F04 修正 `setProps` 的高亮缓存 no-op 失效，仍保留每帧新建 Panel/CodeBlock；F06 保持既有缺失参数/legacy 契约；F09/F12 不属本切片；F10 主题键改为完整 revision，行数仍由 adapter 扫描；F11 新字段已进入解析、默认与 README。
+
+| 项 | 状态 | 证据与缺口 |
+|---|---|---|
+| SV0-01/02 版本与基线 | passed | 上述版本矩阵；两个 repo 现有 lockfile 下 typecheck/test/build/lint 全绿 |
+| SV0-03/04 真实流式帧 | passed | `tests/pty/write-viewport-provider.ts` 驱动真实 Pi 1.7.0，40/80/120 列共 1,822 帧；`docs/evidence/write-stable-viewport-pty.json` |
+| SV0-05 slot 顺序 | passed（本 fixture） | 探针实测 renderCall→renderResult；call 回调在 args 更新时重新建立，final 后 Call 渲染为 0 行。其它历史/reload 顺序沿用既有证据，未重跑 |
+| SV1-01 纯 helper | passed | `layoutTailViewport` 10,000 组固定种子属性测试：`0<=H<=C`、同 epoch 不减、摘要行计入预算、最新行不被挤出 |
+| SV1-02 CodeBlock | passed | 可选 `stableViewport` 只影响折叠 tail；旧路径 snapshot/单测不变；摘要与可见行共享容量 |
+| SV1-03 WriteView | passed | 同宽主题切换保持高度；终态释放；窄宽隐藏 gutter；C=1 footer 提示 |
+| SV1-04 真实尾部/安全 | passed | `tailSource` 覆盖 100/20,001 行、>1 MiB、CRLF、空行、超长 UTF-8 后缀；不构建全量数组 |
+| SV1-05 缓存 | partial | 高亮单项 memo 保留；未做跨快照增量高亮。集中在 SV4 评估 |
+| SV2-01 配置 | passed | `stableStreamingViewport=true`、`streamingViewportRows=12`（2..100）；非法值关闭 Write 并诊断；README 已更新 |
+| SV2-02/03 生命周期 | passed | 调用级 `ViewportRuntime` 存在 `context.state`；每次 renderCall 清理旧 prepared；同轮同宽只用一次 result 渲染；同轮失败不回退旧缓存 |
+| SV2-04 终态 | passed | final 一次切换 Head；迟到 partial 保留最后 final；错误走原生诊断，不进入稳定视口 |
+| SV2-05 PTY A/B | passed | 40/80/120 列：stable 高度单调到 14 后冻结；baseline 在 17–21 间波动；写入字节完全一致 |
+| SV4-01/02 性能 | partial | `pi-ui#npm run bench:viewport`（919 更新×3 轮，无 highlighter）：stable stream p95 0.059ms，legacy 0.084ms；`pi-tool-ui#npm run bench:viewport`（真实宿主 highlighter）：stable p95 0.85ms，legacy 0.28ms，单次最大 7.4ms，均远低于 15ms 绝对预算；相对生产 A 组未采样，不宣称 G4 通过；原始样本 `docs/evidence/{viewport-bench,write-viewport-bench}.json` |
+| SV3-01 Write 等价 | passed | `write-stable-equivalence.py`：success/many/unicode/empty/error 的 args、模型可见 result、文件字节、执行次数 ON/OFF 完全一致；`docs/evidence/write-stable-equivalence.json` |
+| SV3-02 集成/压缩 | partial | `integration-matrix.py`（Pi 1.7）：Bash/Write/Read OFF/ON 的 results/details/files 一致、各执行一次、卡片互斥、`/reload` 不重跑；`bash-compressor.py` 通过。Approval Gate PTY 在 Pi 1.7 等待旧 `navigate` 文案超时，未归因到本切片；Edit/Hashline/图片/LSP 未重跑 |
+| 独立评审 | passed | `ViewportReview` 首轮：无 Blocker，1 High（尾随 LF/跨行控制序列高亮行数错位）+ 5 Medium（迟到 partial 守卫不可达、final 未释放 callKey、stable=false 回退布局翻转、超长单行编码无界、bench max 取错）+ 3 Low；全部已修复并加回归：逐行 sanitize 高亮、final 后隐藏 Call/重绑 resultView、final 释放 callKey、仅支持 viewport 时使用 running、`clampUtf8Tail` 有界后缀、bench 排序 max、highlighter 身份缓存、C=1 实际 gutter、digits epoch 状态。复核：H1、M1–M4、L1、L3 closed；M5 证据已按排序 max 重跑；L2 残余（C=1 未计入 `previousDigits`）已修复并加测试；无 open Blocker/High |
+| SV4 冷启动/启动时延 | passed | 20 次冷启动×5 组：stable 相对生产 1.2.5 启动 +9.9ms（<=20ms）；`docs/evidence/viewport-startup-rss.json` |
+| SV4 空闲内存 | passed（physical footprint） | 静置 3s + 两次测试 GC 后 `vmmap` private footprint：stable 98.40MiB vs 生产 96.95MiB，Δ+1.45MiB（≤2MiB）；RSS 中位数 Δ+2.64MiB 受 shared/file-backed pages 与 V8 GC 时序影响，作为参考上报，不作为门禁；stable−legacy footprint Δ≈0.05MiB；`docs/evidence/viewport-startup-rss.json` |
+| SV4 长会话 heap | passed | 1000 次 Write（streaming+partial+final，保留 state/gate）：stable 相对 legacy -0.68MiB（<=2MiB）；`docs/evidence/viewport-history-heap.json` |
+| SV5-01 OutputBlock/BashView | passed | `OutputBlock` 可选 `stableViewport`（摘要计入预算、保留最新行、ANSI/SGR 与安全限制）；`BashView` opt-in、命令区不变、C=1 footer 提示；单测覆盖 |
+| SV5-02 Bash renderer | passed（配置默认关闭） | `stableStreamingViewport` 默认 `false`；调用级 `BashViewportRuntime`、final 释放、expanded 重置；单测覆盖 |
+| SV5-03 Bash PTY A/B | partial | 40/80/120 列真实 Pi：stable 输出高度单调到容量后冻结、最新行可见；stable 比 legacy 少 1 行（摘要入预算）；`docs/evidence/bash-stable-viewport-pty.json`。Gate/Compressor/长会话 Bash 未重跑 |
+| G5-Bash | partial | Bash PTY 40/80/120 + Compressor 通过；Approval Gate 组合与长会话未验证；默认关闭，不宣称 G5 通过 |
+| SV6-01 文档 | passed | README 配置表、CHANGELOG、本状态页与证据路径已更新 |
+| SV6-02 发布 | passed（latest，生产已装） | 实际打包 `@jackice/pi-ui@0.9.3`（sha512-3XeSRbWfIULc8TfhAD+vpvyhXPHuTxoooJsE7uKM4HnHCm0UBCxciAmwA9J/xpLtMbOrtwzcrghaAvBv234Wpg==）与 `@jackice/pi-tool-ui@1.2.6`（sha512-jBvbgiMHkAUs0AnxKsTKUtwLtT8vmzFHzAszoT3lwEHqRkjIEdWrF2IN8Z9XCOpZPHcPHQw+03xRQdLB1xZYhA==）；install 后单一 pi-ui、无 pi-tui 副本、默认 Card First 无裸帧；发布步骤见 `docs/release-1.2.6.md`；`docs/evidence/release-1.2.6.json` |
+| SV6-03 回滚 | passed（本地，备份已留） | 一级 `stableStreamingViewport=false`/`cardFirst=false` 启动通过；二级恢复已发布 1.2.5/0.9.2 并在移除新字段后启动通过；生产升级待授权 |
+| G6 | passed | 0.9.3/1.2.6 已发布 `latest` 并在生产扩展树安装；备份 `~/.pi/agent/backups/tool-ui-1.2.6-20261201-171003`；生产 smoke 8 帧全卡片、裸帧 0；`docs/evidence/production-deploy-1.2.6.json` |
+
+回滚：一级为 `toolUi.tools.write.stableStreamingViewport=false`；二级恢复 SV0 记录的 1.2.5/0.9.2 安装产物并移除新字段（旧 strict parser 会拒绝未知键）。
+
+## v1.2 Card First 增量
+
+对账：v1.1 的 SV0–SV6、T01–T24、A01–A18 保留；共享 Slot 未改，已通过证据不重跑。F13–F16 复核为 still-present（Bash Call 为 Text、exporter 对模板工具只渲染 Result），因此 CF 仅覆盖 Write/Bash 首帧与交接，不改变 Read/Edit/Hashline。
+
+配置：`tools.write.cardFirst` / `tools.bash.cardFirst`（OMP 专用，boolean）。代码支持开启；**候选默认 `false`**，因为 CF 门禁尚未全部关闭（历史/错误/无结果导出、完整独立审阅未完成）。关闭即回到原首帧策略，不影响 viewport。
+
+| 项 | 状态 | 证据与缺口 |
+|---|---|---|
+| SV0-CF1 对账 | passed | 上述 F13–F16、现有 slot-pair 与 viewport 证据；新增 CF provider |
+| SV2-CF1 Write CF | passed | 缺失 content/path 时首个 Call 即真实 WriteView；status streaming→pending→running；legacy 忽略；单测与 PTY |
+| SV2-CF2 Write CF PTY | passed | 40/80/120×3：ON 裸帧 0、首个可见帧为卡片；OFF 基线 26–28 个裸帧；快速完成 ON 卡片；多调用/历史见 T33 |
+| SV3-CF1 Write 导出 | partial | 真实 `/export` success/error/empty/no-result：OFF/ON entries 语义一致、无自定义预渲染、无重复卡片、内容/错误保留；no-result 的 Call 在宿主模板中不呈现（既有行为）；历史回放另由 T33 覆盖 |
+| SV4-CF1 CF 性能 | passed（微基准，Reviewer 复核） | `bench:card-first` 注入真实 Box（compact）：冷首帧 Write 6.3ms、Bash 1.7ms（≤20ms），三轮原始值均记录；warm 首帧 p95 0.015/0.008ms（≤15ms）；OFF/ON 热路径满足 0.2ms 附加预算 |
+| SV5-CF1 Bash CF | passed | 缺失/分片 command 使用真实 BashView 占位；pending/running 状态；legacy/关闭回退裸命令；单测 |
+| SV5-CF2 Bash CF PTY/导出 | passed | 40/80/120×3：ON 裸帧 0、首帧卡片；OFF 43–45 个裸帧；快速完成、ANSI（content 保留）、empty/error/cancel（无执行计数）与 Compressor 卡片通过；导出 success/error/empty/no-result 通过 |
+| T25/T26/T27/T34 | passed | CF PTY 与单测覆盖卡片首帧、占位、pending/running、OFF/ON 独立开关；T35 宽度覆盖 40/80/120，resize/theme/expand CF 专项未单列 |
+| T28 | passed | Bash empty/no-output、立即 final、错误与取消均为单卡片；无结果导出 ON/OFF 一致 |
+| T29 | passed | 单测覆盖 cache hit、stale prepared、重复 final、迟到 partial；renderer 重绑 resultView |
+| T30 | passed | 既有适配/render/failedWidth/零行回退；新增 vi.mock 注入 Write/Bash View 模块加载失败：Write 回退安全文本、Bash 回退原命令文本，不抛到宿主 |
+| T33 | passed（缩放） | 100 次快调用（80 列，Write/Bash 交错）无裸帧/重复/终态后 Call 复活；40/120 各 20 次；host cycle 断言每个周期至多一个可见 Slot、首个可见后无全隐藏；历史回放仅卡片帧 |
+| T31 | partial | headless Chrome 可见 DOM：success/error/empty 标记计数 ON/OFF 相等、无自定义卡片框；no-result 时模板不呈现 Call（visible marker 0，既有 Result-only 模板行为），ON/OFF 一致 |
+| T32 | passed | Bash ANSI content 保留（PTY raw 不保留 SGR）、empty/error/cancel 卡片与诊断、Compressor 卡片；取消执行计数 0 |
+| G2-CF-Write | passed（CF 专项） | 首帧 Card/裸帧 0/互斥/性能/导出成功/错误/空/无结果数据一致；独立 Reviewer 复核 M1–M4/L1–L3 全 closed，无 Blocker/High |
+| G5-CF-Bash | passed（CF 专项） | 首帧 Card/裸帧 0/互斥/ANSI/empty/error/cancel/Compressor/性能/导出通过；独立 Reviewer 无 Blocker/High。候选默认仍关闭 |
+| G4（候选口径） | passed（physical footprint） | 冷启动 Δ+4.2ms；private footprint Δ+1.45MiB（≤2MiB）；长会话 heap Δ−0.68MiB；CF/Reviewer 通过。RSS 中位数 Δ+2.64MiB 作为参考上报，不作为门禁；发布/生产仍 pending |
+| CF 独立评审 | passed | `CardFirstReview`：首轮无 Blocker/High，M1 性能基准 compact、M2 cold 取样、M3 cycle 互斥、M4 可见 DOM、L1 背景相位、L2 空命令回退、L3 四组合矩阵全部 closed；无新增功能问题 |
+| Card First 默认值 | passed | CF 与 G4（footprint）通过后，Write/Bash `cardFirst` 默认改为 `true`；关闭仍可独立回滚；Bash viewport 保持默认 `false` |
+
+Card First 回滚：仅设 `tools.write.cardFirst=false` / `tools.bash.cardFirst=false`，保留 viewport 开关；旧 strict parser 回滚时需删除该字段。
 
 ## 1.2.0 OMP 布局候选
 

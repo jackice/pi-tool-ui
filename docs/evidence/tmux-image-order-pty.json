@@ -1,0 +1,64 @@
+{
+  "pi_version": "1.7.0",
+  "host": "PTY with simulated tmux detection",
+  "cases": {
+    "fullscreen": {
+      "image_order": {
+        "final": {
+          "event": "image_order_result",
+          "toolCallId": "image-order-probe",
+          "kinds": [
+            "text",
+            "image",
+            "text",
+            "image",
+            "text"
+          ],
+          "text": [
+            "ORDER_TEXT_BEFORE",
+            "ORDER_TEXT_MIDDLE",
+            "ORDER_TEXT_AFTER"
+          ],
+          "mimeTypes": [
+            "image/png",
+            "image/png"
+          ],
+          "imageHashes": [
+            "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+            "4bb1400dcc2a6ab116a6c6277ff692e97bbc5de67d730cd74593c04138e425b9"
+          ]
+        },
+        "marker_count": 1
+      }
+    },
+    "regular": {
+      "image_order": {
+        "final": {
+          "event": "image_order_result",
+          "toolCallId": "image-order-probe",
+          "kinds": [
+            "text",
+            "image",
+            "text",
+            "image",
+            "text"
+          ],
+          "text": [
+            "ORDER_TEXT_BEFORE",
+            "ORDER_TEXT_MIDDLE",
+            "ORDER_TEXT_AFTER"
+          ],
+          "mimeTypes": [
+            "image/png",
+            "image/png"
+          ],
+          "imageHashes": [
+            "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+            "4bb1400dcc2a6ab116a6c6277ff692e97bbc5de67d730cd74593c04138e425b9"
+          ]
+        },
+        "marker_count": 1
+      }
+    }
+  }
+}

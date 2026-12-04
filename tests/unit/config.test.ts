@@ -105,6 +105,9 @@ describe('新配置校验', () => {
       output: { previewRows: 12, ansi: true, showTruncation: true, showFullOutputPath: true },
       showDuration: true,
       showCwd: false,
+      stableStreamingViewport: false,
+      streamingViewportRows: 12,
+      cardFirst: true,
     });
   });
 });
@@ -129,5 +132,96 @@ describe('layout 配置', () => {
     expect(config.tools.bash.enabled).toBe(false);
     expect(config.tools.read.layout).toBe('omp');
     expect(diagnostics.some((item) => item.includes('bash'))).toBe(true);
+  });
+});
+
+describe('Write 稳定视口配置', () => {
+  test('默认开启且容量为 12', () => {
+    expect(DEFAULT_CONFIG.tools.write.stableStreamingViewport).toBe(true);
+    expect(DEFAULT_CONFIG.tools.write.streamingViewportRows).toBe(12);
+  });
+
+  test('接受 boolean 与 2..100 整数', () => {
+    const diagnostics: string[] = [];
+    const config = parseToolUiConfig({
+      enabled: true,
+      tools: { write: { enabled: true, stableStreamingViewport: false, streamingViewportRows: 2 } },
+    }, diagnostics);
+    expect(diagnostics).toEqual([]);
+    expect(config.tools.write.stableStreamingViewport).toBe(false);
+    expect(config.tools.write.streamingViewportRows).toBe(2);
+
+    const large = parseToolUiConfig({
+      enabled: true,
+      tools: { write: { enabled: true, stableStreamingViewport: true, streamingViewportRows: 100 } },
+    }, []);
+    expect(large.tools.write.streamingViewportRows).toBe(100);
+  });
+
+  test('非法容量关闭 Write 并给一次诊断，不静默改写', () => {
+    for (const rows of [1, 101, 2.5, '12', null]) {
+      const diagnostics: string[] = [];
+      const config = parseToolUiConfig({
+        enabled: true,
+        tools: { write: { enabled: true, streamingViewportRows: rows } },
+      }, diagnostics);
+      expect(config.tools.write.enabled).toBe(false);
+      expect(diagnostics).toEqual(['toolUi.tools.write 配置无效，已关闭该工具']);
+    }
+  });
+
+  test('旧配置缺省新字段保持开启', () => {
+    const config = parseToolUiConfig({
+      enabled: true,
+      tools: { write: { enabled: true, layout: 'omp', maxPreviewRows: 1 } },
+    }, []);
+    expect(config.tools.write.stableStreamingViewport).toBe(true);
+    expect(config.tools.write.streamingViewportRows).toBe(12);
+    expect(config.tools.write.maxPreviewRows).toBe(1);
+  });
+});
+
+describe('Card First 配置', () => {
+  test('Write/Bash 默认开启，可独立关闭且 legacy 忽略', () => {
+    expect(DEFAULT_CONFIG.tools.write.cardFirst).toBe(true);
+    expect(DEFAULT_CONFIG.tools.bash.cardFirst).toBe(true);
+    const diagnostics: string[] = [];
+    const config = parseToolUiConfig({
+      enabled: true,
+      tools: {
+        write: { enabled: true, cardFirst: false },
+        bash: { enabled: true, cardFirst: false },
+      },
+    }, diagnostics);
+    expect(diagnostics).toEqual([]);
+    expect(config.tools.write.cardFirst).toBe(false);
+    expect(config.tools.bash.cardFirst).toBe(false);
+
+    const invalid = parseToolUiConfig({
+      enabled: true,
+      tools: { write: { enabled: true, cardFirst: 'yes' } },
+    }, []);
+    expect(invalid.tools.write.enabled).toBe(false);
+  });
+});
+
+describe('Bash 稳定视口配置', () => {
+  test('默认关闭并进行容量校验', () => {
+    expect(DEFAULT_CONFIG.tools.bash.stableStreamingViewport).toBe(false);
+    expect(DEFAULT_CONFIG.tools.bash.streamingViewportRows).toBe(12);
+    const diagnostics: string[] = [];
+    const config = parseToolUiConfig({
+      enabled: true,
+      tools: { bash: { enabled: true, stableStreamingViewport: true, streamingViewportRows: 20 } },
+    }, diagnostics);
+    expect(diagnostics).toEqual([]);
+    expect(config.tools.bash.stableStreamingViewport).toBe(true);
+    expect(config.tools.bash.streamingViewportRows).toBe(20);
+
+    const invalid = parseToolUiConfig({
+      enabled: true,
+      tools: { bash: { enabled: true, streamingViewportRows: 1 } },
+    }, []);
+    expect(invalid.tools.bash.enabled).toBe(false);
   });
 });

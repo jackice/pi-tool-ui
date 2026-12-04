@@ -134,3 +134,87 @@ describe('Bash omp pair gate', () => {
     expect(patch.renderCall).toBeUndefined();
   });
 });
+
+describe('Bash omp 稳定输出视口', () => {
+  const plain = { fg: (_token: string, text: string) => text, bold: (text: string) => text } as never;
+  class Text {
+    constructor(public text: string) {}
+    render(width: number) { return this.text.split('\n').map((line) => line.slice(0, Math.max(0, width))); }
+  }
+
+  function setup(overrides: Record<string, unknown> = {}) {
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.enabled = true;
+    Object.assign(config.tools.bash, { enabled: true, layout: 'omp', stableStreamingViewport: true, ...overrides });
+    const patch = createBashFactory(() => config, { highlightCode: () => [], Text: Text as never })({ renderCall: () => undefined, renderResult: () => undefined });
+    const ctx = { state: {}, args: { command: 'run' }, toolCallId: 'bash-stable', isError: false, isPartial: true };
+    const lines = Array.from({ length: 30 }, (_, index) => `row ${index + 1}`);
+    return { patch, ctx, lines };
+  }
+
+  test('partial 输出高度单调到容量后固定', () => {
+    const { patch, ctx, lines } = setup();
+    const render = patch.renderResult!;
+    const heights: number[] = [];
+    for (let count = 1; count <= lines.length; count++) {
+      const gate = render(
+        { content: [{ type: 'text', text: lines.slice(0, count).join('\n') }], details: undefined },
+        { isPartial: true, expanded: false },
+        plain,
+        ctx as never,
+      ) as { render: (width: number) => string[] };
+      heights.push(gate.render(60).length);
+    }
+    for (let index = 1; index < heights.length; index++) {
+      expect(heights[index]).toBeGreaterThanOrEqual(heights[index - 1]!);
+    }
+    expect(heights.slice(11)).toEqual(Array(19).fill(16));
+  });
+
+  test('final 切回既有尾部预览，expand 不沿用固定高度', () => {
+    const { patch, ctx, lines } = setup();
+    const render = patch.renderResult!;
+    (render(
+      { content: [{ type: 'text', text: lines.join('\n') }], details: undefined },
+      { isPartial: true, expanded: false },
+      plain,
+      ctx as never,
+    ) as { render: (width: number) => string[] }).render(60);
+    const final = render(
+      { content: [{ type: 'text', text: lines.join('\n') }], details: undefined },
+      { isPartial: false, expanded: false },
+      plain,
+      ctx as never,
+    ) as { render: (width: number) => string[] };
+    const finalText = final.render(60).join('\n');
+    expect(finalText).toContain('more rows');
+    expect(finalText).toContain('row 30');
+
+    const expanded = render(
+      { content: [{ type: 'text', text: lines.join('\n') }], details: undefined },
+      { isPartial: true, expanded: true },
+      plain,
+      ctx as never,
+    ) as { render: (width: number) => string[] };
+    const expandedText = expanded.render(60).join('\n');
+    expect(expandedText).toContain('row 1');
+    expect(expandedText).not.toContain('earlier output hidden');
+  });
+
+  test('关闭开关时保持旧输出预览', () => {
+    const { lines } = setup({ stableStreamingViewport: false });
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.enabled = true;
+    Object.assign(config.tools.bash, { enabled: true, layout: 'omp', stableStreamingViewport: false });
+    const off = createBashFactory(() => config, { highlightCode: () => [], Text: Text as never })({ renderCall: () => undefined, renderResult: () => undefined });
+    const gate = off.renderResult!(
+      { content: [{ type: 'text', text: lines.join('\n') }], details: undefined },
+      { isPartial: true, expanded: false },
+      plain,
+      { state: {}, args: { command: 'run' }, toolCallId: 'off', isError: false, isPartial: true },
+    ) as { render: (width: number) => string[] };
+    const text = gate.render(60).join('\n');
+    expect(text).toContain('more rows');
+    expect(text).not.toContain('earlier output hidden');
+  });
+});

@@ -1,0 +1,59 @@
+{
+  "host": "Pi source and real tmux, synthetic outer PTY",
+  "cases": {
+    "fullscreen": {
+      "single": {
+        "forwarded": [
+          "a=t",
+          "a=p",
+          "a=d"
+        ],
+        "upload_before_placeholder": true,
+        "tool_executions": 1
+      },
+      "split": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "vertical": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "reattach": {
+        "automatic_upload": false,
+        "manual_refresh_reuploads": true,
+        "old_id_addressed_on_new_client": false,
+        "tool_executions": 1
+      }
+    },
+    "regular": {
+      "single": {
+        "forwarded": [
+          "a=t",
+          "a=p",
+          "a=d"
+        ],
+        "upload_before_placeholder": true,
+        "tool_executions": 1
+      },
+      "split": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "vertical": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "reattach": {
+        "automatic_upload": false,
+        "manual_refresh_reuploads": true,
+        "old_id_addressed_on_new_client": false,
+        "tool_executions": 1
+      }
+    }
+  }
+}

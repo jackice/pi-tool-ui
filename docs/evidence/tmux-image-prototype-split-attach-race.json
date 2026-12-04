@@ -1,0 +1,36 @@
+{
+  "scenario": "regular horizontal split after replacing the synthetic tmux shim with real tmux in both panes",
+  "source": "User-provided SPLIT TRACE",
+  "observations": {
+    "first": {
+      "read_calls": 1,
+      "expanded_image_results": 2,
+      "uploads": 0,
+      "placements": 0,
+      "placeholder_cells": 0
+    },
+    "second": {
+      "read_calls": 1,
+      "expanded_image_results": 3,
+      "uploads": 1,
+      "placements": 1,
+      "placeholder_cells": 288
+    }
+  },
+  "hypothesis": "The first pane may have triggered the host's one-shot capability probe before the asynchronously launched tmux client was visible.",
+  "attempted_fix": "The demo waits for exactly one supported Ghostty client and allow-passthrough=on before auto-expanding any pane.",
+  "follow_up": "The subsequent host trace reported unsupported-terminal for pane %0 and supported xterm-256color for pane %1. The attach-race hypothesis is disproven. The first pane was launched directly by tmux, while the second pane used an env wrapper that explicitly forwarded TERM_PROGRAM. The first-pane command now uses that same explicit environment wrapper.",
+  "resolution": {
+    "root_cause": "The split demo used allow-passthrough=on. In the full Pi split reproduction, tmux parsed the Pi panes' wrapped upload and placement commands but did not emit them to the outer client PTY. Using allow-passthrough=all for this isolated split demo forwards both visible pane streams. The demo also now starts Pi only after the supported client is attached.",
+    "verification": {
+      "tmux": "3.8",
+      "application": "Pi source prototype, regular mode, horizontal split",
+      "client_capture": "direct PTY relay",
+      "first_pane": {"uploads": 1, "placements": 1, "default_id_placements": 1},
+      "second_pane": {"uploads": 1, "placements": 1, "default_id_placements": 1},
+      "outer_client": {"uploads": 2, "placements": 2, "default_id_placements": 2, "placeholder_cells": 768},
+      "result": "OUTER CLIENT RECEIVED KITTY APC"
+    }
+  },
+  "assessment": "Pi-to-tmux-to-client PTY forwarding is now verified for both panes. A real Ghostty raster check remains the final visual acceptance."
+}

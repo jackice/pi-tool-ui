@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "scope": "Pi 1.7.0 isolated source prototype",
+  "checks": {
+    "pi_tui_build": {
+      "command": "npm --prefix packages/tui run build",
+      "result": "pass"
+    },
+    "coding_agent_unbundled_build": {
+      "command": "npm --prefix packages/coding-agent run build:unbundled",
+      "result": "pass"
+    },
+    "declarations": {
+      "result": "pass",
+      "entries": [
+        "packages/tui/dist/tui.d.ts: TUI.createImagePreview, supportsImagePreview, disableImagePreviews, refreshImagePreviews; tmux backend methods are private",
+        "packages/coding-agent/dist/core/extensions/types.d.ts: ToolRenderContext.createImagePreview"
+      ]
+    },
+    "package_dry_run": {
+      "result": "pass",
+      "packages": [
+        "@earendil-works/pi-tui@1.7.0",
+        "@earendil-works/pi-coding-agent@1.7.0"
+      ],
+      "command": "npm pack --dry-run --ignore-scripts (run from each package directory)"
+    },
+    "runtime_dependencies": {
+      "result": "pass",
+      "new_dependencies": [],
+      "basis": "Prototype changes do not modify package manifests or lockfiles."
+    }
+  },
+  "api_review": {
+    "status": "blocked_pending_contract_freeze",
+    "findings": [
+      "The exported TUI declaration now uses backend-neutral image-preview methods; the Kitty/tmux encoder and capability probe remain private implementation details.",
+      "ToolRenderContext.createImagePreview is an optional public extension contract in the generated coding-agent declaration. The TUI public preview hooks and lifecycle controls still need upstream API review and compatibility commitment.",
+      "Both prototype packages retain version 1.7.0, and coding-agent depends on the exact pi-tui version 1.7.0; a distributable release therefore needs a coordinated versioned package set rather than reusing the published versions."
+    ],
+    "not_verified": [
+      "Upstream acceptance and compatibility commitment for the public API.",
+      "Final candidate package contents and consumer integration against the versioned package set."
+    ]
+  },
+  "limitations": [
+    "Package dry-run confirms file selection, not installation or runtime behavior of a released package.",
+    "This audit does not approve publishing or change package versions."
+  ]
+}

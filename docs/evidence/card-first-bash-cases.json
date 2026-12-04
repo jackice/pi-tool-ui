@@ -1,0 +1,24 @@
+{
+  "pi_version": "1.7.0",
+  "cases": {
+    "ansi": {
+      "card": true,
+      "ansi_content": true,
+      "pty_raw_ansi": false
+    },
+    "empty": {
+      "card": true,
+      "error": false
+    },
+    "error": {
+      "card": true,
+      "error": true
+    },
+    "cancel": {
+      "card": true,
+      "aborted": true,
+      "runs": 0
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,377 @@
+{
+  "host": "Pi source with synthetic PTY",
+  "image_order": {
+    "fullscreen": {
+      "enabled": {
+        "mode": "fullscreen",
+        "host_enabled": true,
+        "block_kinds": [
+          "text",
+          "image",
+          "text",
+          "image",
+          "text"
+        ],
+        "text_order": [
+          "ORDER_TEXT_BEFORE",
+          "ORDER_TEXT_MIDDLE",
+          "ORDER_TEXT_AFTER"
+        ],
+        "image_hashes": [
+          "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+          "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+        ],
+        "fixture_dimensions": [
+          [
+            16,
+            16
+          ],
+          [
+            320,
+            180
+          ]
+        ],
+        "distinct_image_ids": [
+          8388608,
+          8388609
+        ],
+        "uploads": 2,
+        "placements": 2,
+        "screen_order": [
+          "text-before",
+          "image-1",
+          "text-middle",
+          "image-2",
+          "text-after"
+        ],
+        "model_payload_result_sequence": [
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_BEFORE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_MIDDLE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_AFTER"
+          }
+        ],
+        "model_payload_content_sequences": [
+          [
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_BEFORE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_MIDDLE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_AFTER"
+            }
+          ]
+        ]
+      },
+      "baseline": {
+        "mode": "fullscreen",
+        "host_enabled": false,
+        "block_kinds": [
+          "text",
+          "image",
+          "text",
+          "image",
+          "text"
+        ],
+        "text_order": [
+          "ORDER_TEXT_BEFORE",
+          "ORDER_TEXT_MIDDLE",
+          "ORDER_TEXT_AFTER"
+        ],
+        "image_hashes": [
+          "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+          "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+        ],
+        "fixture_dimensions": [
+          [
+            16,
+            16
+          ],
+          [
+            320,
+            180
+          ]
+        ],
+        "distinct_image_ids": [],
+        "uploads": 0,
+        "placements": 0,
+        "screen_order": [
+          "text-before",
+          "image-1 omitted",
+          "text-middle",
+          "image-2 omitted",
+          "text-after"
+        ],
+        "model_payload_result_sequence": [
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_BEFORE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_MIDDLE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_AFTER"
+          }
+        ],
+        "model_payload_content_sequences": [
+          [
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_BEFORE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_MIDDLE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_AFTER"
+            }
+          ]
+        ]
+      },
+      "model_payload_unchanged": true
+    },
+    "regular": {
+      "enabled": {
+        "mode": "regular",
+        "host_enabled": true,
+        "block_kinds": [
+          "text",
+          "image",
+          "text",
+          "image",
+          "text"
+        ],
+        "text_order": [
+          "ORDER_TEXT_BEFORE",
+          "ORDER_TEXT_MIDDLE",
+          "ORDER_TEXT_AFTER"
+        ],
+        "image_hashes": [
+          "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+          "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+        ],
+        "fixture_dimensions": [
+          [
+            16,
+            16
+          ],
+          [
+            320,
+            180
+          ]
+        ],
+        "distinct_image_ids": [
+          8388608,
+          8388609
+        ],
+        "uploads": 2,
+        "placements": 2,
+        "screen_order": [
+          "text-before",
+          "image-1",
+          "text-middle",
+          "image-2",
+          "text-after"
+        ],
+        "model_payload_result_sequence": [
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_BEFORE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_MIDDLE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_AFTER"
+          }
+        ],
+        "model_payload_content_sequences": [
+          [
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_BEFORE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_MIDDLE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_AFTER"
+            }
+          ]
+        ]
+      },
+      "baseline": {
+        "mode": "regular",
+        "host_enabled": false,
+        "block_kinds": [
+          "text",
+          "image",
+          "text",
+          "image",
+          "text"
+        ],
+        "text_order": [
+          "ORDER_TEXT_BEFORE",
+          "ORDER_TEXT_MIDDLE",
+          "ORDER_TEXT_AFTER"
+        ],
+        "image_hashes": [
+          "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55",
+          "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+        ],
+        "fixture_dimensions": [
+          [
+            16,
+            16
+          ],
+          [
+            320,
+            180
+          ]
+        ],
+        "distinct_image_ids": [],
+        "uploads": 0,
+        "placements": 0,
+        "screen_order": [
+          "text-before",
+          "image-1 omitted",
+          "text-middle",
+          "image-2 omitted",
+          "text-after"
+        ],
+        "model_payload_result_sequence": [
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_BEFORE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_MIDDLE"
+          },
+          {
+            "type": "image",
+            "mimeType": "image/png",
+            "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+          },
+          {
+            "type": "text",
+            "text": "ORDER_TEXT_AFTER"
+          }
+        ],
+        "model_payload_content_sequences": [
+          [
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_BEFORE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "9b1afa437e577376a9da62c84c628697806519d28bc5fbcacb8868aab1301a55"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_MIDDLE"
+            },
+            {
+              "type": "image",
+              "mimeType": "image/png",
+              "imageHash": "478ae642521d623ff365501d706846a95c825b5609418b850f13c51ccab1f885"
+            },
+            {
+              "type": "text",
+              "text": "ORDER_TEXT_AFTER"
+            }
+          ]
+        ]
+      },
+      "model_payload_unchanged": true
+    }
+  }
+}

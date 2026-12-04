@@ -1,0 +1,14 @@
+{
+  "recording": "/Users/jackice/Downloads/Recording 2026-12-01 at 20-42-33.mp4",
+  "sha256": "63719384e9575ebd04cd240912eb87b63f0f995fb15392bf1593e8c3b8849ff9",
+  "observed": {
+    "cancel_demo_command_started": true,
+    "padded_first_png_rendered_in_ghostty": true
+  },
+  "observed": {
+    "targeted_delete_during_incomplete_upload": false,
+    "second_read_completion_marker": false,
+    "reverse_color_second_png_rendered": false
+  },
+  "result": "Partial visual evidence only; insufficient for G0-12."
+}

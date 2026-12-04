@@ -1,0 +1,35 @@
+{
+  "host": "Pi source and synthetic PTY",
+  "reload_preserves_upload": true,
+  "new_clears_after_frame": true,
+  "cases": {
+    "fullscreen": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 1,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": []
+    },
+    "regular": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 1,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": []
+    }
+  }
+}

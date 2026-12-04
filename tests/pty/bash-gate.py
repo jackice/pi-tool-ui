@@ -16,8 +16,8 @@ import time
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
 version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
-assert version == '1.6.0', version
-assert pi, '需要 Pi 1.6.0'
+assert tuple(int(part) for part in version.split('.')[:2]) >= (1, 6), version
+assert pi, '需要 Pi 1.6+'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 gate = workspace / 'pi-approval-gate'

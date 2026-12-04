@@ -1,0 +1,137 @@
+{
+  "host": "Pi source and real tmux, synthetic outer PTY",
+  "cases": {
+    "fullscreen": {
+      "single": {
+        "forwarded": [
+          "a=t",
+          "a=p",
+          "a=d"
+        ],
+        "upload_before_placeholder": true,
+        "tool_executions": 1
+      },
+      "split": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "vertical": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "reattach": {
+        "automatic_upload": false,
+        "manual_refresh_reuploads": true,
+        "old_id_addressed_on_new_client": false,
+        "tool_executions": 1
+      },
+      "passthrough-off": {
+        "fallback_without_graphics": true,
+        "probe_rejection": "passthrough-off",
+        "tool_executions": 1
+      },
+      "unsupported-terminal": {
+        "fallback_without_graphics": true,
+        "probe_rejection": "unsupported-terminal",
+        "tool_executions": 1
+      },
+      "multiple-clients": {
+        "fallback_without_graphics": true,
+        "probe_rejection": "multiple-clients",
+        "tool_executions": 1
+      },
+      "hidden-pane-refresh": {
+        "hidden_pane_graphics": 0,
+        "manual_visibility_refresh": true,
+        "tool_executions": 1
+      },
+      "settings-toggle": {
+        "settings_off_targeted_delete": true,
+        "settings_on_reuploaded": true,
+        "same_tool_execution": true,
+        "image_id_reused_after_delete": true
+      },
+      "runtime-passthrough-config": {
+        "passthrough_off_graphics": 0,
+        "manual_refresh_after_reenable": true,
+        "tool_executions": 1,
+        "active_resource_during_config_change": false
+      },
+      "runtime-passthrough-existing": {
+        "off_refresh_graphics": 0,
+        "same_client_recovery": true,
+        "delete_before_reupload": true,
+        "image_id_preserved": true,
+        "tool_executions": 1
+      }
+    },
+    "regular": {
+      "single": {
+        "forwarded": [
+          "a=t",
+          "a=p",
+          "a=d"
+        ],
+        "upload_before_placeholder": true,
+        "tool_executions": 1
+      },
+      "split": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "vertical": {
+        "distinct_ids": true,
+        "targeted_deletes": 2,
+        "tool_executions": 2
+      },
+      "reattach": {
+        "automatic_upload": false,
+        "manual_refresh_reuploads": true,
+        "old_id_addressed_on_new_client": false,
+        "tool_executions": 1
+      },
+      "passthrough-off": {
+        "fallback_without_graphics": true,
+        "probe_rejection": "passthrough-off",
+        "tool_executions": 1
+      },
+      "unsupported-terminal": {
+        "fallback_without_graphics": true,
+        "probe_rejection": "unsupported-terminal",
+        "tool_executions": 1
+      },
+      "multiple-clients": {
+        "fallback_without_graphics": true,
+        "probe_rejection": "multiple-clients",
+        "tool_executions": 1
+      },
+      "hidden-pane-refresh": {
+        "hidden_pane_graphics": 0,
+        "manual_visibility_refresh": true,
+        "tool_executions": 1
+      },
+      "settings-toggle": {
+        "settings_off_targeted_delete": true,
+        "settings_on_reuploaded": true,
+        "same_tool_execution": true,
+        "image_id_reused_after_delete": true
+      },
+      "runtime-passthrough-config": {
+        "passthrough_off_graphics": 0,
+        "manual_refresh_after_reenable": true,
+        "tool_executions": 1,
+        "active_resource_during_config_change": false
+      },
+      "runtime-passthrough-existing": {
+        "off_refresh_graphics": 0,
+        "same_client_recovery": true,
+        "delete_before_reupload": true,
+        "image_id_preserved": true,
+        "tool_executions": 1
+      }
+    }
+  }
+}

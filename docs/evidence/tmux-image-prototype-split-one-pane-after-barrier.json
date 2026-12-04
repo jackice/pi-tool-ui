@@ -1,0 +1,21 @@
+{
+  "scenario": "regular horizontal split after PATH correction and attach barrier",
+  "source": "User-provided SPLIT TRACE",
+  "observations": {
+    "first": {
+      "read_calls": 1,
+      "expanded_image_results": 2,
+      "uploads": 0,
+      "placements": 0,
+      "placeholder_cells": 0
+    },
+    "second": {
+      "read_calls": 1,
+      "expanded_image_results": 3,
+      "uploads": 1,
+      "placements": 1,
+      "placeholder_cells": 576
+    }
+  },
+  "assessment": "FAIL for two-pane graphics emission. The result is unchanged after adding the attach barrier, so the prior attach-race explanation was insufficient. The host now logs per-pane capability results and image-preview gate diagnostics; collect those fields before applying another fix."
+}

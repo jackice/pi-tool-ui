@@ -1,6 +1,9 @@
+import type { TuiMouseEvent, TuiMouseEventResult } from '@earendil-works/pi-tui';
+
 export interface PairRenderable {
   render(width: number): readonly string[];
   invalidate?(): void;
+  handleMouse?(event: TuiMouseEvent): TuiMouseEventResult | undefined;
 }
 
 export interface PairState {

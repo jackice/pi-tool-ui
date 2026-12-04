@@ -1,0 +1,59 @@
+{
+  "pi_version": "1.7.0",
+  "tools": {
+    "write": {
+      "success": {
+        "rendered_tools": false,
+        "entries_equal_on_off": true,
+        "no_duplicate_card_html": true,
+        "dom_marker_count": 3
+      },
+      "error": {
+        "rendered_tools": false,
+        "entries_equal_on_off": true,
+        "no_duplicate_card_html": true,
+        "dom_marker_count": 1
+      },
+      "empty": {
+        "rendered_tools": false,
+        "entries_equal_on_off": true,
+        "no_duplicate_card_html": true,
+        "dom_marker_count": 1
+      },
+      "no_result": {
+        "entries_equal_on_off": true,
+        "rendered_tools": false,
+        "visible_call_marker_on": 0,
+        "visible_dom_equal": true
+      }
+    },
+    "bash": {
+      "success": {
+        "rendered_tools": false,
+        "entries_equal_on_off": true,
+        "no_duplicate_card_html": true,
+        "dom_marker_count": 3
+      },
+      "error": {
+        "rendered_tools": false,
+        "entries_equal_on_off": true,
+        "no_duplicate_card_html": true,
+        "dom_marker_count": 2
+      },
+      "empty": {
+        "rendered_tools": false,
+        "entries_equal_on_off": true,
+        "no_duplicate_card_html": true,
+        "dom_marker_count": 2
+      },
+      "no_result": {
+        "entries_equal_on_off": true,
+        "rendered_tools": false,
+        "visible_call_marker_on": 0,
+        "visible_dom_equal": true
+      }
+    }
+  },
+  "passed": true,
+  "scope": "success/error/empty/no-result export; history replay covered separately"
+}

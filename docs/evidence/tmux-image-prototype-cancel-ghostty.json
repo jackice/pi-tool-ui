@@ -1,0 +1,14 @@
+{
+  "recording": "/Users/jackice/Downloads/Recording 2026-12-01 at 20-52-42.mp4",
+  "sha256": "ae0ab1038c48ba876163544683947a0f87723b3f23a2ba8249639253f67b2c21",
+  "duration_seconds": 42.158,
+  "observed": {
+    "cancel_demo_command": true,
+    "second_read_fixture_next_png": true,
+    "reverse_quadrant_order_yellow_blue_green_red": true,
+    "second_read_done_marker": true,
+    "cancel_demo_complete_marker": true,
+    "image_remains_visible_through_later_recording_frames": true
+  },
+  "assessment": "Ghostty visual evidence for second-image recovery after the automated mid-upload cancellation. Paired with the real tmux/PTY cancellation-flow evidence."
+}

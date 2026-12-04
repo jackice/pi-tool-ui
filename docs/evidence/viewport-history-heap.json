@@ -1,0 +1,23 @@
+{
+  "calls": 1000,
+  "width": 80,
+  "groups": {
+    "legacy": {
+      "calls": 1000,
+      "heapDeltaMiB": 7.1381378173828125,
+      "rssDeltaMiB": 38.984375,
+      "stateKeys": 0,
+      "retained": 1000
+    },
+    "stable": {
+      "calls": 1000,
+      "heapDeltaMiB": 6.4593505859375,
+      "rssDeltaMiB": 17.890625,
+      "stateKeys": 0,
+      "retained": 1000
+    }
+  },
+  "featureDeltaMiB": -0.6787872314453125,
+  "budgetMiB": 2,
+  "passed": true
+}

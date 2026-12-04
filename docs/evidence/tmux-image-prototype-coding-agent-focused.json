@@ -1,0 +1,33 @@
+{
+  "scope": "Pi v1.7.0 source prototype coding-agent tests directly affected by tmux image preview integration",
+  "command": "npm test --workspace @earendil-works/pi-coding-agent -- test/tool-execution-component.test.ts test/settings-selector.test.ts",
+  "test_files": {
+    "test/tool-execution-component.test.ts": "passed",
+    "test/settings-selector.test.ts": "passed"
+  },
+  "test_files_passed": 2,
+  "tests_passed": 50,
+  "exit_code": 0,
+  "full_workspace_suite": "passed",
+  "full_workspace_suite_note": "The initial sandbox run failed because tests could not listen on 127.0.0.1. The sandbox-external rerun passed after fixing two source integration issues discovered by the full suite.",
+  "full_workspace_run": {
+    "command": "npm test --workspace @earendil-works/pi-coding-agent -- --maxWorkers=2",
+    "test_files_passed": 374,
+    "test_files_skipped": 6,
+    "tests_passed": 3274,
+    "tests_skipped": 53,
+    "exit_code": 0,
+    "duration_seconds": 83.53,
+    "environment": "sandbox-external; localhost binding allowed"
+  },
+  "related_checks": {
+    "tui_test": {
+      "command": "npm test --workspace @earendil-works/pi-tui",
+      "exit_code": 0
+    },
+    "typescript": {
+      "command": "npx tsc --noEmit && npx tsc --noEmit -p packages/coding-agent/examples/tsconfig.json",
+      "exit_code": 0
+    }
+  }
+}

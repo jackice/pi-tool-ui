@@ -1,0 +1,66 @@
+{
+  "tmux": "tmux 3.8",
+  "terminal": "synthetic PTY",
+  "scenarios": [
+    {
+      "scenario": "visible-pane-override-off",
+      "effective_option": "off",
+      "forwarded_apc": 0
+    },
+    {
+      "scenario": "visible-pane-inherits-on",
+      "effective_option": "on",
+      "forwarded_apc": 1
+    },
+    {
+      "scenario": "visible-pane-with-output-pipe",
+      "effective_option": "on",
+      "forwarded_apc": 1
+    },
+    {
+      "scenario": "hidden-pane-inherits-on",
+      "effective_option": "on",
+      "forwarded_apc": 0
+    },
+    {
+      "scenario": "hidden-pane-override-all",
+      "effective_option": "all",
+      "forwarded_apc": 1
+    }
+  ],
+  "terminal_assigned_id_request": "\u001b_Ga=t,I=919,s=1,v=1,f=24;AAAA\u001b\\",
+  "terminal_assigned_id_reply": "\u001b_Gi=8390123,I=919;OK\u001b\\",
+  "kitty_replies": [
+    {
+      "scenario": "requester-focused",
+      "requester_exact": true,
+      "neighbor_exact": false,
+      "requester_bytes": 23,
+      "neighbor_bytes": 0
+    },
+    {
+      "scenario": "neighbor-focused",
+      "requester_exact": false,
+      "neighbor_exact": true,
+      "requester_bytes": 0,
+      "neighbor_bytes": 23
+    }
+  ],
+  "visible_inactive_pane": {
+    "allow_passthrough_on_forwards": true,
+    "allow_passthrough_all_forwards": true
+  },
+  "cross_sender_id_collision": {
+    "modeled_pi_pane": "probe:shown.0",
+    "shared_id": 8388608,
+    "modeled_owner_command_forwarded": true,
+    "4k_image_upload_forwarded": true,
+    "virtual_placement_forwarded": true,
+    "synchronized_4k_image_upload_forwarded": true,
+    "alternate_screen_4k_image_upload_forwarded": true,
+    "neighbor_foreign_delete_forwarded": true,
+    "hidden_all_foreign_delete_forwarded": true,
+    "same_id_namespace_visible_to_outer_terminal": true,
+    "scope_limit": "A shell pane emits protocol-shaped commands using a fixed probe ID; the synthetic PTY proves tmux forwards upload data, virtual placement, query, and deletes to one outer terminal stream. It does not prove Ghostty raster rendering."
+  }
+}

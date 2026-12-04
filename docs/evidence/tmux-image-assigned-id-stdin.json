@@ -1,0 +1,21 @@
+{
+  "host": "Pi TUI stdin buffer",
+  "commands": [
+    "node --test packages/tui/test/stdin-buffer.test.ts packages/tui/test/terminal.test.ts",
+    "npm run test --workspace @earendil-works/pi-tui",
+    "npx tsc --noEmit"
+  ],
+  "test_worktree": "../pi-tmux-host-prototype",
+  "tests": {
+    "passed": 113,
+    "failed": 0,
+    "full_tui_workspace_suite_exit_code": 0
+  },
+  "verified": [
+    "Kitty assigned-ID response with uppercase I= field remains buffered across every delayed split after the complete response header"
+  ],
+  "source_review": [
+    "TUI exposes addInputListener() for complete input sequences, and the stdin buffer recognizes APC control strings"
+  ],
+  "remaining_limit": "No typed Kitty image-response correlation or reliable requester-pane routing is implemented; tmux may deliver the response to a different focused pane."
+}

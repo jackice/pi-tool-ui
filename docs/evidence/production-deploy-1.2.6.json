@@ -1,0 +1,43 @@
+{
+  "pi_version": "1.6.1",
+  "production_path": "/Users/jackice/.pi/agent/npm/node_modules/@jackice/pi-tool-ui",
+  "versions": {
+    "pi_tool_ui": "1.2.6",
+    "pi_ui": "0.9.3",
+    "declared_pi_ui": "0.9.3"
+  },
+  "settings_toolUi": {
+    "enabled": true,
+    "tools": {
+      "edit": {
+        "enabled": true,
+        "layout": "omp"
+      },
+      "hashline": {
+        "enabled": true,
+        "layout": "omp"
+      },
+      "bash": {
+        "enabled": true,
+        "layout": "omp"
+      },
+      "write": {
+        "enabled": true,
+        "layout": "omp"
+      },
+      "read": {
+        "enabled": true,
+        "layout": "omp"
+      }
+    }
+  },
+  "backup": "/Users/jackice/.pi/agent/backups/tool-ui-1.2.6-20261201-171003",
+  "backup_checksums": [
+    "24285042f6ff035c1bc61bb43422e498e77439c992dd1053ba87913f80a725a1  /Users/jackice/.pi/agent/settings.json",
+    "ca7d8602810106981913118edcb8a3703fa2d265ea408a947c7f8ee5fa7f65b4  /Users/jackice/.pi/agent/npm/package-lock.json"
+  ],
+  "visible_frames": 8,
+  "bare_frames": 0,
+  "non_card_frames": 0,
+  "passed": true
+}

@@ -1,0 +1,63 @@
+{
+  "host": "Pi source with simulated tmux capability environment",
+  "cases": {
+    "fullscreen": {
+      "enabled": {
+        "actions": [
+          "t",
+          "p",
+          "d",
+          "t",
+          "p",
+          "d"
+        ],
+        "tool_executions": 1,
+        "unchanged_redraws": 6
+      },
+      "opt-out": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0
+      },
+      "show-images-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0
+      },
+      "protocol-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0
+      }
+    },
+    "regular": {
+      "enabled": {
+        "actions": [
+          "t",
+          "p",
+          "d",
+          "t",
+          "p",
+          "d"
+        ],
+        "tool_executions": 1,
+        "unchanged_redraws": 6
+      },
+      "opt-out": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0
+      },
+      "show-images-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0
+      },
+      "protocol-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0
+      }
+    }
+  }
+}

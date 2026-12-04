@@ -1,0 +1,6 @@
+{
+  "endpoint": "PTY master closed",
+  "device_error": "EIO",
+  "graphics_commands_before_disconnect": 2,
+  "new_commands_after_error": 0
+}

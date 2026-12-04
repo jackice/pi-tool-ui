@@ -1,0 +1,31 @@
+{
+  "scenario": "regular horizontal split with per-pane host capability diagnostics",
+  "source": "User-provided SPLIT TRACE",
+  "observations": {
+    "first": {
+      "pane": "%0",
+      "capability": { "supported": false, "reason": "unsupported-terminal" },
+      "preview_gate_eligible": true,
+      "preview_created": false,
+      "uploads": 0,
+      "placements": 0,
+      "placeholder_cells": 0
+    },
+    "second": {
+      "pane": "%1",
+      "capability": {
+        "supported": true,
+        "terminal": "xterm-256color",
+        "windowId": "@0"
+      },
+      "preview_gate_eligible": true,
+      "preview_created": true,
+      "uploads": 1,
+      "placements": 1,
+      "placeholder_cells": 576
+    }
+  },
+  "root_cause": "The first pane process was started directly as the tmux new-session command, so TERM_PROGRAM was not reliably propagated into that process. Its capability probe rejected xterm-256color as unsupported-terminal. The second pane launch used an env wrapper that explicitly forwarded TERM_PROGRAM=Ghostty, so it was accepted.",
+  "fix": "The primary pane command now uses the same explicit environment wrapper as the second pane, forwarding TERM_PROGRAM, PATH, and probe settings.",
+  "assessment": "Root cause isolated and harness fix applied. Ghostty visual acceptance remains pending a rerun."
+}

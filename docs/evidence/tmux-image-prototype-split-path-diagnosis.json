@@ -1,0 +1,23 @@
+{
+  "scenario": "regular horizontal split, two independent PNG reads",
+  "source": "User-provided SPLIT TRACE after the harness stopped printing into the attached TTY",
+  "observations": {
+    "first": {
+      "read_calls": 1,
+      "expanded_image_results": 3,
+      "uploads": 1,
+      "placements": 1,
+      "placeholder_cells": 576
+    },
+    "second": {
+      "read_calls": 1,
+      "expanded_image_results": 2,
+      "uploads": 0,
+      "placements": 0,
+      "placeholder_cells": 0
+    }
+  },
+  "root_cause": "The live demo inherited prepare()'s synthetic mock-bin/tmux at the front of PATH. That mock always reports pane %0, so image capability probing rejected the second pane (normally %1) as an invalid target. The first pane passed and emitted graphics.",
+  "fix": "The live demo now supplies the real PATH to both Pi pane processes. Synthetic PTY scenarios continue to use mock-bin/tmux.",
+  "assessment": "Root cause isolated and harness fix applied. Ghostty visual acceptance remains pending a rerun of the horizontal split demo."
+}

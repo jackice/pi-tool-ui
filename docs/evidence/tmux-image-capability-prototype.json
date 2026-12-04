@@ -1,0 +1,103 @@
+{
+  "host": "Pi source with simulated tmux capability environment",
+  "cases": {
+    "fullscreen": {
+      "enabled": {
+        "actions": [
+          "t",
+          "p",
+          "d",
+          "t",
+          "p",
+          "d"
+        ],
+        "tool_executions": 1,
+        "unchanged_redraws": 6,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 8,
+        "tmux_capability_calls": 6,
+        "tmux_capability_probe_batches": 2
+      },
+      "opt-out": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 0,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      },
+      "show-images-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 0,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      },
+      "protocol-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 0,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      }
+    },
+    "regular": {
+      "enabled": {
+        "actions": [
+          "t",
+          "p",
+          "d",
+          "t",
+          "p",
+          "d"
+        ],
+        "tool_executions": 1,
+        "unchanged_redraws": 6,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 5,
+        "tmux_capability_calls": 3,
+        "tmux_capability_probe_batches": 1
+      },
+      "opt-out": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 0,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      },
+      "show-images-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 0,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      },
+      "protocol-off": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 6,
+        "terminal_resize": [],
+        "tmux_calls": 0,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      }
+    }
+  }
+}

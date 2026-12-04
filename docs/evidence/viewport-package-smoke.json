@@ -1,0 +1,25 @@
+{
+  "pi_version": "1.7.0",
+  "candidate": {
+    "pi_ui": "jackice-pi-ui-0.9.3.tgz",
+    "pi_ui_version": "0.9.3",
+    "pi_tool_ui": "jackice-pi-tool-ui-1.2.5.tgz",
+    "writeHeight": 6,
+    "bashHeight": 6,
+    "outputHeight": 6,
+    "writeRows": 8
+  },
+  "candidate_manifest_note": "staged package pins the candidate pi-ui; repo manifest stays 0.9.2 until the pi-ui release",
+  "single_pi_ui_copy": true,
+  "no_pi_tui_copy": true,
+  "production_rollback": {
+    "pi_tool_ui": "1.2.5",
+    "pi_ui": "0.9.2",
+    "hasDraft": false,
+    "rows": 9,
+    "starts": true
+  },
+  "candidate_starts": true,
+  "level1_rollback_starts": true,
+  "passed": true
+}

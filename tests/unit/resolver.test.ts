@@ -48,12 +48,20 @@ describe('renderer resolver', () => {
     expect(result.renderCall).not.toBe(original.renderCall);
   });
 
-  test('Bash 允许替换 renderCall/renderResult，保留 shell', () => {
+  test('Bash legacy 允许替换 renderCall/renderResult，保留 shell', () => {
     const resolve = createResolver(() => config({ bash: { ...DEFAULT_CONFIG.tools.bash, enabled: true } }), { bash: factory });
     const result = resolve('bash', () => original)!;
     expect(result.renderResult).not.toBe(original.renderResult);
     expect(result.renderCall).not.toBe(original.renderCall);
     expect(result.renderShell).toBe('default');
+  });
+
+  test('Bash omp 可以从 default 切换为 self', () => {
+    const resolve = createResolver(
+      () => config({ bash: { ...DEFAULT_CONFIG.tools.bash, enabled: true, layout: 'omp' } }),
+      { bash: factory },
+    );
+    expect(resolve('bash', () => original)?.renderShell).toBe('self');
   });
 
   test('Read 替换 renderCall/renderResult，保留 shell', () => {

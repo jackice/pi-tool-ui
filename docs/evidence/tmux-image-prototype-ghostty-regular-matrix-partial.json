@@ -1,0 +1,22 @@
+{
+  "recording": "/Users/jackice/Downloads/Recording 2026-12-02 at 18-33-17.mp4",
+  "sha256": "f38093014504e03ec0a91280557ec0a43290d37b66a5b32dd1c9da4cb00ac181",
+  "duration_seconds": 83.666667,
+  "commands_observed": [
+    "--demo regular --split horizontal",
+    "--demo regular --split vertical",
+    "--demo regular --navigation tree",
+    "--demo regular --navigation session",
+    "--demo passthrough --tui-mode regular"
+  ],
+  "observed": {
+    "demos_start": true,
+    "split_scenes_show_two_panes": true,
+    "split_scenes_both_images_visible": false,
+    "one_pane_image_visible": true,
+    "navigation_empty_and_history_commands_observed": false,
+    "passthrough_toggle_and_refresh_observed": false,
+    "demos_return_to_shell": true
+  },
+  "assessment": "Partial Ghostty evidence only. The demo commands start and the split scenes show one expanded image in one pane, but the other pane has no visible image in sampled frames. The navigation and passthrough demos return to the shell without recorded interaction steps. This recording does not close the regular-mode visual matrix."
+}

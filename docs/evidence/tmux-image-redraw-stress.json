@@ -1,0 +1,66 @@
+{
+  "host": "Pi source with synthetic PTY",
+  "redraw_stress": {
+    "fullscreen": {
+      "enabled": {
+        "actions": [
+          "t",
+          "p",
+          "d",
+          "t",
+          "p",
+          "d"
+        ],
+        "tool_executions": 1,
+        "unchanged_redraws": 100,
+        "input_frames": 100,
+        "terminal_resize": [],
+        "tmux_calls": 5,
+        "tmux_capability_calls": 3,
+        "tmux_capability_probe_batches": 1
+      },
+      "baseline": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 100,
+        "terminal_resize": [],
+        "tmux_calls": 2,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      },
+      "graphics_commands_during_100_input_frames": 0
+    },
+    "regular": {
+      "enabled": {
+        "actions": [
+          "t",
+          "p",
+          "d",
+          "t",
+          "p",
+          "d"
+        ],
+        "tool_executions": 1,
+        "unchanged_redraws": 100,
+        "input_frames": 100,
+        "terminal_resize": [],
+        "tmux_calls": 5,
+        "tmux_capability_calls": 3,
+        "tmux_capability_probe_batches": 1
+      },
+      "baseline": {
+        "actions": [],
+        "tool_executions": 1,
+        "unchanged_redraws": 0,
+        "input_frames": 100,
+        "terminal_resize": [],
+        "tmux_calls": 2,
+        "tmux_capability_calls": 0,
+        "tmux_capability_probe_batches": 0
+      },
+      "graphics_commands_during_100_input_frames": 0
+    }
+  },
+  "cursor_displacement_visual_check": "not covered by PTY"
+}

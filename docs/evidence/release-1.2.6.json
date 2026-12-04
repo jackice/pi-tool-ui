@@ -1,0 +1,68 @@
+{
+  "pi_version": "1.7.0",
+  "pi_ui": {
+    "filename": "jackice-pi-ui-0.9.3.tgz",
+    "integrity": "sha512-3XeSRbWfIULc8TfhAD+vpvyhXPHuTxoooJsE7uKM4HnHCm0UBCxciAmwA9J/xpLtMbOrtwzcrghaAvBv234Wpg==",
+    "shasum": "f26094253cfc2d8b0801a79c2835701720a14a36",
+    "version": "0.9.3"
+  },
+  "pi_tool_ui": {
+    "filename": "jackice-pi-tool-ui-1.2.6.tgz",
+    "integrity": "sha512-jBvbgiMHkAUs0AnxKsTKUtwLtT8vmzFHzAszoT3lwEHqRkjIEdWrF2IN8Z9XCOpZPHcPHQw+03xRQdLB1xZYhA==",
+    "shasum": "31334a07d9f79c2cf22c1bf663e57b00243c8f8a",
+    "version": "1.2.6"
+  },
+  "resolved_versions": {
+    "pi_ui": "0.9.3",
+    "pi_tool_ui": "1.2.6"
+  },
+  "single_pi_ui_copy": true,
+  "exports": {
+    "write": "function",
+    "bash": "function"
+  },
+  "default_card_first_visible_frames": 7,
+  "default_card_first_bare_frames": 0,
+  "passed": true,
+  "publish_pending": false,
+  "published_next": {
+    "pi_ui": "0.9.3",
+    "pi_tool_ui": "1.2.6"
+  },
+  "registry": {
+    "pi_ui_integrity": "sha512-3XeSRbWfIULc8TfhAD+vpvyhXPHuTxoooJsE7uKM4HnHCm0UBCxciAmwA9J/xpLtMbOrtwzcrghaAvBv234Wpg==",
+    "pi_tool_ui_integrity": "sha512-jBvbgiMHkAUs0AnxKsTKUtwLtT8vmzFHzAszoT3lwEHqRkjIEdWrF2IN8Z9XCOpZPHcPHQw+03xRQdLB1xZYhA==",
+    "dist_tags": {
+      "pi_ui": {
+        "next": "0.9.3",
+        "latest": "0.9.2"
+      },
+      "pi_tool_ui": {
+        "next": "1.2.6",
+        "latest": "1.2.5"
+      }
+    }
+  },
+  "dist_tags": {
+    "pi_ui": {
+      "latest": "0.9.3",
+      "next": "0.9.3"
+    },
+    "pi_tool_ui": {
+      "latest": "1.2.6",
+      "next": "1.2.6"
+    }
+  },
+  "latest_promoted": true,
+  "production": {
+    "installed": true,
+    "versions": {
+      "pi_tool_ui": "1.2.6",
+      "pi_ui": "0.9.3"
+    },
+    "settings_unchanged": true,
+    "backup": "/Users/jackice/.pi/agent/backups/tool-ui-1.2.6-20261201-171003",
+    "smoke_evidence": "docs/evidence/production-deploy-1.2.6.json",
+    "restart_required_for_running_sessions": true
+  }
+}

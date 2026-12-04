@@ -1,0 +1,77 @@
+{
+  "host": "Pi source with synthetic tmux PTY resize",
+  "terminal_resize": {
+    "fullscreen": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "p",
+        "d",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 1,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": [
+        {
+          "terminal_width": 8,
+          "columns": 8,
+          "rows": 4,
+          "uploads": 0,
+          "placement_updates": 1
+        },
+        {
+          "terminal_width": 100,
+          "columns": 24,
+          "rows": 12,
+          "uploads": 0,
+          "placement_updates": 1
+        }
+      ],
+      "tmux_calls": 5,
+      "tmux_capability_calls": 3,
+      "tmux_capability_probe_batches": 1
+    },
+    "regular": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "p",
+        "d",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 1,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": [
+        {
+          "terminal_width": 8,
+          "columns": 8,
+          "rows": 4,
+          "uploads": 0,
+          "placement_updates": 1
+        },
+        {
+          "terminal_width": 100,
+          "columns": 24,
+          "rows": 12,
+          "uploads": 0,
+          "placement_updates": 1
+        }
+      ],
+      "tmux_calls": 5,
+      "tmux_capability_calls": 3,
+      "tmux_capability_probe_batches": 1
+    }
+  }
+}

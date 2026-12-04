@@ -1,0 +1,37 @@
+{
+  "host": "Pi source and synthetic PTY",
+  "history": {
+    "fullscreen": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 0,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": [],
+      "history_tool_result_unchanged": true,
+      "source_file_removed_before_resume": true
+    },
+    "regular": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 0,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": [],
+      "history_tool_result_unchanged": true,
+      "source_file_removed_before_resume": true
+    }
+  }
+}

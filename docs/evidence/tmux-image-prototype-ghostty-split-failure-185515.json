@@ -1,0 +1,15 @@
+{
+  "recording": "/Users/jackice/Downloads/Recording 2026-12-02 at 18-55-15.mp4",
+  "sha256": "b3f182bb0c4676b3d198bdfcce439e240ff82ff11c461999a64e657967d6c65a",
+  "duration_seconds": 8.958333,
+  "command_observed": "--demo regular --split horizontal",
+  "harness_state": "explicit second-pane environment forwarding was enabled",
+  "observed": {
+    "both_panes_show_read_result": true,
+    "both_tool_outputs_expanded": true,
+    "left_pane_image_visible": true,
+    "right_pane_image_visible": false,
+    "protocol_text_visible": false
+  },
+  "assessment": "FAIL for the regular split visual case. Explicit environment forwarding did not fix the missing right-pane image. The source of the failure is not isolated yet. The demo has been instrumented to auto-expand both panes and print independent upload, placement, placeholder, and image-ID counters after exit."
+}

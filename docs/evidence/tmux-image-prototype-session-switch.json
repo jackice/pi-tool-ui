@@ -1,0 +1,39 @@
+{
+  "host": "Pi source and synthetic PTY",
+  "session_switch": {
+    "fullscreen": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 1,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": []
+    },
+    "regular": {
+      "actions": [
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d",
+        "t",
+        "p",
+        "d"
+      ],
+      "tool_executions": 1,
+      "unchanged_redraws": 6,
+      "input_frames": 6,
+      "terminal_resize": []
+    }
+  }
+}

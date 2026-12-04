@@ -1,0 +1,29 @@
+{
+  "pi_version": "1.7.0",
+  "multi": {
+    "40": [
+      {
+        "frames": 58,
+        "finals": 20
+      }
+    ],
+    "80": [
+      {
+        "frames": 1259,
+        "finals": 100
+      }
+    ],
+    "120": [
+      {
+        "frames": 72,
+        "finals": 20
+      }
+    ]
+  },
+  "history": {
+    "frames": 1,
+    "box": true,
+    "bare": 0
+  },
+  "passed": true
+}

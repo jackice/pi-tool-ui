@@ -1,0 +1,13 @@
+{
+  "pi_version": "1.6.1",
+  "resolved": {
+    "pi_ui": "0.9.3",
+    "pi_tool_ui": "1.2.6",
+    "dependency": "0.9.3"
+  },
+  "visible_frames": 8,
+  "bare_frames": 0,
+  "non_card_frames": 0,
+  "passed": true,
+  "install_dir": "/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/released-verify-q846i3t7/install"
+}

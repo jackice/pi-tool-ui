@@ -1,0 +1,81 @@
+{
+  "pi_version": "1.7.0",
+  "widths": {
+    "40": {
+      "stable_max": 17,
+      "stable_tail": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "stable_final": 18,
+      "legacy_max": 18,
+      "legacy_distinct": [
+        4,
+        6,
+        8,
+        10,
+        18
+      ],
+      "line_60_visible": true
+    },
+    "80": {
+      "stable_max": 16,
+      "stable_tail": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "stable_final": 17,
+      "legacy_max": 17,
+      "legacy_distinct": [
+        3,
+        5,
+        8,
+        9,
+        17
+      ],
+      "line_60_visible": true
+    },
+    "120": {
+      "stable_max": 16,
+      "stable_tail": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "stable_final": 17,
+      "legacy_max": 17,
+      "legacy_distinct": [
+        3,
+        5,
+        8,
+        9,
+        17
+      ],
+      "line_60_visible": true
+    }
+  },
+  "passed": true
+}

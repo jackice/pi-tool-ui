@@ -1,0 +1,15 @@
+{
+  "host": "Pi TUI process-local allocator unit tests",
+  "command": "node --test packages/tui/test/tmux-image-frame.test.ts packages/tui/test/tmux-image-capability.test.ts",
+  "exit_code": 0,
+  "tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "verified": [
+    "two frames for the same pane reserve distinct Kitty IDs when their preferred ID collides",
+    "stopping one frame deletes only its own ID and leaves the other frame unchanged",
+    "an ID retired by attachment refresh is not reused by a later frame in the same process"
+  ],
+  "scope_limit": "The allocator is shared only inside one Pi process. It does not coordinate other Pi processes or unrelated Kitty graphics senders, so terminal-global ownership remains unproven."
+}

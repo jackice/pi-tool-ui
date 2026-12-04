@@ -1,0 +1,14 @@
+{
+  "recording": "/Users/jackice/Downloads/Recording 2026-12-02 at 17-05-32.mp4",
+  "sha256": "ca1f9bd0ecb28673adbf1dd281d99f758db8591345fc15a2743b480418fb353f",
+  "duration_seconds": 17.233,
+  "observed": {
+    "client_termname": "xterm-256color",
+    "allow_passthrough": "on",
+    "ghostty_identity_in_server_environment": true,
+    "read_fixture_png_visible": true,
+    "quadrant_order": "red-green-blue-yellow",
+    "bare_protocol_text": false
+  },
+  "assessment": "Ghostty visual evidence that the isolated passthrough demo now starts with a verified client and displays the PNG under the read result. This confirms startup and first draw; it does not independently establish the off/on deferred-cleanup visual sequence."
+}

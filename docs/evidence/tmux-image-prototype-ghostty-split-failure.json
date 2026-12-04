@@ -1,0 +1,14 @@
+{
+  "recording": "/Users/jackice/Downloads/Recording 2026-12-02 at 18-40-28.mp4",
+  "sha256": "e813ce0c3f97a9aabcc1c7eb0a8cc29c04a119c992e610efb2418a4a1bf14ae4",
+  "duration_seconds": 17.266667,
+  "command_observed": "--demo regular --split horizontal",
+  "observed": {
+    "read_result_in_both_panes": true,
+    "tool_output_expanded_in_both_panes": true,
+    "left_pane_image_visible": true,
+    "right_pane_image_visible": false,
+    "protocol_text_visible": false
+  },
+  "assessment": "FAIL for the regular split visual case. The recording shows expanded read outputs in both panes, but Ghostty displays the image only in the left pane. The real-tmux matrix verifies Kitty upload and placement bytes with distinct IDs; it does not assert actual Ghostty rasterization in both panes. The visual cause is not yet isolated."
+}

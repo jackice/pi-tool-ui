@@ -1,0 +1,14 @@
+{
+  "host": "Pi cancel demo through real tmux 3.8 + synthetic outer PTY",
+  "cancel_delete_observed": true,
+  "later_distinct_image_uploaded": true,
+  "later_image_placed": true,
+  "second_read_completed": true,
+  "transmit_commands": 3,
+  "delete_commands": 1,
+  "placement_commands": 2,
+  "cancelled_image_id": 8388608,
+  "later_image_id": 8388609,
+  "ghostty_visual_confirmation": false,
+  "limitation": "PTY/tmux transport evidence only; actual Ghostty image decoding/display still needs visual confirmation."
+}

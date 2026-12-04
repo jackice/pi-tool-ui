@@ -1,0 +1,18 @@
+{
+  "kitty_spec": "https://sw.kovidgoyal.net/kitty/graphics-protocol/#deleting-images",
+  "ghostty_app_version": "1.4.0",
+  "ghostty_source": "https://github.com/ghostty-org/ghostty/blob/v1.4.0/src/terminal/kitty/graphics_exec.zig",
+  "ghostty_upstream_test": "kittygfx delete aborts chunked image load",
+  "upstream_test_behavior": [
+    "Begin a two-chunk image with m=1.",
+    "Send a delete command and assert the loading state is cleared.",
+    "Start a new chunked transmission with the same ID and complete it with m=0."
+  ],
+  "prototype_test_command": "node --test packages/tui/test/tmux-image-frame.test.ts",
+  "prototype_test_result": {
+    "passed": 10,
+    "failed": 0,
+    "coverage": "cancel after first chunk, targeted delete before next image, next image upload and placement"
+  },
+  "limitation": "The Ghostty upstream test was inspected in source, not built or run locally. Actual Ghostty GUI plus tmux cancellation and subsequent image display remain unverified."
+}

@@ -1,0 +1,9 @@
+{
+  "host": "Pi image frame through real tmux tmux 3.8 and outer PTY",
+  "cancel_received_during_upload": true,
+  "first_image_id": 8388608,
+  "targeted_abort_before_next_image": true,
+  "second_image_uploaded_and_placed": true,
+  "first_image_final_chunk_sent": false,
+  "bytes_captured": 39724
+}

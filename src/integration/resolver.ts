@@ -14,9 +14,9 @@ export type ToolRendererResolver = <T extends RendererLike | undefined>(name: st
 const allowed: Partial<Record<ToolName, readonly (keyof RendererLike)[]>> = {
   edit: ['renderCall', 'renderResult'],
   hashline: ['renderShell', 'renderCall', 'renderResult'],
-  bash: ['renderCall', 'renderResult'],
-  write: ['renderCall', 'renderResult'],
-  read: ['renderCall', 'renderResult'],
+  bash: ['renderShell', 'renderCall', 'renderResult'],
+  write: ['renderShell', 'renderCall', 'renderResult'],
+  read: ['renderShell', 'renderCall', 'renderResult'],
 };
 
 export function createResolver(getConfig: () => ToolUiConfig, factories: Partial<Record<ToolName, RendererFactory>>): ToolRendererResolver {
@@ -30,6 +30,7 @@ export function createResolver(getConfig: () => ToolUiConfig, factories: Partial
     const patch = factories[tool]!(original);
     const merged = { ...original } as RendererLike;
     for (const field of allowed[tool] ?? []) {
+      if ((tool === 'bash' || tool === 'write' || tool === 'read') && field === 'renderShell' && (config.tools[tool].layout !== 'omp' || original.renderShell === 'self')) continue;
       if (field in patch) merged[field] = patch[field];
     }
     return merged as typeof original;

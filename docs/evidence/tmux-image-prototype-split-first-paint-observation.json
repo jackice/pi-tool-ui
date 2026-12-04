@@ -1,0 +1,44 @@
+{
+  "scenario": "regular horizontal split, after explicit pane environment forwarding",
+  "source": "User-provided SPLIT TRACE and visual observations",
+  "recordings": [
+    {
+      "file": "Recording 2026-12-02 at 21-23-15.mp4",
+      "sha256": "e036950f9ea98b85d5c847a663aa606d1f2f1e0e28f3eaee8e5d820d54e54c34",
+      "observed_timeline": [
+        "Around 5 seconds, both tool outputs are expanded and neither PNG is visible.",
+        "Around 10-12 seconds, the second pane's PNG is visible while the first pane remains blank.",
+        "Around 13 seconds, both pane PNGs are visible without a persistent collapsed state."
+      ]
+    }
+  ],
+  "protocol_observations_while_attached": {
+    "first": {
+      "capability_supported": true,
+      "preview_gate_eligible": true,
+      "preview_created": true,
+      "uploads": 1,
+      "placements": 1,
+      "placeholder_cells": 288
+    },
+    "second": {
+      "capability_supported": true,
+      "preview_gate_eligible": true,
+      "preview_created": true,
+      "uploads": 1,
+      "placements": 1,
+      "placeholder_cells": 288
+    }
+  },
+  "latest_default_placement_trace": {
+    "source": "User-provided SPLIT TRACE on 2026-12-03",
+    "both_panes_supported": true,
+    "both_preview_gates_eligible_and_created": true,
+    "each_pane_uploads": 1,
+    "each_pane_virtual_placements_without_explicit_p": 1,
+    "each_pane_placeholder_cells_while_attached": 288,
+    "visual_visibility_confirmed_by_trace": false
+  },
+  "user_observation": "Images may be absent initially even though the tool output is expanded; collapsing and reopening with Ctrl+O also makes them appear.",
+  "assessment": "The 2026-12-03 recording showed blank panes with the nonzero placement ID + SGR 58 encoding. The latest trace confirms the default placement ID 0 patch is running and both panes emitted upload, U=1 placement, and placeholder rows. The tmux client identifies as xterm-256color, so underline-color passthrough may not be enabled despite TERM_PROGRAM=Ghostty; the current protocol avoids that dependency. This trace still does not report whether Ghostty displayed the raster, so visual acceptance remains unconfirmed."
+}

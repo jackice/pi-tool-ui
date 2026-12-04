@@ -10,9 +10,9 @@ from terminal import capture_tui
 
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要 Pi 1.6+'
 version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
-assert version == '1.6.0', version
+assert tuple(int(part) for part in version.split('.')[:2]) >= (1, 6), version
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 provider = repo / 'tests/pty/integration-provider.ts'

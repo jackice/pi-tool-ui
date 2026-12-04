@@ -1,0 +1,42 @@
+{
+  "pi_version": "1.7.0",
+  "pi_ui": "0.9.3-candidate",
+  "metric": "physical footprint after 3s idle + two explicit test GCs; RSS informational (vmmap + ps)",
+  "discard": 2,
+  "groups": {
+    "baseline": {
+      "startup_ms": 304.2281665257178,
+      "rss_mib": 146.421875,
+      "footprint_mib": 96.95,
+      "samples": 18
+    },
+    "tool_only": {
+      "startup_ms": 307.3830835346598,
+      "rss_mib": 149.0078125,
+      "footprint_mib": 98.4,
+      "samples": 18
+    },
+    "legacy": {
+      "startup_ms": 307.0655624906067,
+      "rss_mib": 148.96875,
+      "footprint_mib": 98.35,
+      "samples": 18
+    },
+    "stable": {
+      "startup_ms": 308.4588335186709,
+      "rss_mib": 149.0625,
+      "footprint_mib": 98.4,
+      "samples": 18
+    }
+  },
+  "delta": {
+    "startup_ms": 4.230666992953047,
+    "rss_mib": 2.640625,
+    "footprint_mib": 1.4500000000000028
+  },
+  "budget": {
+    "startup_delta_ms": 20,
+    "footprint_delta_mib": 2
+  },
+  "passed": true
+}

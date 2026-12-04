@@ -19,6 +19,9 @@ export interface BashConfig {
   };
   showDuration: boolean;
   showCwd: boolean;
+  stableStreamingViewport: boolean;
+  streamingViewportRows: number;
+  cardFirst: boolean;
 }
 
 export interface WriteConfig {
@@ -29,6 +32,9 @@ export interface WriteConfig {
   previewLines: number;
   streamingPreviewLines: number;
   maxPreviewRows: number;
+  stableStreamingViewport: boolean;
+  streamingViewportRows: number;
+  cardFirst: boolean;
 }
 
 export interface ReadConfig {
@@ -81,6 +87,9 @@ export const DEFAULT_CONFIG: ToolUiConfig = Object.freeze({
       output: Object.freeze({ previewRows: 12, ansi: true, showTruncation: true, showFullOutputPath: true }),
       showDuration: true,
       showCwd: false,
+      stableStreamingViewport: false,
+      streamingViewportRows: 12,
+      cardFirst: true,
     }),
     write: Object.freeze({
       enabled: false,
@@ -90,6 +99,9 @@ export const DEFAULT_CONFIG: ToolUiConfig = Object.freeze({
       previewLines: 6,
       streamingPreviewLines: 12,
       maxPreviewRows: 18,
+      stableStreamingViewport: true,
+      streamingViewportRows: 12,
+      cardFirst: true,
     }),
     read: Object.freeze({
       enabled: false,
@@ -117,6 +129,11 @@ function readPreview(value: unknown, fallback: number): number | undefined {
   return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 100 ? value : undefined;
 }
 
+function readViewportRows(value: unknown, fallback: number): number | undefined {
+  if (value === undefined) return fallback;
+  return typeof value === 'number' && Number.isInteger(value) && value >= 2 && value <= 100 ? value : undefined;
+}
+
 function hasUnknownKeys(value: Record_, allowed: readonly string[]): boolean {
   return Object.keys(value).some((key) => !allowed.includes(key));
 }
@@ -138,7 +155,7 @@ function parseEditTool(value: unknown): { enabled: boolean; layout: LayoutMode }
 }
 
 function parseBashTool(value: unknown): BashConfig | undefined {
-  const common = parseCommon(value, ['command', 'output', 'showDuration', 'showCwd']);
+  const common = parseCommon(value, ['command', 'output', 'showDuration', 'showCwd', 'stableStreamingViewport', 'streamingViewportRows', 'cardFirst']);
   if (!common) return undefined;
   const record = value as Record_;
   const command = record.command ?? {};
@@ -154,6 +171,9 @@ function parseBashTool(value: unknown): BashConfig | undefined {
     showFullOutputPath: readBoolean(output.showFullOutputPath, true),
     showDuration: readBoolean(record.showDuration, true),
     showCwd: readBoolean(record.showCwd, false),
+    stableStreamingViewport: readBoolean(record.stableStreamingViewport, false),
+    streamingViewportRows: readViewportRows(record.streamingViewportRows, 12),
+    cardFirst: readBoolean(record.cardFirst, true),
   };
   if (Object.values(values).some((item) => item === undefined)) return undefined;
   return {
@@ -168,11 +188,23 @@ function parseBashTool(value: unknown): BashConfig | undefined {
     },
     showDuration: values.showDuration as boolean,
     showCwd: values.showCwd as boolean,
+    stableStreamingViewport: values.stableStreamingViewport as boolean,
+    streamingViewportRows: values.streamingViewportRows as number,
+    cardFirst: values.cardFirst as boolean,
   };
 }
 
 function parseWriteTool(value: unknown): WriteConfig | undefined {
-  const common = parseCommon(value, ['highlight', 'lineNumbers', 'previewLines', 'streamingPreviewLines', 'maxPreviewRows']);
+  const common = parseCommon(value, [
+    'highlight',
+    'lineNumbers',
+    'previewLines',
+    'streamingPreviewLines',
+    'maxPreviewRows',
+    'stableStreamingViewport',
+    'streamingViewportRows',
+    'cardFirst',
+  ]);
   if (!common) return undefined;
   const record = value as Record_;
   const values = {
@@ -181,6 +213,9 @@ function parseWriteTool(value: unknown): WriteConfig | undefined {
     previewLines: readPreview(record.previewLines, 6),
     streamingPreviewLines: readPreview(record.streamingPreviewLines, 12),
     maxPreviewRows: readPreview(record.maxPreviewRows, 18),
+    stableStreamingViewport: readBoolean(record.stableStreamingViewport, true),
+    streamingViewportRows: readViewportRows(record.streamingViewportRows, 12),
+    cardFirst: readBoolean(record.cardFirst, true),
   };
   if (Object.values(values).some((item) => item === undefined)) return undefined;
   return {
@@ -191,6 +226,9 @@ function parseWriteTool(value: unknown): WriteConfig | undefined {
     previewLines: values.previewLines as number,
     streamingPreviewLines: values.streamingPreviewLines as number,
     maxPreviewRows: values.maxPreviewRows as number,
+    stableStreamingViewport: values.stableStreamingViewport as boolean,
+    streamingViewportRows: values.streamingViewportRows as number,
+    cardFirst: values.cardFirst as boolean,
   };
 }
 
