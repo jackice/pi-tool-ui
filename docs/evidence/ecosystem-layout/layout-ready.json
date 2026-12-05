@@ -376,7 +376,7 @@
     "A-H4": "PASS",
     "A-H5-performance": "PASS",
     "A-H5-package-rollback": "PASS",
-    "A-H5-registry": "NOT-RUN",
+    "A-H5-registry": "PASS",
     "A-LAYOUT-READY": "BLOCKED",
     "A05": "PASS",
     "A06": "PASS",
@@ -401,11 +401,9 @@
     "codeQuality": "PASS（2026-12-05）：1.2.8 代码与证据链无 P0/P1；1 项 P2 Write call 双扣 outputPad"
   },
   "remainingRisks": [
-    "联合（joint）RSS 仍为 RUSAGE_CHILDREN 累计最大值",
-    "A0/A1 heap 已对照（同一脚本）：delta omp +0.0035 MiB、legacy +0.0033 MiB（<0.01 MiB，预算 8 MiB）",
-    "manifest 的 commit/tree 由 dirty worktree 生成，不能完整描述被测源码",
-    "registry 1.2.7 版本已被占用，候选以 1.2.8 发布",
-    "A07 直连 Ghostty 已用 /tmp/pi-h4-128 安装的 1.2.8 重跑；tmux 图片为 KNOWN-UPSTREAM，owner 已接受豁免"
+    "spec reviewer FAIL（用户授权后发布）",
+    "A08 navigate 残余",
+    "dirty 其它生态仓库"
   ],
   "rollbackReference": {
     "drill": "rollback-drill.py PASS 双宿主（1.2.8 tarball）",
