@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T13:45:07.151279+00:00",
+  "toolchain": {
+    "node": "v25.9.0",
+    "bun": "1.3.14",
+    "npm": "11.15.0",
+    "pnpm": "11.17.0",
+    "uv": "uv 0.11.32 (Homebrew 2026-07-23 aarch64-apple-darwin)"
+  },
+  "hosts": {
+    "1.7.0": {
+      "binary": "/Users/jackice/.local/share/pi-h0/pi-1.7.0/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+      "cliRuntimeSha256": "9670d388c463a76c2636b7f2ccc275f0f12a71cbf94c11aac5e4268730d76376",
+      "piCodingAgentVersion": "1.7.0",
+      "piTuiVersion": "1.7.0",
+      "lockfileSha256": "72916ba440c11572a528bfb2cc09797e3be5e4015859fac907c07d04c71162b8",
+      "reportedVersion": "1.7.0"
+    },
+    "1.8.0": {
+      "binary": "/Users/jackice/.local/share/pi-h0/pi-1.8.0/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+      "cliRuntimeSha256": "3f776d3eeba2e13e7a899db7f3b34bb540f6b1cb9b828697b0bf91a2ec613fa1",
+      "piCodingAgentVersion": "1.8.0",
+      "piTuiVersion": "1.8.0",
+      "lockfileSha256": "8f061c0a3326133b262d6a37bc8fe0822db0d824fbe323977e2948dd3cbc90a9",
+      "reportedVersion": "1.8.0"
+    }
+  },
+  "repos": {
+    "pi-ui": {
+      "head": "e526ab4f4d85bc3f7ae8d6b924217492fc229812",
+      "tree": "5cf05ba198b39a8d0176ec31e5fb83527178c290",
+      "branch": "develop",
+      "statusShort": [
+        "## develop...origin/develop"
+      ],
+      "version": "0.10.1",
+      "lockfiles": [
+        {
+          "path": "pnpm-lock.yaml",
+          "sha256": "c90c34c6e99ba5e07985cbbcb16d10472c1a276a5528c6be55ba54075f9074f0"
+        },
+        {
+          "path": "compatibility/pnpm-lock.yaml",
+          "sha256": "36d8646191993eb70e24275d9d718310e9054cb78cac3a64497cb49a8b6742c2"
+        }
+      ]
+    },
+    "pi-tool-ui": {
+      "head": "79b5761656ce8868840aab7af15531c44eb11d85",
+      "tree": "5db127918bc48037d91ad10e4fbbc10bcdce7411",
+      "branch": "main",
+      "statusShort": [
+        "## main...origin/main",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p1-real.json",
+        "?? tests/pty/card-layout-matrix.py",
+        "?? tests/pty/card-layout-observer.ts",
+        "?? tests/pty/card-layout-provider.ts"
+      ],
+      "version": "1.2.7",
+      "lockfiles": [
+        {
+          "path": "package-lock.json",
+          "sha256": "5d7f831cc61d3f13db4a7bb0f2621a0649d67f86ba584ac87db1e9761013e30e"
+        }
+      ]
+    },
+    "pi-ask": {
+      "head": "bc7c4358f4e352813d12948518da4ba0724eadb6",
+      "tree": "309e295adb7cc87f0e0dabe8f46c3e59695e9859",
+      "branch": "main",
+      "statusShort": [
+        "## main...origin/main",
+        "?? docs/review-handoff-2026-12-04.md",
+        "?? \"evidence/p6/0.10.0/man-01/Recording 2026-12-04 at 10-59-23.mp4\"",
+        "?? evidence/p6/0.10.0/man-ghostty/MAN8-default-None-review.png"
+      ],
+      "version": "0.1.0",
+      "lockfiles": []
+    },
+    "pi-subagents": {
+      "head": "d992029c5186d66f12b8f0a30927952192620792",
+      "tree": "bbf38bc6988b88a26ad6c20af275376d4798b30a",
+      "branch": "main",
+      "statusShort": [
+        "## main...origin/main"
+      ],
+      "version": "0.1.2",
+      "lockfiles": [
+        {
+          "path": "bun.lock",
+          "sha256": "324871d46254aa647c498d62f327023c183303ac115aa9aa757358a9f256f507"
+        }
+      ]
+    },
+    "pi-session-todo": {
+      "head": "9989b434dd1be83a472e91342c12042f215a3b05",
+      "tree": "7c5da521b25560e5960c3cd45f264e523e336975",
+      "branch": "develop",
+      "statusShort": [
+        "## develop"
+      ],
+      "version": "0.1.3",
+      "lockfiles": [
+        {
+          "path": "pnpm-lock.yaml",
+          "sha256": "9d328a2d4603dd8483fa41dbc5787a1861cf1c2f3100dae47bcca53b1292bd7e"
+        }
+      ]
+    },
+    "pi-lsp": {
+      "head": "0bb15749335ea1f855df8136296c499ab3476173",
+      "tree": "32cb7011bd41dec883b08dfc7fdd5af91f028bab",
+      "branch": "main",
+      "statusShort": [
+        "## main...origin/main"
+      ],
+      "version": "0.2.1",
+      "lockfiles": [
+        {
+          "path": "package-lock.json",
+          "sha256": "2c06838f58193fab41b2fae885a7a07869dcdb9558d882f04955eee15608542b"
+        }
+      ]
+    },
+    "pi-dap": {
+      "head": "8cc664e7b75369b5f1a3dd7bad3133703bfcd857",
+      "tree": "b273b8e1d596c93364a888f3f23953db5396da53",
+      "branch": "develop",
+      "statusShort": [
+        "## develop...origin/develop"
+      ],
+      "version": "0.5.0",
+      "lockfiles": [
+        {
+          "path": "package-lock.json",
+          "sha256": "565926fb5bc99969144f725aa438e7a3b81746a22b110bcc01f44cef9c6b5917"
+        }
+      ]
+    },
+    "pi-approval-gate": {
+      "head": "56706a006b6d8a668409aa7010997f5d9e64f9eb",
+      "tree": "b93dc2690c336d94b38318ed86c7866742651996",
+      "branch": "develop",
+      "statusShort": [
+        "## develop...origin/develop"
+      ],
+      "version": "0.2.2",
+      "lockfiles": [
+        {
+          "path": "pnpm-lock.yaml",
+          "sha256": "911e1c204aacd34d455f5f542afe1c28a014ec00d5b19e562fcc03291def3497"
+        }
+      ]
+    },
+    "pi-prompt": {
+      "head": "15c8ed3f6cfaec0f01ed7316de80549b4f30ea9e",
+      "tree": "c04c488f4ddfe79ba70a18c0fd9f21ecdda0a3a7",
+      "branch": "develop",
+      "statusShort": [
+        "## develop...origin/develop"
+      ],
+      "version": "0.3.1",
+      "lockfiles": []
+    }
+  },
+  "baselineChecks": {
+    "pi-ui": {
+      "commands": [
+        "pnpm install --frozen-lockfile",
+        "pnpm --dir compatibility install --frozen-lockfile",
+        "pnpm run typecheck",
+        "pnpm test",
+        "pnpm run build",
+        "pnpm run test:compat",
+        "pnpm run test:viewport"
+      ],
+      "exit": 0,
+      "mainTests": {
+        "files": 23,
+        "tests": 269
+      },
+      "compatTests": {
+        "files": 8,
+        "tests": 71
+      },
+      "viewportTests": {
+        "files": 4,
+        "tests": 74
+      },
+      "note": "vite sourcemap ENOENT warning only"
+    },
+    "pi-tool-ui": {
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm run lint",
+        "npm test",
+        "npm run build"
+      ],
+      "exit": 0,
+      "tests": {
+        "files": 17,
+        "tests": 111
+      }
+    }
+  },
+  "hostContract": {
+    "outputPadSettings": "0/1 only (settings schema union)",
+    "selfRenderWidth": "host passes full terminal width W to self renderers",
+    "defaultRenderWidth": "host Box passes W-2*outputPad after horizontal padding",
+    "originalShells": {
+      "read": "default",
+      "bash": "default",
+      "write": "default",
+      "edit": "self",
+      "hashline": "default"
+    },
+    "effectiveShellsWithPiToolUiOmp": {
+      "read": "self",
+      "bash": "self",
+      "write": "self",
+      "edit": "self",
+      "hashline": "self"
+    },
+    "p1ObservedFrames": {
+      "read": "1..W-2",
+      "bash": "1..W-2",
+      "write": "1..W-2",
+      "edit": "0..W-1",
+      "hashline": "0..W-1"
+    },
+    "deviationFromPlan": "ADR-03 assumes Native Edit original default; Pi 1.7.0/1.8.0 builtin edit declares renderShell self"
+  },
+  "matrix": {
+    "cases": 40,
+    "strictCasesAligned": 20,
+    "p1Real": {
+      "1.7.0/w120": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.7.0/w160": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.7.0/w240": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.7.0/w40": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.7.0/w80": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.8.0/w120": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.8.0/w160": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.8.0/w240": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.8.0/w40": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      },
+      "1.8.0/w80": {
+        "read": true,
+        "bash": true,
+        "write": true,
+        "edit": false,
+        "hashline": false
+      }
+    }
+  },
+  "dynamicPad": {
+    "command": "PI_BIN=... PI_EXPECT_VERSION=<v> uv run --with pyte python tests/pty/card-layout-pad.py",
+    "hosts": {
+      "1.7.0": {
+        "callbackPads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stageFrames": {
+          "phase1": [
+            {
+              "row": 14,
+              "left": 0,
+              "right": 99
+            }
+          ],
+          "phase2": [
+            {
+              "row": 30,
+              "left": 1,
+              "right": 98
+            }
+          ],
+          "phase3": [
+            {
+              "row": 44,
+              "left": 0,
+              "right": 99
+            }
+          ]
+        },
+        "note": "reload 后历史卡片退化为纯文本；每阶段调用自身按当前 pad 对齐"
+      },
+      "1.8.0": {
+        "callbackPads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stageFrames": {
+          "phase1": [
+            {
+              "row": 14,
+              "left": 0,
+              "right": 99
+            }
+          ],
+          "phase2": [
+            {
+              "row": 30,
+              "left": 1,
+              "right": 98
+            }
+          ],
+          "phase3": [
+            {
+              "row": 44,
+              "left": 0,
+              "right": 99
+            }
+          ]
+        },
+        "note": "reload 后历史卡片退化为纯文本；每阶段调用自身按当前 pad 对齐"
+      }
+    }
+  },
+  "scripts": {
+    "headless-ab.py": {
+      "1.7.0": "PASS",
+      "1.8.0": "PASS"
+    },
+    "rpc-ab.py": {
+      "1.7.0": "PASS",
+      "1.8.0": "PASS"
+    },
+    "read-show-images.py": {
+      "1.7.0": "PASS",
+      "1.8.0": "PASS"
+    },
+    "export-parity.py": {
+      "status": "NOT-RUN",
+      "reason": "缺少旧 hashline-diff fixture；已改为显式 PI_OLD_EXTENSION/PI_HASHLINE_FIXTURE/PI_LIBRARY_FIXTURE"
+    },
+    "layout-perf.py / layout-hot-latency.py": {
+      "status": "NOT-RUN",
+      "reason": "性能基线在 H5 执行；版本门禁已适配 PI_EXPECT_VERSION"
+    }
+  }
+}

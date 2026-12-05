@@ -15,7 +15,7 @@ def run(command, cwd, env):
 
 
 pi = shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 with tempfile.TemporaryDirectory(prefix='pi-tool-ui-managed-') as directory:
     root = Path(directory)
     agent = root / 'agent'

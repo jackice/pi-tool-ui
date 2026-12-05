@@ -12,8 +12,11 @@ import struct
 import termios
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, 'Pi 1.6.0 is required'
-assert subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip() == '1.6.0'
+assert pi, '需要显式 PI_BIN'
+version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
+expected = os.environ.get('PI_EXPECT_VERSION')
+assert expected is None or version == expected, (version, expected)
+assert version in ('1.7.0', '1.8.0'), f'不支持的 Pi 版本: {version}'
 repo = Path(__file__).resolve().parents[3] / 'pi-tool-ui'
 runs = int(os.environ.get('LAYOUT_PERF_RUNS', '20'))
 
@@ -133,7 +136,7 @@ with tempfile.TemporaryDirectory(prefix='pi-layout-perf-') as directory:
     evidence.write_text(json.dumps({
         'id': 'G5-Perf/startup-rss',
         'status': 'partial',
-        'host': {'pi': '1.6.0', 'node': os.uname().machine, 'runs': runs},
+        'host': {'pi': version, 'node': os.uname().machine, 'runs': runs},
         'variants': report,
         'notes': ['A/B/C startup and idle RSS only', 'Component bench in pi-ui docs/performance.md', 'PTY input latency and 1000-history retained heap still pending'],
     }, ensure_ascii=False, indent=2) + '\n')

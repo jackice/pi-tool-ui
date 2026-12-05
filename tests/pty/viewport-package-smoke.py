@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -144,8 +145,8 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-viewport-package-') as direc
     packs = root / 'packs'
     packs.mkdir()
     ui_version = json.loads((ui_repo / 'package.json').read_text())['version']
-    ui_tar = packs / npm_pack(ui_repo, packs)
-    tool_tar = stage_candidate_pack(repo, packs, ui_version)
+    ui_tar = Path(os.environ['PI_UI_TARBALL']) if os.environ.get('PI_UI_TARBALL') else packs / npm_pack(ui_repo, packs)
+    tool_tar = Path(os.environ['PI_TOOL_UI_TARBALL']) if os.environ.get('PI_TOOL_UI_TARBALL') else stage_candidate_pack(repo, packs, ui_version)
 
     candidate = root / 'candidate'
     install(candidate, [str(tool_tar), str(ui_tar)])
@@ -171,9 +172,19 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-viewport-package-') as direc
 
     start_pi(root / 'production-start', production / 'node_modules/@jackice/pi-tool-ui')
 
+    ui_sha = hashlib.sha256(ui_tar.read_bytes()).hexdigest()
+    tool_sha = hashlib.sha256(tool_tar.read_bytes()).hexdigest()
+    entry_sha = hashlib.sha256(
+        (candidate / 'node_modules/@jackice/pi-tool-ui/dist/index.js').read_bytes()).hexdigest()
     report = {
+        'schemaVersion': 1,
         'pi_version': version,
-        'candidate': {'pi_ui': ui_tar.name, 'pi_ui_version': ui_version, 'pi_tool_ui': tool_tar.name, **result},
+        'tarballSha256': tool_sha,
+        'entrySha256': entry_sha,
+        'piUiSha256': ui_sha,
+        'candidate': {'pi_ui': ui_tar.name, 'pi_ui_version': ui_version, 'pi_tool_ui': tool_tar.name,
+                      'pi_ui_sha256': ui_sha,
+                      'pi_tool_ui_sha256': tool_sha, **result},
         'candidate_manifest_note': 'staged package pins the candidate pi-ui; repo manifest stays 0.9.2 until the pi-ui release',
         'single_pi_ui_copy': True,
         'no_pi_tui_copy': True,
@@ -182,6 +193,6 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-viewport-package-') as direc
         'level1_rollback_starts': True,
         'passed': True,
     }
-    out = repo / 'docs/evidence/viewport-package-smoke.json'
+    out = repo / f'docs/evidence/viewport-package-smoke-{version}.json'
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(report, ensure_ascii=False))

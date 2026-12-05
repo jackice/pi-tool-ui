@@ -61,12 +61,11 @@ describe('Write CF 背景相位', () => {
     const { patch, result, context } = setup();
     const options = { isPartial: true, expanded: false };
     const first = patch.renderResult!(result, options, theme, context as never) as { render: (width: number) => string[] };
-    first.render(60);
-    backgrounds.length = 0;
-    const cached = patch.renderResult!(result, options, theme, context as never) as { render: (width: number) => string[] };
-    cached.render(60);
+    const firstRows = first.render(60);
     expect(backgrounds).toContain('toolPendingBg');
     expect(backgrounds).not.toContain('toolSuccessBg');
+    const cached = patch.renderResult!(result, options, theme, context as never) as { render: (width: number) => string[] };
+    expect(cached.render(60)).toEqual(firstRows);
   });
 
   test('final 后迟到 partial 保持 final 的 success 背景', () => {
@@ -74,11 +73,11 @@ describe('Write CF 背景相位', () => {
     const partial = patch.renderResult!(result, { isPartial: true, expanded: false }, theme, context as never) as { render: (width: number) => string[] };
     partial.render(60);
     const final = patch.renderResult!(result, { isPartial: false, expanded: false }, theme, context as never) as { render: (width: number) => string[] };
-    final.render(60);
+    const finalRows = final.render(60);
+    expect(backgrounds).toContain('toolSuccessBg');
     backgrounds.length = 0;
     const late = patch.renderResult!(result, { isPartial: true, expanded: false }, theme, context as never) as { render: (width: number) => string[] };
-    late.render(60);
-    expect(backgrounds).toContain('toolSuccessBg');
+    expect(late.render(60)).toEqual(finalRows);
     expect(backgrounds).not.toContain('toolPendingBg');
   });
 });

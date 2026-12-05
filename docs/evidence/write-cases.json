@@ -1,5 +1,5 @@
 {
-  "pi_version": "1.6.0",
+  "pi_version": "1.8.0",
   "success": {
     "error": false,
     "args": {
@@ -63,7 +63,7 @@
       "content": "SECRET_SENTINEL"
     },
     "text": [
-      "EISDIR: illegal operation on a directory, open '/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/pi-tool-ui-write-n9a0khby/error/dir'"
+      "EISDIR: illegal operation on a directory, open '/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/pi-tool-ui-write-mz9_dfng/error/dir'"
     ],
     "files": {},
     "executions": 1

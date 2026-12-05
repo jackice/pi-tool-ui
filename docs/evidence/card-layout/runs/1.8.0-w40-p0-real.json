@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": 1,
+  "host": "1.8.0",
+  "piBinary": "/Users/jackice/.local/share/pi-h0/pi-1.8.0/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+  "piBinarySha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+  "piTuiVersion": "1.8.0",
+  "width": 40,
+  "outputPad": 0,
+  "scenario": "real",
+  "toolEntry": "/tmp/pi-h4-128/node_modules/@jackice/pi-tool-ui",
+  "toolEntrySha256": "8ddd6361e68f8ac040886b2db4ff523d6dcf5c472defd8e4580af1212d23765f",
+  "tarballSha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+  "rows": 120,
+  "calls": [
+    {
+      "tool": "read",
+      "toolCallId": "card-layout-read"
+    },
+    {
+      "tool": "bash",
+      "toolCallId": "card-layout-bash"
+    },
+    {
+      "tool": "write",
+      "toolCallId": "card-layout-write"
+    },
+    {
+      "tool": "edit",
+      "toolCallId": "card-layout-edit"
+    },
+    {
+      "tool": "hashline",
+      "toolCallId": "card-layout-hashline"
+    }
+  ],
+  "original": {
+    "read": {
+      "event": "resolver-original",
+      "tool": "read",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    "bash": {
+      "event": "resolver-original",
+      "tool": "bash",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    "write": {
+      "event": "resolver-original",
+      "tool": "write",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    "edit": {
+      "event": "resolver-original",
+      "tool": "edit",
+      "originalShell": "self",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    "hashline": {
+      "event": "resolver-original",
+      "tool": "hashline",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": false,
+      "hasResult": false
+    }
+  },
+  "resolved": {
+    "read": {
+      "event": "resolver-effective",
+      "tool": "read",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    "bash": {
+      "event": "resolver-effective",
+      "tool": "bash",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    "write": {
+      "event": "resolver-effective",
+      "tool": "write",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    "edit": {
+      "event": "resolver-effective",
+      "tool": "edit",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    "hashline": {
+      "event": "resolver-effective",
+      "tool": "hashline",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    }
+  },
+  "renderWidths": {
+    "read": [
+      40
+    ],
+    "bash": [
+      40
+    ],
+    "write": [
+      40
+    ],
+    "edit": [
+      40
+    ],
+    "hashline": [
+      40
+    ]
+  },
+  "renderRows": {
+    "read": [
+      {
+        "slot": "call",
+        "rows": 1,
+        "nonEmptyRows": 1,
+        "renderIndex": 1
+      },
+      {
+        "slot": "call",
+        "rows": 0,
+        "nonEmptyRows": 0,
+        "renderIndex": 2
+      },
+      {
+        "slot": "result",
+        "rows": 12,
+        "nonEmptyRows": 12,
+        "renderIndex": 1
+      },
+      {
+        "slot": "call",
+        "rows": 0,
+        "nonEmptyRows": 0,
+        "renderIndex": 3
+      },
+      {
+        "slot": "result",
+        "rows": 12,
+        "nonEmptyRows": 12,
+        "renderIndex": 2
+      }
+    ],
+    "bash": [
+      {
+        "slot": "call",
+        "rows": 0,
+        "nonEmptyRows": 0,
+        "renderIndex": 1
+      },
+      {
+        "slot": "result",
+        "rows": 3,
+        "nonEmptyRows": 3,
+        "renderIndex": 1
+      },
+      {
+        "slot": "call",
+        "rows": 0,
+        "nonEmptyRows": 0,
+        "renderIndex": 2
+      },
+      {
+        "slot": "result",
+        "rows": 5,
+        "nonEmptyRows": 5,
+        "renderIndex": 2
+      }
+    ],
+    "write": [
+      {
+        "slot": "call",
+        "rows": 0,
+        "nonEmptyRows": 0,
+        "renderIndex": 1
+      },
+      {
+        "slot": "result",
+        "rows": 4,
+        "nonEmptyRows": 4,
+        "renderIndex": 1
+      }
+    ],
+    "edit": [
+      {
+        "slot": "call",
+        "rows": 0,
+        "nonEmptyRows": 0,
+        "renderIndex": 1
+      },
+      {
+        "slot": "result",
+        "rows": 6,
+        "nonEmptyRows": 6,
+        "renderIndex": 1
+      }
+    ],
+    "hashline": [
+      {
+        "slot": "call",
+        "rows": 0,
+        "nonEmptyRows": 0,
+        "renderIndex": 1
+      },
+      {
+        "slot": "result",
+        "rows": 6,
+        "nonEmptyRows": 6,
+        "renderIndex": 1
+      }
+    ]
+  },
+  "cards": {
+    "read": {
+      "row": 20,
+      "left": 0,
+      "right": 39,
+      "frame_width": 40,
+      "marker": true
+    },
+    "bash": {
+      "row": 33,
+      "left": 0,
+      "right": 39,
+      "frame_width": 40,
+      "marker": true
+    },
+    "write": {
+      "row": 39,
+      "left": 0,
+      "right": 39,
+      "frame_width": 40,
+      "marker": true
+    },
+    "edit": {
+      "row": 44,
+      "left": 0,
+      "right": 39,
+      "frame_width": 40,
+      "marker": true
+    },
+    "hashline": {
+      "row": 51,
+      "left": 0,
+      "right": 39,
+      "frame_width": 40,
+      "marker": true
+    }
+  },
+  "expectedFrame": {
+    "left": 0,
+    "right": 39,
+    "inset": 0
+  },
+  "aligned": {
+    "read": true,
+    "bash": true,
+    "write": true,
+    "edit": true,
+    "hashline": true
+  },
+  "strict": true,
+  "screen": [
+    "",
+    " ▀▀█  v1.8.0",
+    " █▀ █ escape interrupt · ctrl+c/ctrl+d",
+    " clear/exit · / commands · ! bash ·",
+    " ctrl+o more",
+    " Press ctrl+o to show full startup help",
+    " and loaded resources.",
+    "",
+    " Pi can explain its own features and",
+    " look up its docs. Ask it how to use or",
+    " extend Pi.",
+    "",
+    "[Extensions]",
+    "  card-layout-observer.ts,",
+    "card-layout-provider.ts, dist, hashline",
+    "",
+    "",
+    "Run the card layout fixture",
+    "",
+    "",
+    "╭─ Read · anchor.txt ──────────────────╮",
+    "│ [anchor.txt#D8C1]                    │",
+    "│ 1:alpha                              │",
+    "│ 2:beta                               │",
+    "│ 3:gamma                              │",
+    "│                                      │",
+    "│ 行号来自本次 read；未展示的行不可被  │",
+    "│ 补丁引用（如需编辑请先 read 对应范围 │",
+    "│ ）。                                 │",
+    "│ 编辑后行号与 #TAG 都会变化，请以编辑 │",
+    "│ 结果或重新 read 为准。               │",
+    "╰──────────────────────────────────────╯",
+    "",
+    "╭──────────────────────────────────────╮",
+    "│ $ printf CARD_LAYOUT_BASH            │",
+    "├─ Output ─────────────────────────────┤",
+    "│ CARD_LAYOUT_BASH                     │",
+    "╰──────────────────────────── ✓ · 7ms ─╯",
+    "",
+    "╭─ Write · written.txt · 2 lines ──────╮",
+    "│ 1 hello                              │",
+    "│ 2 world                              │",
+    "╰──────────────────────────────────────╯",
+    "",
+    "╭─ Edit · notes.txt · +1 -1 ───────────╮",
+    "│ 1 │   alpha                          │",
+    "│ 2 │ - beta                           │",
+    "│   │ + beta2                          │",
+    "│ 3 │   gamma                          │",
+    "╰──────────────────────────────── 1ms ─╯",
+    "",
+    "╭─ Edit · anchor.txt · +1 -1 ──────────╮",
+    "│ 1 │   alpha                          │",
+    "│ 2 │ - beta                           │",
+    "│   │ + beta2                          │",
+    "│ 3 │   gamma                          │",
+    "╰──────────────────────────────── 3ms ─╯",
+    "",
+    "CARD_LAYOUT_DONE",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "────────────────────────────────────────",
+    "",
+    "────────────────────────────────────────",
+    "/private/var/folders/gy/mgqndl815b70z...",
+    "↓66 R8.4k W1.8k CH97.3% 1.4%/128k (auto)"
+  ],
+  "events": [
+    {
+      "event": "resolver-original",
+      "tool": "read",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "resolver-effective",
+      "tool": "read",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "callback-call",
+      "tool": "read",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "read",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "read",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "read",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "tool-call",
+      "toolCallId": "card-layout-read",
+      "tool": "read"
+    },
+    {
+      "event": "callback-call",
+      "tool": "read",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "render-call",
+      "tool": "read",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": true,
+      "isError": false,
+      "rows": 1,
+      "nonEmptyRows": 1,
+      "renderIndex": 1
+    },
+    {
+      "event": "callback-call",
+      "tool": "read",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-result",
+      "tool": "read",
+      "outputPad": 0,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "resolver-original",
+      "tool": "bash",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "resolver-effective",
+      "tool": "bash",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "callback-call",
+      "tool": "bash",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "bash",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "bash",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "bash",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "tool-call",
+      "toolCallId": "card-layout-bash",
+      "tool": "bash"
+    },
+    {
+      "event": "callback-call",
+      "tool": "bash",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-result",
+      "tool": "bash",
+      "outputPad": 0,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "render-call",
+      "tool": "read",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 0,
+      "nonEmptyRows": 0,
+      "renderIndex": 2
+    },
+    {
+      "event": "render-result",
+      "tool": "read",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 12,
+      "nonEmptyRows": 12,
+      "renderIndex": 1
+    },
+    {
+      "event": "render-call",
+      "tool": "bash",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": true,
+      "isError": false,
+      "rows": 0,
+      "nonEmptyRows": 0,
+      "renderIndex": 1
+    },
+    {
+      "event": "render-result",
+      "tool": "bash",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": true,
+      "isError": false,
+      "rows": 3,
+      "nonEmptyRows": 3,
+      "renderIndex": 1
+    },
+    {
+      "event": "callback-call",
+      "tool": "bash",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-result",
+      "tool": "bash",
+      "outputPad": 0,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "bash",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-result",
+      "tool": "bash",
+      "outputPad": 0,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "resolver-original",
+      "tool": "write",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "resolver-effective",
+      "tool": "write",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "callback-call",
+      "tool": "write",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "write",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "write",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "write",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "tool-call",
+      "toolCallId": "card-layout-write",
+      "tool": "write"
+    },
+    {
+      "event": "callback-call",
+      "tool": "write",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-result",
+      "tool": "write",
+      "outputPad": 0,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "resolver-original",
+      "tool": "edit",
+      "originalShell": "self",
+      "override": null,
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "resolver-effective",
+      "tool": "edit",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "callback-call",
+      "tool": "edit",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "edit",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "edit",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "edit",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "tool-call",
+      "toolCallId": "card-layout-edit",
+      "tool": "edit"
+    },
+    {
+      "event": "callback-call",
+      "tool": "edit",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-result",
+      "tool": "edit",
+      "outputPad": 0,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "resolver-original",
+      "tool": "hashline",
+      "originalShell": "default",
+      "override": null,
+      "hasCall": false,
+      "hasResult": false
+    },
+    {
+      "event": "resolver-effective",
+      "tool": "hashline",
+      "effectiveShell": "self",
+      "hasCall": true,
+      "hasResult": true
+    },
+    {
+      "event": "callback-call",
+      "tool": "hashline",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "hashline",
+      "outputPad": 0,
+      "argsComplete": false,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "hashline",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": false,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-call",
+      "tool": "hashline",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": true,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "tool-call",
+      "toolCallId": "card-layout-hashline",
+      "tool": "hashline"
+    },
+    {
+      "event": "callback-call",
+      "tool": "hashline",
+      "outputPad": 0,
+      "argsComplete": true,
+      "executionStarted": true,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "callback-result",
+      "tool": "hashline",
+      "outputPad": 0,
+      "isPartial": false,
+      "expanded": false,
+      "isError": false
+    },
+    {
+      "event": "render-call",
+      "tool": "read",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 0,
+      "nonEmptyRows": 0,
+      "renderIndex": 3
+    },
+    {
+      "event": "render-result",
+      "tool": "read",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 12,
+      "nonEmptyRows": 12,
+      "renderIndex": 2
+    },
+    {
+      "event": "render-call",
+      "tool": "bash",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 0,
+      "nonEmptyRows": 0,
+      "renderIndex": 2
+    },
+    {
+      "event": "render-result",
+      "tool": "bash",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 5,
+      "nonEmptyRows": 5,
+      "renderIndex": 2
+    },
+    {
+      "event": "render-call",
+      "tool": "write",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 0,
+      "nonEmptyRows": 0,
+      "renderIndex": 1
+    },
+    {
+      "event": "render-result",
+      "tool": "write",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 4,
+      "nonEmptyRows": 4,
+      "renderIndex": 1
+    },
+    {
+      "event": "render-call",
+      "tool": "edit",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 0,
+      "nonEmptyRows": 0,
+      "renderIndex": 1
+    },
+    {
+      "event": "render-result",
+      "tool": "edit",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 6,
+      "nonEmptyRows": 6,
+      "renderIndex": 1
+    },
+    {
+      "event": "render-call",
+      "tool": "hashline",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 0,
+      "nonEmptyRows": 0,
+      "renderIndex": 1
+    },
+    {
+      "event": "render-result",
+      "tool": "hashline",
+      "width": 40,
+      "outputPad": 0,
+      "expanded": false,
+      "isPartial": false,
+      "isError": false,
+      "rows": 6,
+      "nonEmptyRows": 6,
+      "renderIndex": 1
+    }
+  ]
+}

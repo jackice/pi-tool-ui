@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "gate": "A-H3",
+  "candidatePiUi": {
+    "version": "0.10.2",
+    "sha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec"
+  },
+  "unit": {
+    "files": 22,
+    "tests": 152
+  },
+  "strictMatrix": {
+    "cases": 40,
+    "aligned": 40,
+    "widths": [
+      40,
+      80,
+      120,
+      160,
+      240
+    ],
+    "pads": [
+      0,
+      1
+    ],
+    "scenarios": [
+      "real",
+      "flip"
+    ],
+    "hosts": [
+      "1.7.0",
+      "1.8.0"
+    ]
+  },
+  "ptySuites": {
+    "1.8.0": {
+      "integration-matrix": "PASS",
+      "card-first": "PASS",
+      "write-stable-viewport": "PASS",
+      "bash-stable-viewport": "PASS",
+      "write-stable-equivalence": "PASS",
+      "viewport-package-smoke": "PASS",
+      "card-first-export": "PASS",
+      "bash-cases": "PASS",
+      "write-cases": "PASS",
+      "duplicate-load": "PASS",
+      "rollback-drill": "PASS",
+      "card-layout-parallel": "PASS",
+      "card-layout-fault": "PASS (Read image: missing/throw/empty original result)",
+      "card-layout-export-hashline": "PASS",
+      "card-layout-group-fallback": "PASS",
+      "card-layout-mouse": "PASS (padding left click no-op)",
+      "card-layout-owned-fault": "PASS (Read/Write owned render throw -> group fallback)",
+      "card-layout-click-compare": "PASS (native/group content click both no expansion under PTY harness)",
+      "export-parity": "PASS (semantic)",
+      "behavior-matrix": "PASS",
+      "hashline-cases-matrix": "PASS",
+      "full-stack-smoke": "PASS",
+      "tmux-image-passthrough": "PASS (synthetic PTY; forwarding only)",
+      "click-compare": "PASS",
+      "mouse": "PASS",
+      "ghostty-direct": "PASS (screenshot magenta 258060 pixels)",
+      "ghostty-tmux": "PARTIAL (images disabled by Pi; no protocol leak)",
+      "owned-fault": "PASS (bash/read/write/hashline, pad 0/1)",
+      "matrix": "PASS"
+    },
+    "1.7.0": {
+      "card-layout-matrix": "PASS",
+      "card-layout-pad": "PASS",
+      "card-layout-parallel": "PASS",
+      "integration-matrix": "PASS",
+      "card-first": "PASS",
+      "write-stable-viewport": "PASS",
+      "bash-stable-viewport": "PASS",
+      "write-stable-equivalence": "PASS",
+      "duplicate-load": "PASS",
+      "rollback-drill": "PASS",
+      "write-cancel": "PASS",
+      "card-layout-fault": "PASS",
+      "card-layout-export-hashline": "PASS",
+      "card-layout-group-fallback": "PASS",
+      "card-layout-mouse": "PASS (padding left click no-op)",
+      "card-layout-owned-fault": "PASS (Read/Write owned render throw -> group fallback)",
+      "card-layout-click-compare": "PASS (same)",
+      "export-parity": "PASS (semantic)",
+      "behavior-matrix": "PASS",
+      "hashline-cases-matrix": "PASS",
+      "full-stack-smoke": "PASS",
+      "click-compare": "PASS",
+      "mouse": "PASS",
+      "owned-fault": "PASS (bash/read/write/hashline, pad 0/1)",
+      "matrix": "PASS"
+    }
+  },
+  "notRun": {
+    "hashline-cases-matrix": "缺少旧 hashline-diff fixture",
+    "export-parity": "缺少旧 hashline-diff fixture",
+    "bash-abort": "Pi 1.8 下 approval-gate 未出现 navigate 标记；需单独核对 gate 与新宿主",
+    "managed-install-smoke": "registry 旧版 @jackice/pi-approval-gate@0.1.6 漂移",
+    "A07-Ghostty": "真实 Ghostty+tmux/Kitty 协议未在本机执行",
+    "A11c": "PASS：Hashline/Ask/Task HTML 双宿主；旧 hashline-diff 导出语义对照通过",
+    "legacy-fixture": "PASS：从 dotfiles 历史恢复 b7ad322^ 的 hashline-diff + pi-ui 0.4.2；四套件双宿主通过；导出 HTML 按语义比较（允许 omp 行号/inset 差异）",
+    "A07": "KNOWN-UPSTREAM：直连 Ghostty PASS；tmux 图片由另一任务跟踪"
+  },
+  "changes": [
+    "新增 integration/card-host.ts",
+    "新增 integration/renderer-fallback.ts",
+    "resolver 集中 ShellPlan",
+    "五 renderer 使用共享 inset",
+    "删除 compact-write.ts"
+  ],
+  "packageSmoke": {
+    "pi_version": "1.8.0",
+    "candidate": {
+      "pi_ui": "jackice-pi-ui-0.10.2.tgz",
+      "pi_ui_version": "0.10.2",
+      "pi_tool_ui": "jackice-pi-tool-ui-1.2.8.tgz",
+      "pi_ui_sha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec",
+      "pi_tool_ui_sha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+      "writeHeight": 6,
+      "bashHeight": 6,
+      "outputHeight": 6,
+      "writeRows": 8
+    },
+    "candidate_manifest_note": "staged package pins the candidate pi-ui; repo manifest stays 0.9.2 until the pi-ui release",
+    "single_pi_ui_copy": true,
+    "no_pi_tui_copy": true,
+    "production_rollback": {
+      "pi_tool_ui": "1.2.5",
+      "pi_ui": "0.9.2",
+      "hasDraft": false,
+      "rows": 9,
+      "starts": true
+    },
+    "candidate_starts": true,
+    "level1_rollback_starts": true,
+    "passed": true
+  },
+  "candidatePiToolUi": {
+    "version": "1.2.8",
+    "sha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23"
+  },
+  "noRun": {},
+  "h4CandidateMatrix": {
+    "hosts": [
+      "1.7.0",
+      "1.8.0"
+    ],
+    "cases": 40,
+    "aligned": 40,
+    "tarballSha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+    "install": "/tmp/pi-h4-fixture from candidate tarballs"
+  },
+  "ecosystemJoint": {
+    "hosts": [
+      "1.7.0",
+      "1.8.0"
+    ],
+    "casesPerHost": 90,
+    "status": "PASS"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "pi_version": "1.6.0",
+  "pi_version": "1.8.0",
   "tools": [
     "read",
     "write",
@@ -11,6 +11,5 @@
   "removed_native": true,
   "content_equal": true,
   "corrupt_start_failed": true,
-  "corrupt_recovered_native": true,
-  "files_equal": true
+  "corrupt_recovered_native": true
 }

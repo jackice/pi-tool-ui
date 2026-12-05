@@ -1,5 +1,5 @@
 {
-  "pi_version": "1.7.0",
+  "pi_version": "1.8.0",
   "widths": {
     "40": {
       "stable_max": 14,
@@ -17,7 +17,7 @@
       ],
       "stable_final": 14,
       "baseline_distinct": [
-        1,
+        2,
         3,
         4,
         5,
@@ -50,7 +50,7 @@
       ],
       "stable_final": 12,
       "baseline_distinct": [
-        1,
+        2,
         3,
         4,
         5,
@@ -83,7 +83,7 @@
       ],
       "stable_final": 11,
       "baseline_distinct": [
-        1,
+        2,
         3,
         4,
         5,
@@ -99,5 +99,5 @@
       "bytes_equal": true
     }
   },
-  "frames_total": 1822
+  "frames_total": 1818
 }

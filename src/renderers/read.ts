@@ -2,22 +2,27 @@ import type { AgentToolResult, Theme, ToolRenderResultOptions } from '@earendil-
 import type * as ReadViewModule from '@jackice/pi-ui/views/read';
 import type * as ThemeModule from '@jackice/pi-ui/core/theme';
 
-import { insetWrite, writeDiagnostic, writeFallback, type WriteBox, type WriteInsetContext } from '../integration/compact-write.js';
+import { createOwnedRowsWrapper, frameWidthFor, resolveShellPlan, wrapOwnedCard, type BoxCtor, type CardHostContext, type ShellPlan } from '../integration/card-host.js';
+import { clearFallback, createGroupWidget, fallbackGroup, groupResultHidden, setFallbackFactory, snapshotOf, updateGroupSnapshot } from '../integration/fallback-group.js';
+import { diagnosticText, createSafeFallback } from '../integration/renderer-fallback.js';
 import { adaptRead } from '../adapters/read.js';
 import { DEFAULT_CONFIG, type ToolUiConfig } from '../config.js';
 import { loadPiUi } from '../integration/pi-ui-lazy.js';
 import type { RendererLike, RendererPatch } from '../integration/resolver.js';
-import { createPairCall, createPairResult, createPairState, resetPair, type PairRenderable, type PairState } from '../integration/slot-pair.js';
+import { clearPair, createGroupedPairCall, createPairCall, createPairResult, createPairState, resetPair, type PairGroupAdapter, type PairRenderable, type PairState } from '../integration/slot-pair.js';
 
 interface ResultContext {
   state: Record<PropertyKey, unknown>;
   args: unknown;
   toolCallId: string;
   isError?: boolean;
+  outputPad?: number;
+  invalidate?: () => void;
 }
 
 const cacheKey = Symbol('pi-tool-ui-read');
 const pairKey = Symbol('pi-tool-ui-read-pair');
+const groupKey = Symbol('pi-tool-ui-read-group');
 
 interface Cached {
   content: unknown;
@@ -26,13 +31,14 @@ interface Cached {
   isError: boolean;
   args: unknown;
   config: string;
+  outputPad: number | undefined;
   theme: Theme;
   view: import('@jackice/pi-ui/views/read').ReadView;
   gate: PairRenderable;
 }
 
 export interface ReadDeps {
-  Box?: WriteBox;
+  Box?: BoxCtor;
   highlightCode: (code: string, language?: string) => readonly string[];
   getLanguageFromPath: (path: string) => string | undefined;
   Container: new () => { render(width: number): string[] };
@@ -48,60 +54,75 @@ export const defaultReadDeps: ReadDeps = {
 
 const IMAGE_EXTENSION = /\.(?:png|jpe?g|gif|webp|bmp|tiff?)$/i;
 
-export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: ReadDeps = defaultReadDeps): (original: RendererLike) => RendererPatch {
-  return (original) => {
+export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: ReadDeps = defaultReadDeps): (original: RendererLike, plan?: ShellPlan) => RendererPatch {
+  return (original, supplied) => {
     const Box = deps.Box;
-    if (Box === undefined || original.renderShell === 'self' || getConfig().tools.read.layout !== 'omp') return createPatch(original, false);
-    const patch = createPatch(original, true);
+    const plan = supplied ?? resolveShellPlan('read', getConfig().tools.read.layout, original.renderShell);
+    const compact = Box !== undefined && plan.omp && plan.effective === 'self';
+    const grouped = compact && plan.original === 'default';
+    if (!compact) return createPatch(original, false, undefined, false);
+    const patch = createPatch(original, true, Box, grouped);
     const wrap = (fn: (...args: unknown[]) => unknown) => (...args: unknown[]) => {
       const theme = args.at(-2) as Theme;
-      const context = args.at(-1) as WriteInsetContext & { lastComponent?: PairRenderable };
+      const context = args.at(-1) as CardHostContext & { lastComponent?: PairRenderable };
       const child = fn(...args.slice(0, -1), { ...context, lastComponent: undefined }) as PairRenderable | undefined;
       if (!child) return child;
-      return insetWrite(Box, child, theme, context);
+      return wrapOwnedCard(Box as BoxCtor, child, theme, context);
     };
     return {
       renderShell: 'self',
-      renderCall: wrap(patch.renderCall!),
-      renderResult: wrap(patch.renderResult!),
+      renderCall: patch.renderCall!,
+      renderResult: patch.renderResult!,
     };
   };
 
-  function createPatch(original: RendererLike, compact: boolean): RendererPatch {
+  function createPatch(original: RendererLike, compact: boolean, box: BoxCtor | undefined, grouped: boolean): RendererPatch {
     return {
-    renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown> }) {
+    renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown>; outputPad?: number; isPartial?: boolean; isError?: boolean; invalidate?: () => void }) {
       const record = typeof args === 'object' && args !== null ? args as Record<string, unknown> : {};
       const path = typeof record.path === 'string' ? record.path : '';
       const layout = getConfig().tools.read.layout;
       if (IMAGE_EXTENSION.test(path)) {
-        if (!compact) return original.renderCall?.(args, theme, context);
-        return writeFallback(
+        if (!compact || !grouped) return original.renderCall?.(args, theme, context);
+        return wrapOwnedCard(box!, createSafeFallback(
           () => original.renderCall?.(args, theme, context),
-          () => new deps.Text(writeDiagnostic(`read ${path}`, 'Read'), 0, 0),
-        );
+          () => new deps.Text(diagnosticText(`read ${path}`, 'Read'), 0, 0),
+        ), theme, context as CardHostContext);
       }
       if (layout !== 'omp') return new deps.Container();
       const pair = (context.state[pairKey] ??= createPairState()) as PairState;
       const text = new deps.Text(path.length === 0 ? 'read' : `read ${path}`, 0, 0);
-      return createPairCall(pair, text);
+      const normal = compact && box !== undefined ? createPairCall(pair, wrapOwnedCard(box, text, theme, context as CardHostContext)) : createPairCall(pair, text);
+      if (!grouped) return normal;
+      const group = fallbackGroup(context.state, groupKey);
+      updateGroupSnapshot(group, snapshotOf(theme, context as CardHostContext, context.invalidate));
+      pair.groupHidden = (width) => groupResultHidden(group, width, group.snapshot?.expanded ?? false);
+      const widget = createGroupWidget(box!, group);
+      const adapter: PairGroupAdapter = {
+        render: (width, call, factory) => {
+          setFallbackFactory(group, factory);
+          return widget.render(width, call);
+        },
+        handleMouse: (event, call) => widget.handleMouse(event, call),
+      };
+      const originalCall = createSafeFallback(() => original.renderCall?.(args, theme, context), () => text);
+      return createGroupedPairCall(pair, originalCall, normal, adapter);
     },
     renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
-      const recover = () => writeFallback(
+      const recover = () => createSafeFallback(
         () => original.renderResult?.(result, options, theme, { ...context, lastComponent: undefined }),
-        () => new deps.Text(writeDiagnostic(result.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('\n'), 'Read'), 0, 0),
+        () => new deps.Text(diagnosticText(result.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('\n'), 'Read'), 0, 0),
       );
-      const clearPair = () => {
+      const clearResultPair = () => {
         const pair = context.state[pairKey] as PairState | undefined;
         if (pair) {
-          pair.resultView = undefined;
-          pair.prepared = undefined;
-          pair.failedWidth = undefined;
+          clearPair(pair);
         }
         delete context.state[cacheKey];
       };
       if (result.content.some((block) => block.type === 'image')) {
         if (compact) {
-          clearPair();
+          clearResultPair();
           return recover();
         }
         return original.renderResult?.(result, options, theme, context);
@@ -109,6 +130,7 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
       try {
         const read = getConfig().tools.read;
         const config = JSON.stringify(read);
+        const pair = (context.state[pairKey] ??= createPairState()) as PairState;
         const cached = context.state[cacheKey] as Cached | undefined;
         const same = cached !== undefined
           && cached.content === result.content
@@ -118,7 +140,13 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           && cached.args === context.args
           && cached.config === config
           && cached.theme === theme;
-        if (same) return cached.gate;
+        if (same) {
+          const wrapRows = compact && box !== undefined
+            ? createOwnedRowsWrapper(box, theme, { ...context, isPartial: options.isPartial, isError: context.isError } as CardHostContext)
+            : undefined;
+          resetPair(pair, cached.view, wrapRows === undefined ? undefined : { frameWidth: frameWidthFor(context.outputPad), wrapRows });
+          return cached.gate;
+        }
         const model = adaptRead({
           args: context.args,
           result: { content: result.content, details: result.details },
@@ -144,14 +172,29 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           expanded: options.expanded,
           config: viewConfig,
         });
-        const pair = (context.state[pairKey] ??= createPairState()) as PairState;
-        resetPair(pair, view);
+        const wrapRows = compact && box !== undefined ? createOwnedRowsWrapper(box, theme, { ...context, isPartial: options.isPartial, isError: context.isError } as CardHostContext) : undefined;
+        const pairOptions = wrapRows === undefined ? undefined : { frameWidth: frameWidthFor(context.outputPad), wrapRows };
+        resetPair(pair, view, pairOptions);
         const content = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n').slice(0, 10_000);
         const fallback = () => new deps.Text(content.length === 0 ? 'Read result could not be rendered' : content, 0, 0);
-        const recovery = compact ? recover() : undefined;
-        const paired = createPairResult(pair, view, recovery ?? fallback);
+        const recoverFor = (expanded: boolean) => compact ? createSafeFallback(
+          () => original.renderResult?.(result, { ...options, expanded }, theme, { ...context, expanded, lastComponent: undefined }),
+          () => new deps.Text(diagnosticText(result.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('\n'), 'Read'), 0, 0),
+        ) : undefined;
+        const recovery = compact ? recoverFor(options.expanded) : undefined;
+        if (compact) {
+          const group = fallbackGroup(context.state, groupKey);
+          updateGroupSnapshot(group, snapshotOf(theme, {
+            outputPad: context.outputPad, isPartial: options.isPartial, isError: context.isError, expanded: options.expanded,
+          }, context.invalidate));
+          pair.fallbackFactory = (expanded) => recoverFor(expanded) ?? fallback();
+          pair.groupHidden = (width) => groupResultHidden(group, width, options.expanded);
+          clearFallback(group);
+        }
+        const paired = createPairResult(pair, view, recovery ?? fallback, options.expanded);
         const gate = recovery === undefined ? paired : {
           render(width: number) {
+            if (pair.groupHidden?.(width) === true) return [];
             return pair.resultView === undefined || pair.failedWidth === width ? recovery.render(width) : paired.render(width);
           },
           invalidate() {
@@ -165,14 +208,14 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
         };
         context.state[cacheKey] = {
           content: result.content, details: result.details, expanded: options.expanded,
-          isError: context.isError === true, args: context.args, config, theme, view, gate,
+          isError: context.isError === true, args: context.args, config, outputPad: context.outputPad, theme, view, gate,
         };
         return gate;
       } catch {
         // 失败回退原生 renderer。
       }
       if (compact) {
-        clearPair();
+        clearResultPair();
         return recover();
       }
       return original.renderResult?.(result, options, theme, context);

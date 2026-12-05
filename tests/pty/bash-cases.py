@@ -10,13 +10,15 @@ from terminal import capture_tui
 
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 provider = repo / 'tests/pty/bash-cases-provider.ts'
 
 version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
-assert version == '1.6.0', version
+expected = os.environ.get('PI_EXPECT_VERSION')
+assert expected is None or version == expected, (version, expected)
+assert version in ('1.7.0', '1.8.0'), f'不支持的 Pi 版本: {version}'
 cli = Path(subprocess.run(['realpath', pi], capture_output=True, text=True, check=True).stdout.strip())
 cli_sha = hashlib.sha256(cli.read_bytes()).hexdigest()
 

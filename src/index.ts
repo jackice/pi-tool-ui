@@ -8,6 +8,7 @@ import { Box, Container, Text } from '@earendil-works/pi-tui';
 import { cloneDefaultConfig, mapLegacyConfig, type ToolUiConfig } from './config.js';
 import { createRequire } from 'node:module';
 import { createResolver, type RendererFactory, type RendererLike } from './integration/resolver.js';
+import type { ShellPlan } from './integration/card-host.js';
 import { migrateSettingsFile, migrationReport } from './migration.js';
 
 const requireLocal = createRequire(import.meta.url);
@@ -15,17 +16,17 @@ const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
 const bashDeps = { highlightCode, Text, Box };
 
 function lazyViewFactory(path: string, exportName: string, config: () => ToolUiConfig, deps: object): RendererFactory {
-  return (original: RendererLike) => {
+  return (original: RendererLike, plan: ShellPlan) => {
     const module = requireLocal(path) as Record<string, unknown>;
     const create = module[exportName] as (config: () => ToolUiConfig, deps: object) => RendererFactory;
-    return create(config, deps)(original);
+    return create(config, deps)(original, plan);
   };
 }
 
 function lazyDiffFactory(mode: 'edit' | 'hashline', config: () => ToolUiConfig): RendererFactory {
-  return (original: RendererLike) => {
+  return (original: RendererLike, plan: ShellPlan) => {
     const module = requireLocal('./renderers/diff.js') as { createDiffFactory: (mode: string, deps: object, config: () => ToolUiConfig) => RendererFactory };
-    return module.createDiffFactory(mode, { Text }, config)(original);
+    return module.createDiffFactory(mode, { Text, Box }, config)(original, plan);
   };
 }
 

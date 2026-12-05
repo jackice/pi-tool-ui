@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "host": "1.8.0",
+  "toolId": "baseline-hashline",
+  "fields": [
+    "callHtml",
+    "resultHtmlExpanded"
+  ],
+  "collapsedField": false,
+  "collapsedEmpty": true,
+  "expandedHasBeta2": true,
+  "addedMarkerCount": 1,
+  "removedMarkerCount": 1,
+  "expandedLength": 600,
+  "htmlBytes": 304052
+}

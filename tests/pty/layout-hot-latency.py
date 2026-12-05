@@ -12,8 +12,11 @@ import struct
 import termios
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, 'Pi 1.6.0 is required'
-assert subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip() == '1.6.0'
+assert pi, '需要显式 PI_BIN'
+version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
+expected = os.environ.get('PI_EXPECT_VERSION')
+assert expected is None or version == expected, (version, expected)
+assert version in ('1.7.0', '1.8.0'), f'不支持的 Pi 版本: {version}'
 repo = Path(__file__).resolve().parents[3] / 'pi-tool-ui'
 count = int(os.environ.get('PI_HOT_COUNT', '110'))
 warmup = 10
@@ -120,7 +123,7 @@ with tempfile.TemporaryDirectory(prefix='pi-layout-hot-') as directory:
     evidence.write_text(json.dumps({
         'id': 'G5-Perf/hot-input-visible',
         'status': 'partial',
-        'host': 'Pi 1.6.0',
+        'host': version,
         'runs_per_process': count,
         'warmup': warmup,
         'variants': report,

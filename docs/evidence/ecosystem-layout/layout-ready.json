@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED",
+  "generatedAt": "2026-12-05T09:14:30Z",
+  "hostVersions": [
+    "1.7.0",
+    "1.8.0"
+  ],
+  "candidates": {
+    "piUi": {
+      "version": "0.10.2",
+      "path": "/Users/jackice/dev/src/github.com/jackice/pi-ui/docs/evidence/artifacts/jackice-pi-ui-0.10.2.tgz",
+      "sha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec"
+    },
+    "piToolUi": {
+      "version": "1.2.8",
+      "path": "/Users/jackice/dev/src/github.com/jackice/pi-tool-ui/docs/evidence/card-layout/artifacts/jackice-pi-tool-ui-1.2.8.tgz",
+      "sha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+      "entrySha256": "8ddd6361e68f8ac040886b2db4ff523d6dcf5c472defd8e4580af1212d23765f",
+      "matrixEntry": "/tmp/pi-h4-128/node_modules/@jackice/pi-tool-ui"
+    }
+  },
+  "repos": {
+    "pi-ui": {
+      "commit": "e526ab4f4d85bc3f7ae8d6b924217492fc229812",
+      "tree": "5cf05ba198b39a8d0176ec31e5fb83527178c290",
+      "statusShort": [
+        "## develop...origin/develop",
+        " M package.json",
+        " M src/core/layout.ts",
+        " M src/index.ts",
+        "?? docs/evidence/artifacts/jackice-pi-ui-0.10.2.tgz.sha256",
+        "?? docs/evidence/h1-geometry.json",
+        "?? tests/unit/horizontal-geometry.test.ts",
+        "?? tests/unit/inset.test.ts",
+        "?? tests/unit/tool-view-geometry.test.ts"
+      ],
+      "version": "0.10.2"
+    },
+    "pi-tool-ui": {
+      "commit": "79b5761656ce8868840aab7af15531c44eb11d85",
+      "tree": "5db127918bc48037d91ad10e4fbbc10bcdce7411",
+      "statusShort": [
+        "## main...origin/main",
+        " M docs/evidence/bash-cases.json",
+        " M docs/evidence/bash-stable-viewport-pty.json",
+        " M docs/evidence/card-first-bench.json",
+        " M docs/evidence/card-first-export.json",
+        " M docs/evidence/card-first-pty.json",
+        " M docs/evidence/duplicate-load.json",
+        " M docs/evidence/export-parity.json",
+        " M docs/evidence/hashline-cases.json",
+        " M docs/evidence/headless-ab.json",
+        " M docs/evidence/read-show-images.json",
+        " M docs/evidence/rollback-drill.json",
+        " M docs/evidence/rpc-ab.json",
+        " M docs/evidence/viewport-package-smoke.json",
+        " M docs/evidence/write-cancel.json",
+        " M docs/evidence/write-cases.json",
+        " M docs/evidence/write-stable-viewport-pty.json",
+        " M docs/evidence/write-viewport-bench.json",
+        " M package.json",
+        " M src/index.ts",
+        " D src/integration/compact-write.ts",
+        " M src/integration/resolver.ts",
+        " M src/integration/slot-pair.ts",
+        " M src/renderers/bash.ts",
+        " M src/renderers/diff.ts",
+        " M src/renderers/read.ts",
+        " M src/renderers/write.ts",
+        " M tests/pty/bash-abort.py",
+        " M tests/pty/bash-cases.py",
+        " M tests/pty/bash-config-pty.py",
+        " M tests/pty/bash-downstream.py",
+        " M tests/pty/bash-history-product.py",
+        " M tests/pty/bash-history.py",
+        " M tests/pty/bash-omp-pty.py",
+        " M tests/pty/bash-product-ab.py",
+        " M tests/pty/bash-renderer-ab.py",
+        " M tests/pty/bash-resize-stream.py",
+        " M tests/pty/bash-slot-b.py",
+        " M tests/pty/bash-slot-c.py",
+        " M tests/pty/bash-slot.py",
+        " M tests/pty/bash-view-pty.py",
+        " M tests/pty/behavior-matrix.py",
+        " M tests/pty/downstream.py",
+        " M tests/pty/duplicate-load.py",
+        " M tests/pty/edit-omp-pty.py",
+        " M tests/pty/export-parity.py",
+        " M tests/pty/export-write-read.py",
+        " M tests/pty/full-stack-ab.py",
+        " M tests/pty/full-stack-smoke.py",
+        " M tests/pty/hashline-cases-matrix.py",
+        " M tests/pty/hashline-read-cases.py",
+        " M tests/pty/headless-ab.py",
+        " M tests/pty/layout-hot-latency.py",
+        " M tests/pty/layout-latency.py",
+        " M tests/pty/layout-perf.py",
+        " M tests/pty/layout-slot-tools.py",
+        " M tests/pty/layout-slot.py",
+        " M tests/pty/managed-install-smoke.py",
+        " M tests/pty/migration-baseline.py",
+        " M tests/pty/migration-command.py",
+        " M tests/pty/migration-parity.py",
+        " M tests/pty/mixed-versions.py",
+        " M tests/pty/published-verify-020.py",
+        " M tests/pty/published-verify-023.py",
+        " M tests/pty/published-verify-100.py",
+        " M tests/pty/published-verify-110.py",
+        " M tests/pty/published-verify-111.py",
+        " M tests/pty/published-verify.py",
+        " M tests/pty/read-hashline-ab.py",
+        " M tests/pty/read-history.py",
+        " M tests/pty/read-product-ab.py",
+        " M tests/pty/read-show-images.py",
+        " M tests/pty/read-t0.py",
+        " M tests/pty/read-view-pty.py",
+        " M tests/pty/read-write-omp-pty.py",
+        " M tests/pty/rollback-drill.py",
+        " M tests/pty/rpc-ab.py",
+        " M tests/pty/security-compressor.py",
+        " M tests/pty/security-stack.py",
+        " M tests/pty/startup-rss.py",
+        " M tests/pty/terminal.py",
+        " M tests/pty/user-bash.py",
+        " M tests/pty/viewport-package-smoke.py",
+        " M tests/pty/write-call-stream.py",
+        " M tests/pty/write-cancel.py",
+        " M tests/pty/write-cases.py",
+        " M tests/pty/write-history.py",
+        " M tests/pty/write-product-ab.py",
+        " M tests/pty/write-stream.py",
+        " M tests/pty/write-view-pty.py",
+        " M tests/unit/write-card-first-background.test.ts",
+        "?? docs/evidence/card-layout/a06-mouse-upstream.md",
+        "?? docs/evidence/card-layout/abort-1.7.0.json",
+        "?? docs/evidence/card-layout/abort-1.8.0.json",
+        "?? docs/evidence/card-layout/artifacts/jackice-pi-tool-ui-1.2.7.tgz.sha256",
+        "?? docs/evidence/card-layout/artifacts/jackice-pi-tool-ui-1.2.8.tgz.sha256",
+        "?? docs/evidence/card-layout/baseline.json",
+        "?? docs/evidence/card-layout/click-compare-1.7.0.json",
+        "?? docs/evidence/card-layout/click-compare-1.8.0.json",
+        "?? docs/evidence/card-layout/consumer-performance-1.7.0.json",
+        "?? docs/evidence/card-layout/consumer-performance-1.8.0.json",
+        "?? docs/evidence/card-layout/ecosystem-joint-1.7.0.json",
+        "?? docs/evidence/card-layout/ecosystem-joint-1.8.0.json",
+        "?? docs/evidence/card-layout/export-hashline-1.7.0.json",
+        "?? docs/evidence/card-layout/export-hashline-1.8.0.json",
+        "?? docs/evidence/card-layout/fault-1.7.0-empty-result.json",
+        "?? docs/evidence/card-layout/fault-1.7.0-missing-result.json",
+        "?? docs/evidence/card-layout/fault-1.7.0-throw-result.json",
+        "?? docs/evidence/card-layout/fault-1.8.0-empty-result.json",
+        "?? docs/evidence/card-layout/fault-1.8.0-missing-result.json",
+        "?? docs/evidence/card-layout/fault-1.8.0-throw-result.json",
+        "?? docs/evidence/card-layout/geometry.json",
+        "?? docs/evidence/card-layout/ghostty/a07-waiver.md",
+        "?? docs/evidence/card-layout/ghostty/direct-ghostty.png",
+        "?? docs/evidence/card-layout/ghostty/report.json",
+        "?? docs/evidence/card-layout/ghostty/tmux-fallback.png",
+        "?? docs/evidence/card-layout/group-fallback-1.7.0.json",
+        "?? docs/evidence/card-layout/group-fallback-1.8.0.json",
+        "?? docs/evidence/card-layout/group-fallback-gap.md",
+        "?? docs/evidence/card-layout/host-contract.md",
+        "?? docs/evidence/card-layout/layout-history-heap-final.json",
+        "?? docs/evidence/card-layout/lifecycle-1.7.0.json",
+        "?? docs/evidence/card-layout/lifecycle-1.8.0.json",
+        "?? docs/evidence/card-layout/lifecycle-replay-1.7.0.json",
+        "?? docs/evidence/card-layout/lifecycle-replay-1.8.0.json",
+        "?? docs/evidence/card-layout/mouse-1.7.0.json",
+        "?? docs/evidence/card-layout/mouse-1.8.0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-bash-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-bash-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-hashline-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-hashline-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-read-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-read-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-read.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-write-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-write-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.7.0-write.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-bash-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-bash-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-hashline-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-hashline-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-read-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-read-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-read.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-write-p0.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-write-p1.json",
+        "?? docs/evidence/card-layout/owned-fault-1.8.0-write.json",
+        "?? docs/evidence/card-layout/pad-dynamic-1.7.0.json",
+        "?? docs/evidence/card-layout/pad-dynamic-1.8.0.json",
+        "?? docs/evidence/card-layout/parallel-1.7.0-p0.json",
+        "?? docs/evidence/card-layout/parallel-1.7.0-p1.json",
+        "?? docs/evidence/card-layout/parallel-1.8.0-p0.json",
+        "?? docs/evidence/card-layout/parallel-1.8.0-p1.json",
+        "?? docs/evidence/card-layout/performance-ab-1.7.0.json",
+        "?? docs/evidence/card-layout/performance-ab-1.8.0.json",
+        "?? docs/evidence/card-layout/performance.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w120-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w160-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w240-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w40-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.7.0-w80-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w120-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w160-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w240-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w40-p1-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p0-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p0-real.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p1-flip.json",
+        "?? docs/evidence/card-layout/runs/1.8.0-w80-p1-real.json",
+        "?? docs/evidence/ecosystem-layout/layout-ready.json",
+        "?? docs/evidence/ecosystem-layout/release-matrix.md",
+        "?? docs/evidence/ecosystem-layout/review-handoff-final.md",
+        "?? docs/evidence/ecosystem-layout/review-handoff.md",
+        "?? docs/evidence/rollback-drill-1.7.0.json",
+        "?? docs/evidence/rollback-drill-1.8.0.json",
+        "?? src/integration/card-host.ts",
+        "?? src/integration/fallback-group.ts",
+        "?? src/integration/renderer-fallback.ts",
+        "?? tests/pty/a07-image-provider.ts",
+        "?? tests/pty/a08-abort-provider.ts",
+        "?? tests/pty/a08-abort.py",
+        "?? tests/pty/card-layout-click-compare.py",
+        "?? tests/pty/card-layout-click-provider.ts",
+        "?? tests/pty/card-layout-export-hashline.py",
+        "?? tests/pty/card-layout-fallback-provider.ts",
+        "?? tests/pty/card-layout-fallback.py",
+        "?? tests/pty/card-layout-fault-provider.ts",
+        "?? tests/pty/card-layout-fault.py",
+        "?? tests/pty/card-layout-lifecycle.py",
+        "?? tests/pty/card-layout-matrix.py",
+        "?? tests/pty/card-layout-mouse.py",
+        "?? tests/pty/card-layout-observer.ts",
+        "?? tests/pty/card-layout-owned-fault.py",
+        "?? tests/pty/card-layout-owned-fault.ts",
+        "?? tests/pty/card-layout-pad-provider.ts",
+        "?? tests/pty/card-layout-pad.py",
+        "?? tests/pty/card-layout-parallel.py",
+        "?? tests/pty/card-layout-provider.ts",
+        "?? tests/pty/consumer-perf.py",
+        "?? tests/pty/ecosystem-joint.py",
+        "?? tests/pty/layout-ab.py",
+        "?? tests/unit/card-host.test.ts",
+        "?? tests/unit/fallback-group.test.ts",
+        "?? tests/unit/original-self-fallback.test.ts",
+        "?? tests/unit/renderer-fallback.test.ts",
+        "?? tests/unit/slot-pair-decision.test.ts"
+      ],
+      "version": "1.2.8"
+    },
+    "pi-ask": {
+      "commit": "bc7c4358f4e352813d12948518da4ba0724eadb6",
+      "tree": "309e295adb7cc87f0e0dabe8f46c3e59695e9859",
+      "statusShort": [
+        "## main...origin/main",
+        " M package.json",
+        " M src/history.ts",
+        " M tests/unit/history.test.mjs",
+        " M tests/unit/host.test.mjs",
+        "?? docs/evidence/ecosystem-layout/ask-pad-1.7.0-p0.json",
+        "?? docs/evidence/ecosystem-layout/ask-pad-1.7.0-p1.json",
+        "?? docs/evidence/ecosystem-layout/ask-pad-1.8.0-p0.json",
+        "?? docs/evidence/ecosystem-layout/ask-pad-1.8.0-p1.json",
+        "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json",
+        "?? docs/review-handoff-2026-12-04.md",
+        "?? \"evidence/p6/0.10.0/man-01/Recording 2026-12-04 at 10-59-23.mp4\"",
+        "?? evidence/p6/0.10.0/man-ghostty/MAN8-default-None-review.png",
+        "?? tests/pty/ask-pad-provider.ts",
+        "?? tests/pty/ask-pad.py"
+      ],
+      "version": "0.1.0"
+    },
+    "pi-subagents": {
+      "commit": "d992029c5186d66f12b8f0a30927952192620792",
+      "tree": "bbf38bc6988b88a26ad6c20af275376d4798b30a",
+      "statusShort": [
+        "## main...origin/main",
+        " M package.json",
+        " M src/ui/tool-card.ts",
+        "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json",
+        "?? docs/evidence/ecosystem-layout/task-export-1.7.0.json",
+        "?? docs/evidence/ecosystem-layout/task-export-1.8.0.json",
+        "?? docs/evidence/ecosystem-layout/task-pad-1.7.0-p0.json",
+        "?? docs/evidence/ecosystem-layout/task-pad-1.7.0-p1.json",
+        "?? docs/evidence/ecosystem-layout/task-pad-1.8.0-p0.json",
+        "?? docs/evidence/ecosystem-layout/task-pad-1.8.0-p1.json",
+        "?? tests/pty/task-export-provider.ts",
+        "?? tests/pty/task-export.py",
+        "?? tests/pty/task-pad.py"
+      ],
+      "version": "0.1.2"
+    },
+    "pi-session-todo": {
+      "commit": "9989b434dd1be83a472e91342c12042f215a3b05",
+      "tree": "7c5da521b25560e5960c3cd45f264e523e336975",
+      "statusShort": [
+        "## develop",
+        "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json"
+      ],
+      "version": "0.1.3"
+    },
+    "pi-lsp": {
+      "commit": "0bb15749335ea1f855df8136296c499ab3476173",
+      "tree": "32cb7011bd41dec883b08dfc7fdd5af91f028bab",
+      "statusShort": [
+        "## main...origin/main",
+        "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json",
+        "?? test/pty/lsp-joint-provider.ts"
+      ],
+      "version": "0.2.1"
+    },
+    "pi-dap": {
+      "commit": "8cc664e7b75369b5f1a3dd7bad3133703bfcd857",
+      "tree": "b273b8e1d596c93364a888f3f23953db5396da53",
+      "statusShort": [
+        "## develop...origin/develop",
+        "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json",
+        "?? test/pty/dap-joint-provider.ts"
+      ],
+      "version": "0.5.0"
+    },
+    "pi-approval-gate": {
+      "commit": "56706a006b6d8a668409aa7010997f5d9e64f9eb",
+      "tree": "b93dc2690c336d94b38318ed86c7866742651996",
+      "statusShort": [
+        "## develop...origin/develop",
+        "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json"
+      ],
+      "version": "0.2.2"
+    },
+    "pi-prompt": {
+      "commit": "15c8ed3f6cfaec0f01ed7316de80549b4f30ea9e",
+      "tree": "c04c488f4ddfe79ba70a18c0fd9f21ecdda0a3a7",
+      "statusShort": [
+        "## develop...origin/develop",
+        "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json"
+      ],
+      "version": "0.3.1"
+    }
+  },
+  "gates": {
+    "A-H0": "PASS",
+    "A-H1": "PASS",
+    "A-H2": "PASS",
+    "A-H3": "PASS",
+    "A-H3E": "PASS",
+    "A-H4": "PASS",
+    "A-H5-performance": "PASS",
+    "A-H5-package-rollback": "PASS",
+    "A-H5-registry": "NOT-RUN",
+    "A-LAYOUT-READY": "BLOCKED",
+    "A05": "PASS",
+    "A06": "PASS",
+    "A07": "PASS",
+    "A10": "PASS",
+    "H5E": "PASS"
+  },
+  "blockingItems": [
+    {
+      "id": "registry",
+      "status": "NOT-RUN",
+      "reason": "pi-tool-ui 未发布；npm latest 仍为 1.2.7（该版本已被占用），候选升为 1.2.8 待发布授权；pi-ui 0.10.2 未发布"
+    },
+    {
+      "id": "A-LAYOUT-READY",
+      "status": "BLOCKED",
+      "reason": "证据已全量重绑 1.2.8/50ba374c；spec/code reviewer 签署 PENDING，registry 未发布"
+    }
+  ],
+  "reviewers": {
+    "spec": "FAIL（2026-12-05）：H4 必跑脚本未入账、H5 streaming P95/A0 不一致、H5E hash 覆盖不足、dirty tree、A07 waiver 标记、plan addendum 缺失",
+    "codeQuality": "PASS（2026-12-05）：1.2.8 代码与证据链无 P0/P1；1 项 P2 Write call 双扣 outputPad"
+  },
+  "remainingRisks": [
+    "联合（joint）RSS 仍为 RUSAGE_CHILDREN 累计最大值",
+    "A0/A1 heap 已对照（同一脚本）：delta omp +0.0035 MiB、legacy +0.0033 MiB（<0.01 MiB，预算 8 MiB）",
+    "manifest 的 commit/tree 由 dirty worktree 生成，不能完整描述被测源码",
+    "registry 1.2.7 版本已被占用，候选以 1.2.8 发布",
+    "A07 直连 Ghostty 已用 /tmp/pi-h4-128 安装的 1.2.8 重跑；tmux 图片为 KNOWN-UPSTREAM，owner 已接受豁免"
+  ],
+  "rollbackReference": {
+    "drill": "rollback-drill.py PASS 双宿主（1.2.8 tarball）",
+    "packageSmoke": "viewport-package-smoke.py PASS 双宿主（候选安装 + production 1.2.5/0.9.2 回滚）",
+    "restore": "保留 settings 与 session；源码回滚使用独立 revert"
+  },
+  "evidenceHash": "81615386432cd890a9bb03a574385a199b9fa1ec3affe04a3ae5ff84bea2d7fa",
+  "candidate": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+  "version": "1.2.8",
+  "evidenceHashMethod": "sha256 of canonical JSON {relativePath: sha256} sorted by path",
+  "evidenceRefresh": {
+    "round": "7-final-harden",
+    "candidate": {
+      "piToolUi": "1.2.8",
+      "tarballSha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+      "entrySha256": "8ddd6361e68f8ac040886b2db4ff523d6dcf5c472defd8e4580af1212d23765f",
+      "piUi": "0.10.2",
+      "piUiSha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec"
+    },
+    "artifacts": {
+      "card-layout/abort-1.7.0.json": {
+        "sha256": "8d1fe5367064c79bd8e4797f2354b8b752894ee2c66780fa88fc03993d3c201b",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/abort-1.8.0.json": {
+        "sha256": "8be9712efcfb1dafb1e5db4e431dab538ac66bd73b81cd4bce17d976a3cb44b9",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/click-compare-1.7.0.json": {
+        "sha256": "bc9a88b7b1ed04875ff6d26f8591070f19c4252b67d7b780963e1ed1713052cf",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/click-compare-1.8.0.json": {
+        "sha256": "6aec8247e2e66b167bb9fdd382bb462ad0e3930e9266e887f0ac1a0c0006386f",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/ecosystem-joint-1.7.0.json": {
+        "sha256": "b4db88281948d0e25595fe5104618500cef0d88e1e33b65c5fd599789b4c719f",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/ecosystem-joint-1.8.0.json": {
+        "sha256": "a313524c98680146e2d83335fa6dc95eebbf663b1ddd47992639e2c59fdfaedf",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/fault-1.7.0-empty-result.json": {
+        "sha256": "1e1ce865a1a4d6125757cb2c6625826fd2d7938386f37be27c2a6807048b5ebc",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/fault-1.7.0-missing-result.json": {
+        "sha256": "90800b25c04613627b29965e078183345409c939cb561258cbfd99f5b1b4923d",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/fault-1.7.0-throw-result.json": {
+        "sha256": "afee147ce9518417008fea6e51268c262c6e4c8e0a39ef2e32d1df4f76049d25",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/fault-1.8.0-empty-result.json": {
+        "sha256": "377f3b3bb94bbbfc5c976769e3e90d8da94c3f8b10a12ada1f9be3a6155b1061",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/fault-1.8.0-missing-result.json": {
+        "sha256": "997c7f459a477bfe7f8e2ca4e97e7f09d1f67b7a5c460f9e4adb56d9ac19d096",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/fault-1.8.0-throw-result.json": {
+        "sha256": "582375d82609c60763b228be43416215f0f29d8c56cdfce155456521bb11473f",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/ghostty/report.json": {
+        "sha256": "658ae14c74c4a4925af701292b70b4380efdffab08b60355ade58c012b428ed0",
+        "mtime": "2026-12-05T09:16:04Z"
+      },
+      "card-layout/group-fallback-1.7.0.json": {
+        "sha256": "adf8ed02a76ae4b20cac463c5c939399383ebb53d284cd50e62dec9df682d426",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/group-fallback-1.8.0.json": {
+        "sha256": "e6efb46ec06940c54240cf5b043b832aed3fdea83685d471347b360109432c7c",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/layout-history-heap-final.json": {
+        "sha256": "42439a1fb6f24050484a2b1e283e8099b61aca7b4a92399c612d80dd8269532c",
+        "mtime": "2026-12-05T09:12:53Z"
+      },
+      "card-layout/lifecycle-1.7.0.json": {
+        "sha256": "9a77886075a4b916b25ee6aaaa7be48874b661c1da73c7d2a8a65224b4b51c7d",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/lifecycle-1.8.0.json": {
+        "sha256": "f039cff3b4d871c143b67d039e6517f87f27f1ec6133d008672365e98c623c1a",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/lifecycle-replay-1.7.0.json": {
+        "sha256": "74a234d828ddbf6264afde589769e81b91cfdeb973ad884963245920ead09bdc",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/lifecycle-replay-1.8.0.json": {
+        "sha256": "50a20761d65be4aa133c785777b2740ba0acfc3785f6e7226a3d8b449bb01f0e",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/mouse-1.7.0.json": {
+        "sha256": "919d55e751a50b928bd2cdc7cb49051e6ca3e6b66e0c81b1e7f0c89f992998fb",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/mouse-1.8.0.json": {
+        "sha256": "16a67d082a573e07c3a9c489b0ff74fb0db0d1326a469b067a9b9183f090e520",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-bash-p0.json": {
+        "sha256": "4bfb64e336d50c6bfd8ae567ad715b96ee6616b222a9ee514709cb623e2e6cce",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-bash-p1.json": {
+        "sha256": "0bb2d96391fb5bcaf9b1f35568bc7d8679fef204c17b6f5df200dc7b155601d4",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-hashline-p0.json": {
+        "sha256": "8efa1ac70042a3a26b277a6a21157ba5df1800966a14c3d00b89fdd7cac00df7",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-hashline-p1.json": {
+        "sha256": "97c06171f3224d7a06fbc728db79b85d99e352bf1c1212d018347688fccfd594",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-read-p0.json": {
+        "sha256": "5d6866dd0d913d1ad7c322b825defaa58d509d1223bd84ec10481a7d882ebfa1",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-read-p1.json": {
+        "sha256": "d303090f36415f7e27e65b0cd4129260b69dba395b3584aa5428c61f2ff718a5",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-write-p0.json": {
+        "sha256": "2525a11c63c15296aafa72a54e4289e850d7833b13c5e6ba53998beaad2e84b0",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.7.0-write-p1.json": {
+        "sha256": "703a56b1e15e5e2bca73e63f2b2715a44966ef97d357b52c15bcf9597f6fbf3f",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-bash-p0.json": {
+        "sha256": "f990758f08e812756f13f24358c88bea97560b415c82f2afb3c7cae8f412bac0",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-bash-p1.json": {
+        "sha256": "c724f1c5c136087ba63c144c164d30972b7ac50b4f33e3ff635e6a45bbde344a",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-hashline-p0.json": {
+        "sha256": "4c5f7a7daa847c7ec90df2a47dc5e8b82a5f5cdff67558452445cd369b139555",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-hashline-p1.json": {
+        "sha256": "fecc43992cec81e0d75059fa5bd3fecac9e25ba51cb7667edfdb034a2765be96",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-read-p0.json": {
+        "sha256": "5697a35e18d7700e9ed8f2d14fb9e0c1b12cff7b69d34e1e54ae42e1db2541de",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-read-p1.json": {
+        "sha256": "be6daec3fa54aabfcafc79ad6145a7616d76420f5faa06db4294bce8bf0477ef",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-write-p0.json": {
+        "sha256": "6ec6e4fd7f687a1c30b297219d157d490a030b64de06e7ccbcac6a205baca404",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/owned-fault-1.8.0-write-p1.json": {
+        "sha256": "9a27d7e295effce877d515a4b278deb8da9557edae2bc9caf9b1158f67ce58d7",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/parallel-1.7.0-p0.json": {
+        "sha256": "5da6a9ba74f8ab68dce7747eec2d5b35d45400e1cce938931d451cbdad0fa215",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/parallel-1.7.0-p1.json": {
+        "sha256": "3e3268c158b8b08b875859ef2096e97f1c213d978ffedbb770b82d18809df62b",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/parallel-1.8.0-p0.json": {
+        "sha256": "3cbd4bcd68df6019c60aa45716bac7a60706fa60d22a1a333f42369d0fae560f",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "card-layout/parallel-1.8.0-p1.json": {
+        "sha256": "d79c818dbca2cffcdb9f6455320c2ecfe858174633aa19e11db963d400e2de33",
+        "mtime": "2026-12-05T09:15:40Z"
+      },
+      "viewport-package-smoke-1.7.0.json": {
+        "sha256": "114c1eb113e99b1da31a83bcd36fb666081e38475d8dee456366e78f222a6a5d",
+        "mtime": "2026-12-05T09:08:20Z"
+      },
+      "viewport-package-smoke-1.8.0.json": {
+        "sha256": "b8b4fff6b71d1cc93fe454caf9a67fc19693410cc109e1ee2a20ae07095bdd50",
+        "mtime": "2026-12-05T09:08:30Z"
+      }
+    }
+  }
+}

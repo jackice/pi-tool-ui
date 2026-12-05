@@ -6,7 +6,10 @@ import { adaptBash } from '../adapters/bash.js';
 import { DEFAULT_CONFIG, type ToolUiConfig } from '../config.js';
 import { loadPiUi } from '../integration/pi-ui-lazy.js';
 import type { RendererLike, RendererPatch } from '../integration/resolver.js';
-import { createPairCall, createPairResult, createPairState, resetPair, type PairRenderable, type PairState } from '../integration/slot-pair.js';
+import { createOwnedRowsWrapper, frameWidthFor, resolveGeometry, resolveShellPlan, wrapOwnedCard, type BoxCtor, type ShellPlan } from '../integration/card-host.js';
+import { clearFallback, createGroupWidget, fallbackGroup, groupResultHidden, setFallbackFactory, snapshotOf, updateGroupSnapshot } from '../integration/fallback-group.js';
+import { createSafeFallback } from '../integration/renderer-fallback.js';
+import { clearPair, createGroupedPairCall, createPairCall, createPairResult, createPairState, resetPair, type PairRenderable, type PairGroupAdapter, type PairState } from '../integration/slot-pair.js';
 
 interface ResultContext {
   state: Record<PropertyKey, unknown>;
@@ -18,10 +21,13 @@ interface ResultContext {
   lastComponent?: unknown;
   outputPad?: number;
   isPartial?: boolean;
+  expanded?: boolean;
+  invalidate?: () => void;
 }
 
 const cacheKey = Symbol('pi-tool-ui-bash');
 const pairKey = Symbol('pi-tool-ui-bash-pair');
+const groupKey = Symbol('pi-tool-ui-bash-group');
 const viewportKey = Symbol('pi-tool-ui-bash-viewport');
 
 interface BashViewportRuntime {
@@ -59,8 +65,10 @@ interface Cached {
   durationMs: number | undefined;
   args: unknown;
   config: string;
+  outputPad: number | undefined;
   theme: Theme;
-  view: import('@jackice/pi-ui/views/bash').BashView;
+  pairOptions?: import('../integration/slot-pair.js').ResetPairOptions;
+  view: PairRenderable;
   gate: ReturnType<typeof createPairResult>;
 }
 
@@ -75,29 +83,31 @@ export const defaultBashDeps: BashDeps = {
   Text: class { constructor(public text: string) {} render() { return [this.text]; } } as never,
 };
 
-export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: BashDeps = defaultBashDeps): (original: RendererLike) => RendererPatch {
-  return (original) => {
+export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: BashDeps = defaultBashDeps): (original: RendererLike, plan?: ShellPlan) => RendererPatch {
+  return (original, supplied) => {
     const Box = deps.Box;
-    const compact = Box !== undefined && original.renderShell !== 'self' && getConfig().tools.bash.layout === 'omp';
-    const inset = (child: PairRenderable, theme: Theme, context: { outputPad?: number; isPartial?: boolean; isError?: boolean }) => {
-      if (!compact || Box === undefined) return child;
-      const background = context.isPartial ? 'toolPendingBg' : context.isError ? 'toolErrorBg' : 'toolSuccessBg';
-      const outputPad = context.outputPad ?? 0;
-      let appliedPad = outputPad;
-      const box = new Box(outputPad, 0, (line) => theme.bg(background, line));
-      box.addChild({ render: (width) => child.render(width), invalidate: () => child.invalidate?.() });
-      return {
-        render(width: number) {
-          if (width <= 0) return [];
-          const padding = Math.min(outputPad, Math.floor((width - 1) / 2));
-          if (padding !== appliedPad) {
-            box.setPaddingX(padding);
-            appliedPad = padding;
-          }
-          return box.render(width);
+    const plan = supplied ?? resolveShellPlan('bash', getConfig().tools.bash.layout, original.renderShell);
+    const compact = Box !== undefined && plan.omp && plan.effective === 'self';
+    const grouped = compact && plan.original === 'default';
+    const inset = (child: PairRenderable, theme: Theme, context: { outputPad?: number; isPartial?: boolean; isError?: boolean }) =>
+      compact && Box !== undefined ? wrapOwnedCard(Box as BoxCtor, child, theme, context) : child;
+    const pairCall = (pair: PairState, raw: PairRenderable, theme: Theme, groupCall: PairRenderable | undefined,
+      context: { state: Record<PropertyKey, unknown>; outputPad?: number; isPartial?: boolean; isError?: boolean; expanded?: boolean; invalidate?: () => void }) => {
+      const normal = createPairCall(pair, inset(raw, theme, context));
+      if (!grouped || Box === undefined) return normal;
+      const group = fallbackGroup(context.state, groupKey);
+      updateGroupSnapshot(group, snapshotOf(theme, context, context.invalidate));
+      pair.groupHidden = (width) => groupResultHidden(group, width, group.snapshot?.expanded ?? false);
+      const widget = createGroupWidget(Box as BoxCtor, group);
+      const adapter: PairGroupAdapter = {
+        render: (width, call, factory) => {
+          setFallbackFactory(group, factory);
+          return widget.render(width, call);
         },
-        invalidate: () => box.invalidate?.(),
+        handleMouse: (event, call) => widget.handleMouse(event, call),
       };
+      const guarded = groupCall ?? createSafeFallback(() => raw, () => new deps.Text('bash', 0, 0));
+      return createGroupedPairCall(pair, guarded, normal, adapter);
     };
     return {
       ...(compact ? { renderShell: 'self' as const } : {}),
@@ -133,7 +143,8 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
                   ...(bash.command.highlight ? { highlight: (code: string, language?: string) => deps.highlightCode(code, language || 'bash') } : {}),
                 },
               });
-              return inset(createPairCall(pair, view), theme, context);
+              const originalCall = createSafeFallback(() => original.renderCall?.(args, theme, context), () => new deps.Text('bash', 0, 0));
+              return pairCall(pair, view, theme, originalCall, context);
             } catch {
               // Card First 失败时回退到原有首帧策略，保留输入。
             }
@@ -157,7 +168,7 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           const cached = context.state[cacheKey] as Cached | undefined;
           const runtime = bashViewportRuntime(context.state);
           if (runtime.finalized && options.isPartial && cached !== undefined && cached.isPartial === false) {
-            return inset(cached.gate, theme, { ...context, isPartial: false, isError: cached.isError });
+            return cached.gate;
           }
           if (runtime.expanded !== options.expanded) {
             runtime.expanded = options.expanded;
@@ -174,7 +185,17 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
             && cached.args === context.args
             && cached.config === config
             && cached.theme === theme;
-          if (same) return inset(cached.gate, theme, context);
+          if (same) {
+            if (cached.outputPad !== context.outputPad) {
+              const pair = (context.state[pairKey] ??= createPairState()) as PairState;
+              const wrapRows = compact && Box !== undefined
+                ? createOwnedRowsWrapper(Box as BoxCtor, cached.theme, { ...context, isPartial: cached.isPartial, isError: cached.isError })
+                : undefined;
+              resetPair(pair, cached.view, wrapRows === undefined ? undefined : { frameWidth: frameWidthFor(context.outputPad), wrapRows });
+              cached.outputPad = context.outputPad;
+            }
+            return cached.gate;
+          }
           const model = adaptBash({
             args: context.args,
             result: { content: result.content, details: result.details },
@@ -216,14 +237,21 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
             return view;
           }
           const pair = (context.state[pairKey] ??= createPairState()) as PairState;
-          resetPair(pair, view);
+          const wrapRows = compact && Box !== undefined ? createOwnedRowsWrapper(Box as BoxCtor, theme, { ...context, isPartial: options.isPartial, isError: context.isError }) : undefined;
+          const pairOptions = wrapRows === undefined ? undefined : { frameWidth: frameWidthFor(context.outputPad), wrapRows };
+          resetPair(pair, view, pairOptions);
           const content = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n').slice(0, 10_000);
           const fallback = compact
             ? createDownstreamFallback(original, result, options, theme, context, deps)
             : () => new deps.Text(['$ ' + (commandFrom(context.args) || 'bash'), content].filter(Boolean).join('\n'), 0, 0);
-          const paired = createPairResult(pair, view, fallback);
+          pair.fallbackFactory = (expanded) => createDownstreamFallback(original, result, { ...options, expanded }, theme, { ...context, expanded }, deps);
+          const group = fallbackGroup(context.state, groupKey);
+          updateGroupSnapshot(group, snapshotOf(theme, { outputPad: context.outputPad, isPartial: options.isPartial, isError: context.isError, expanded: options.expanded }, context.invalidate));
+          clearFallback(group);
+          const paired = createPairResult(pair, view, fallback, options.expanded);
           const inner = compact ? {
             render(width: number) {
+              if (pair.groupHidden?.(width) === true) return [];
               return pair.resultView === undefined || pair.failedWidth === width
                 ? (fallback as PairRenderable).render(width)
                 : paired.render(width);
@@ -240,8 +268,9 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           const commit = (width: number) => {
             if (viewport === undefined || runtime.finalized) return;
             const draft = readViewportDraft(view);
-            if (draft !== undefined && draft.width === width) {
-              runtime.width = width;
+            const frameWidth = resolveGeometry(width, context.outputPad).frameWidth;
+            if (draft !== undefined && draft.width === frameWidth) {
+              runtime.width = frameWidth;
               runtime.height = draft.height;
             }
           };
@@ -261,21 +290,19 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           context.state[cacheKey] = {
             content: result.content, details: result.details, expanded: options.expanded,
             isPartial: options.isPartial, isError: context.isError === true, durationMs: context.durationMs,
-            args: context.args, config, theme, view, gate,
+            args: context.args, config, outputPad: context.outputPad, theme, view, gate, pairOptions,
           };
-          return inset(gate, theme, context);
+          return gate;
         } catch {
           // 适配或渲染失败时交还原生 renderer。
         }
         if (compact) {
           const pair = context.state[pairKey] as PairState | undefined;
           if (pair) {
-            pair.resultView = undefined;
-            pair.prepared = undefined;
-            pair.failedWidth = undefined;
+            clearPair(pair);
           }
           delete context.state[cacheKey];
-          return inset(createDownstreamFallback(original, result, options, theme, context, deps), theme, context);
+          return createDownstreamFallback(original, result, options, theme, context, deps);
         }
         if (original.renderResult !== undefined) return original.renderResult(result, options, theme, context);
         return undefined;

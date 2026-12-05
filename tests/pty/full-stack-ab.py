@@ -9,7 +9,7 @@ from terminal import capture_tui
 
 
 pi = shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 live = Path.home() / '.pi/agent'

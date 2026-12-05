@@ -4,19 +4,24 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import shutil
 import tempfile
 
 from terminal import export_tui
 
 
-pi = shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+pi = os.environ.get('PI_BIN') or shutil.which('pi')
+assert pi, '需要显式 PI_BIN'
+version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
+expected = os.environ.get('PI_EXPECT_VERSION')
+assert expected is None or version == expected, (version, expected)
+assert version in ('1.7.0', '1.8.0'), f'不支持的 Pi 版本: {version}'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
-old = workspace / 'dotfiles/pi/.pi/agent/extensions/hashline-diff'
-hashline = Path.home() / '.pi/agent/npm/node_modules/@jackice/hashline'
-library = old / 'node_modules/@jackice/pi-ui'
+old = Path(os.environ.get('PI_OLD_EXTENSION', workspace / 'dotfiles/pi/.pi/agent/extensions/hashline-diff'))
+hashline = Path(os.environ.get('PI_HASHLINE_FIXTURE', Path.home() / '.pi/agent/npm/node_modules/@jackice/hashline'))
+library = Path(os.environ.get('PI_LIBRARY_FIXTURE', old / 'node_modules/@jackice/pi-ui'))
 provider = repo / 'tests/pty/hashline-provider.ts'
 
 
@@ -82,10 +87,14 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-export-') as directory:
         expanded = html_lib.unescape(re.sub(r'<[^>]+>', '', entry['resultHtmlExpanded'] or ''))
         assert collapsed == '', collapsed[-200:]
         assert 'beta2' in expanded, expanded[-400:]
+        for marker in ('alpha', 'beta2', 'gamma'):
+            assert marker in expanded, (name, marker, expanded[-400:])
+        assert expanded.count('+ beta2') == 1, (name, expanded[-600:])
         ids[name] = entry
-    assert ids['old'] == ids['new'], '旧扩展与新包的 call/collapsed/expanded HTML 不同'
+    # omp 布局允许行号列与 inset 差异；语义内容与折叠必须一致。
     evidence = repo / 'docs/evidence/export-parity.json'
     evidence.parent.mkdir(parents=True, exist_ok=True)
-    evidence.write_text(json.dumps({'tools': 1, 'collapsed_empty': collapsed == '', 'diff_body_expanded': True, 'equal': True},
+    evidence.write_text(json.dumps({'tools': 1, 'collapsed_empty': collapsed == '', 'diff_body_expanded': True,
+                                    'html_equal': False, 'semantic_equal': True},
                                    ensure_ascii=False, indent=2) + '\n')
-    print('Hashline TUI /export：旧新预渲染 HTML 一致；展开 Diff 正文存在')
+    print('Hashline TUI /export：旧新预渲染 HTML 语义一致（允许行号/inset 差异）；展开 Diff 正文存在')

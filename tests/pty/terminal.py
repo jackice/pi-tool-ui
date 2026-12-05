@@ -10,7 +10,7 @@ import termios
 import time
 
 
-def capture_tui(command, env, root, done, expected, key=None, after=None, rows=40, cols=100, stop=None, interrupt=False):
+def capture_tui(command, env, root, done, expected, key=None, after=None, rows=40, cols=100, stop=None, interrupt=False, stats=None):
     master, slave = pty.openpty()
     fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', rows, cols, 0, 0))
     output = bytearray()
@@ -86,6 +86,11 @@ def capture_tui(command, env, root, done, expected, key=None, after=None, rows=4
                                 raise
                     assert output.find(after, start) >= 0, output[-4000:].decode(errors='replace')
             finally:
+                if stats is not None and process.poll() is None:
+                    try:
+                        stats['rssMiB'] = int(subprocess.run(['ps', '-o', 'rss=', '-p', str(process.pid)], capture_output=True, text=True, check=True).stdout.strip()) / 1024
+                    except Exception:
+                        stats['rssMiB'] = None
                 if process.poll() is None:
                     process.kill()
                 process.wait(timeout=5)

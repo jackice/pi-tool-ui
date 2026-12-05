@@ -1,0 +1,17 @@
+{
+  "pi_version": "1.7.0",
+  "tools": [
+    "read",
+    "write",
+    "bash"
+  ],
+  "normal_card": true,
+  "single_off_native": true,
+  "global_off_native": true,
+  "removed_native": true,
+  "content_equal": true,
+  "corrupt_start_failed": true,
+  "corrupt_recovered_native": true,
+  "package_entry": "/tmp/pi-h4-128/node_modules/@jackice/pi-tool-ui",
+  "tool_tarball_sha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23"
+}

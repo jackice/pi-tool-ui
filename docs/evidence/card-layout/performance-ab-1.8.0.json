@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "gate": "A-H5-performance",
+  "host": "1.8.0",
+  "runs": 30,
+  "warmup": 5,
+  "interleaved": true,
+  "interleave_order": "每轮交替 A0/A1；偶数轮 A0→A1，奇数轮 A1→A0",
+  "a0": "/tmp/jackice-pi-tool-ui-1.2.6.tgz",
+  "a1": "/Users/jackice/dev/src/github.com/jackice/pi-tool-ui/docs/evidence/card-layout/artifacts/jackice-pi-tool-ui-1.2.8.tgz",
+  "a0_ui": "/Users/jackice/dev/src/github.com/jackice/pi-tool-ui/docs/evidence/card-layout/artifacts/jackice-pi-ui-0.10.1.tgz",
+  "a1_ui": "/Users/jackice/dev/src/github.com/jackice/pi-ui/docs/evidence/artifacts/jackice-pi-ui-0.10.2.tgz",
+  "artifacts": {
+    "A0": {
+      "toolUi": {
+        "spec": "/tmp/jackice-pi-tool-ui-1.2.6.tgz",
+        "tarball": "/private/tmp/jackice-pi-tool-ui-1.2.6.tgz",
+        "name": "@jackice/pi-tool-ui",
+        "version": "1.2.6",
+        "sha256": "e9f1e14c502d3f5ce1f6029bf9e7946fba1fc75917f21020ef4f9b35d0d95057"
+      },
+      "piUi": {
+        "spec": "/Users/jackice/dev/src/github.com/jackice/pi-tool-ui/docs/evidence/card-layout/artifacts/jackice-pi-ui-0.10.1.tgz",
+        "tarball": "/Users/jackice/dev/src/github.com/jackice/pi-tool-ui/docs/evidence/card-layout/artifacts/jackice-pi-ui-0.10.1.tgz",
+        "name": "@jackice/pi-ui",
+        "version": "0.10.1",
+        "sha256": "f040619e56dbb4cd29b6d2677be942b1fe320802e6e004e7a5ddc8ab27afa291"
+      }
+    },
+    "A1": {
+      "toolUi": {
+        "spec": "/Users/jackice/dev/src/github.com/jackice/pi-tool-ui/docs/evidence/card-layout/artifacts/jackice-pi-tool-ui-1.2.8.tgz",
+        "tarball": "/Users/jackice/dev/src/github.com/jackice/pi-tool-ui/docs/evidence/card-layout/artifacts/jackice-pi-tool-ui-1.2.8.tgz",
+        "name": "@jackice/pi-tool-ui",
+        "version": "1.2.8",
+        "sha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23"
+      },
+      "piUi": {
+        "spec": "/Users/jackice/dev/src/github.com/jackice/pi-ui/docs/evidence/artifacts/jackice-pi-ui-0.10.2.tgz",
+        "tarball": "/Users/jackice/dev/src/github.com/jackice/pi-ui/docs/evidence/artifacts/jackice-pi-ui-0.10.2.tgz",
+        "name": "@jackice/pi-ui",
+        "version": "0.10.2",
+        "sha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec"
+      }
+    }
+  },
+  "variants": {
+    "A0": {
+      "startup_ms": 288.29279099591076,
+      "rss_mib": 172.15625,
+      "median": 17.616833036299795,
+      "p95": 18.56904197484255,
+      "attempts": 30,
+      "warmup": 5,
+      "valid_samples": 30,
+      "invalid_samples": 0,
+      "samples": [
+        17.689374973997474,
+        18.392874975688756,
+        18.299957970157266,
+        16.354374936781824,
+        17.591958050616086,
+        16.370416968129575,
+        17.641708021983504,
+        18.550250097177923,
+        17.521540983580053,
+        17.46874989476055,
+        17.650334048084915,
+        18.687249976210296,
+        17.4196669831872,
+        18.56904197484255,
+        17.29074993636459,
+        18.127207993529737,
+        17.5404999172315,
+        17.704415949992836,
+        17.04370800871402,
+        16.920250025577843,
+        17.494749976322055,
+        16.702332999557257,
+        18.14933295827359,
+        16.26704097725451,
+        17.85062497947365,
+        18.123249989002943,
+        17.653583898209035,
+        17.241875058971345,
+        17.53941609058529,
+        18.321625073440373
+      ]
+    },
+    "A1": {
+      "startup_ms": 324.88512503914535,
+      "rss_mib": 172.203125,
+      "median": 17.691625049337745,
+      "p95": 18.665250041522086,
+      "attempts": 30,
+      "warmup": 5,
+      "valid_samples": 30,
+      "invalid_samples": 0,
+      "samples": [
+        17.196708009578288,
+        18.30250001512468,
+        16.72287506517023,
+        17.475915956310928,
+        17.116499948315322,
+        17.84604205749929,
+        16.986709088087082,
+        17.86654209718108,
+        16.926417010836303,
+        17.511624959297478,
+        17.209499957971275,
+        17.118207993917167,
+        18.81495804991573,
+        18.255666946060956,
+        18.49812502041459,
+        17.944499966688454,
+        17.92524999473244,
+        17.2551249852404,
+        17.19529100228101,
+        16.804332961328328,
+        17.5372080411762,
+        18.040457973256707,
+        16.718292026780546,
+        18.665250041522086,
+        18.03795900195837,
+        17.881124978885055,
+        18.258458003401756,
+        17.102125100791454,
+        18.149291980080307,
+        17.924124957062304
+      ],
+      "median_delta_pct_vs_A0": 0.4245485717202379,
+      "p95_delta_pct_vs_A0": 0.5181100177913356,
+      "startup_ms_delta_pct_vs_A0": 12.692767625866033,
+      "rss_mib_delta_pct_vs_A0": 0.02722817208204756
+    },
+    "gate": {
+      "hot_p95_within_5pct": true,
+      "startup_rss_within_2mib": true
+    }
+  }
+}

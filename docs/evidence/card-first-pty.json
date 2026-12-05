@@ -4,60 +4,60 @@
     "write": {
       "cardFirst": {
         "40": {
-          "calls": 145,
-          "visibleCalls": 127,
+          "calls": 135,
+          "visibleCalls": 118,
           "bareFrames": 0,
           "callBareFrames": 0,
           "emptyBeforeFirst": 0,
           "firstBox": true,
-          "resultFrames": 18
+          "resultFrames": 17
         },
         "80": {
-          "calls": 141,
-          "visibleCalls": 122,
+          "calls": 136,
+          "visibleCalls": 120,
           "bareFrames": 0,
           "callBareFrames": 0,
           "emptyBeforeFirst": 0,
           "firstBox": true,
-          "resultFrames": 19
+          "resultFrames": 16
         },
         "120": {
-          "calls": 136,
-          "visibleCalls": 121,
+          "calls": 137,
+          "visibleCalls": 120,
           "bareFrames": 0,
           "callBareFrames": 0,
           "emptyBeforeFirst": 0,
           "firstBox": true,
-          "resultFrames": 15
+          "resultFrames": 17
         }
       },
       "baseline": {
         "40": {
-          "calls": 140,
-          "visibleCalls": 125,
-          "bareFrames": 28,
-          "callBareFrames": 28,
-          "emptyBeforeFirst": 0,
-          "firstBox": false,
-          "resultFrames": 15
-        },
-        "80": {
-          "calls": 140,
-          "visibleCalls": 124,
-          "bareFrames": 26,
-          "callBareFrames": 26,
-          "emptyBeforeFirst": 0,
-          "firstBox": false,
-          "resultFrames": 16
-        },
-        "120": {
-          "calls": 136,
-          "visibleCalls": 117,
+          "calls": 139,
+          "visibleCalls": 120,
           "bareFrames": 24,
           "callBareFrames": 24,
           "emptyBeforeFirst": 0,
           "firstBox": false,
           "resultFrames": 19
+        },
+        "80": {
+          "calls": 140,
+          "visibleCalls": 123,
+          "bareFrames": 29,
+          "callBareFrames": 29,
+          "emptyBeforeFirst": 0,
+          "firstBox": false,
+          "resultFrames": 17
+        },
+        "120": {
+          "calls": 141,
+          "visibleCalls": 123,
+          "bareFrames": 26,
+          "callBareFrames": 26,
+          "emptyBeforeFirst": 0,
+          "firstBox": false,
+          "resultFrames": 18
         }
       },
       "fast": {
@@ -69,26 +69,26 @@
     "bash": {
       "cardFirst": {
         "40": {
-          "calls": 66,
-          "visibleCalls": 45,
-          "bareFrames": 0,
-          "callBareFrames": 0,
-          "emptyBeforeFirst": 0,
-          "firstBox": true,
-          "resultFrames": 21
-        },
-        "80": {
-          "calls": 69,
-          "visibleCalls": 46,
+          "calls": 64,
+          "visibleCalls": 41,
           "bareFrames": 0,
           "callBareFrames": 0,
           "emptyBeforeFirst": 0,
           "firstBox": true,
           "resultFrames": 23
         },
+        "80": {
+          "calls": 66,
+          "visibleCalls": 42,
+          "bareFrames": 0,
+          "callBareFrames": 0,
+          "emptyBeforeFirst": 0,
+          "firstBox": true,
+          "resultFrames": 24
+        },
         "120": {
-          "calls": 65,
-          "visibleCalls": 43,
+          "calls": 66,
+          "visibleCalls": 44,
           "bareFrames": 0,
           "callBareFrames": 0,
           "emptyBeforeFirst": 0,
@@ -98,31 +98,31 @@
       },
       "baseline": {
         "40": {
-          "calls": 70,
-          "visibleCalls": 48,
-          "bareFrames": 48,
-          "callBareFrames": 48,
+          "calls": 65,
+          "visibleCalls": 43,
+          "bareFrames": 43,
+          "callBareFrames": 43,
           "emptyBeforeFirst": 0,
           "firstBox": false,
           "resultFrames": 22
         },
         "80": {
-          "calls": 68,
-          "visibleCalls": 45,
-          "bareFrames": 45,
-          "callBareFrames": 45,
+          "calls": 67,
+          "visibleCalls": 44,
+          "bareFrames": 44,
+          "callBareFrames": 44,
           "emptyBeforeFirst": 0,
           "firstBox": false,
           "resultFrames": 23
         },
         "120": {
-          "calls": 68,
+          "calls": 69,
           "visibleCalls": 47,
           "bareFrames": 47,
           "callBareFrames": 47,
           "emptyBeforeFirst": 0,
           "firstBox": false,
-          "resultFrames": 21
+          "resultFrames": 22
         }
       },
       "fast": {

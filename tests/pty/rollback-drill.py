@@ -10,11 +10,15 @@ from terminal import capture_tui
 
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
-assert version == '1.6.0', version
+expected = os.environ.get('PI_EXPECT_VERSION')
+assert expected is None or version == expected, (version, expected)
+assert version in ('1.7.0', '1.8.0'), f'不支持的 Pi 版本: {version}'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
+package_entry = os.environ.get('PI_TOOL_UI_ENTRY', str(repo))
+tool_tarball = os.environ.get('PI_TOOL_UI_TARBALL')
 
 tools = {
     'read': (repo / 'tests/pty/read-t0-provider.ts', 'PI_READ_CASE', 'basic', b'READ_T0_DONE', 'Read'),
@@ -57,12 +61,12 @@ def run(root, name, settings, tool):
 
 with tempfile.TemporaryDirectory(prefix='pi-tool-ui-rollback-') as directory:
     root = Path(directory)
-    normal = {'packages': [str(repo)], 'toolUi': {'enabled': True, 'tools': {
+    normal = {'packages': [package_entry], 'toolUi': {'enabled': True, 'tools': {
         'read': {'enabled': True}, 'write': {'enabled': True}, 'bash': {'enabled': True}}}}
     def single_off(tool):
-        return {'packages': [str(repo)], 'toolUi': {'enabled': True, 'tools': {
+        return {'packages': [package_entry], 'toolUi': {'enabled': True, 'tools': {
             'read': {'enabled': tool != 'read'}, 'write': {'enabled': tool != 'write'}, 'bash': {'enabled': tool != 'bash'}}}}
-    global_off = {'packages': [str(repo)], 'toolUi': {'enabled': False, 'tools': {
+    global_off = {'packages': [package_entry], 'toolUi': {'enabled': False, 'tools': {
         'read': {'enabled': True}, 'write': {'enabled': True}, 'bash': {'enabled': True}}}}
     removed = {'packages': [], 'toolUi': {'enabled': True, 'tools': {
         'read': {'enabled': True}, 'write': {'enabled': True}, 'bash': {'enabled': True}}}}
@@ -105,11 +109,13 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-rollback-') as directory:
         assert recovered[tool]['content'] == stages[tool]['normal']['content']
         assert recovered[tool]['files'] == stages[tool]['normal']['files']
 
-    evidence = repo / 'docs/evidence/rollback-drill.json'
+    import hashlib
+    evidence = repo / f'docs/evidence/rollback-drill-{version}.json'
     evidence.write_text(json.dumps({'pi_version': version, 'tools': list(tools),
                                     'normal_card': True, 'single_off_native': True,
                                     'global_off_native': True, 'removed_native': True,
                                     'content_equal': True, 'corrupt_start_failed': True,
-                                    'corrupt_recovered_native': True},
+                                    'corrupt_recovered_native': True, 'package_entry': package_entry,
+                                    'tool_tarball_sha256': hashlib.sha256(Path(tool_tarball).read_bytes()).hexdigest() if tool_tarball else None},
                                    ensure_ascii=False, indent=2) + '\n')
     print('回滚演练：Bash/Write/Read 单工具/全局/移除回原生；损坏包失败，移除后恢复；content 一致')

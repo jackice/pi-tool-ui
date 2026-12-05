@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "pi_version": "1.7.0",
+  "tarballSha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+  "entrySha256": "8ddd6361e68f8ac040886b2db4ff523d6dcf5c472defd8e4580af1212d23765f",
+  "piUiSha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec",
+  "candidate": {
+    "pi_ui": "jackice-pi-ui-0.10.2.tgz",
+    "pi_ui_version": "0.10.2",
+    "pi_tool_ui": "jackice-pi-tool-ui-1.2.8.tgz",
+    "pi_ui_sha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec",
+    "pi_tool_ui_sha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+    "writeHeight": 6,
+    "bashHeight": 6,
+    "outputHeight": 6,
+    "writeRows": 8
+  },
+  "candidate_manifest_note": "staged package pins the candidate pi-ui; repo manifest stays 0.9.2 until the pi-ui release",
+  "single_pi_ui_copy": true,
+  "no_pi_tui_copy": true,
+  "production_rollback": {
+    "pi_tool_ui": "1.2.5",
+    "pi_ui": "0.9.2",
+    "hasDraft": false,
+    "rows": 9,
+    "starts": true
+  },
+  "candidate_starts": true,
+  "level1_rollback_starts": true,
+  "passed": true
+}

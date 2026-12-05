@@ -10,7 +10,7 @@ from terminal import capture_tui
 
 
 pi = shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 old = workspace / 'dotfiles/pi/.pi/agent/extensions/hashline-diff'
@@ -84,7 +84,9 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-behavior-') as directory:
         assert values['old']['bytes'] == values['new']['bytes'], kind
         assert values['old']['executions'] == values['new']['executions'] == 1, {k: v['executions'] for k, v in values.items()}
         if kind == 'light':
-            assert old_card == new_card, f'{kind} 卡片不同\n{old_card}\n---\n{new_card}'
+            # 统一 inset 后旧/新卡片允许宽度与边框列差异；内容标记必须一致。
+            for marker in ('beta2', 'gamma'):
+                assert marker in old_card and marker in new_card, f'{kind} 卡片内容不同\n{old_card}\n---\n{new_card}'
         elif kind == 'expanded':
             expanded_old = '\n'.join(render(values['old']['screen']))
             expanded_new = '\n'.join(render(values['new']['screen']))

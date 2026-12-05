@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "gate": "A-H5/layout-history-heap",
+  "views": 1000,
+  "gateMiB": 8,
+  "measurement": {
+    "script": "tests/pty/layout-history-heap.mjs",
+    "command": "node --expose-gc tests/pty/layout-history-heap.mjs <pi-ui-root> <omp|legacy>",
+    "runsPerLayout": 3,
+    "summarize": "median heapMiB across 3 runs"
+  },
+  "candidate": {
+    "piToolUi": "1.2.8",
+    "tarballSha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+    "entrySha256": "8ddd6361e68f8ac040886b2db4ff523d6dcf5c472defd8e4580af1212d23765f",
+    "piUi": "0.10.2",
+    "piUiSha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec",
+    "piUiDistSha256": "fa37e4dae92a2ed2d0f8ff71664db4e0f17bb13e314cf3294fbfaa0506f6eca1"
+  },
+  "A0": {
+    "label": "pi-ui 0.10.1 baseline",
+    "piUi": "0.10.1",
+    "piUiSha256": "f040619e56dbb4cd29b6d2677be942b1fe320802e6e004e7a5ddc8ab27afa291",
+    "piUiDistSha256": "3f44eacd7e63650eac98fb6422364b1f9273dafec56cf7438d3e9594a26b1b21",
+    "piUiRoot": "/tmp/heap-a0-old/node_modules/@jackice/pi-ui",
+    "piToolUi": "1.2.7 (pre-1.2.8 dist)",
+    "piToolUiDistSha256": "93bec54fe87fff47176d428bcd697abc47cd8e7cc2570f126227135bcb2347b5",
+    "piToolUiRoot": "/tmp/heap-a0-old",
+    "omp": {
+      "heapMiB": 2.6562042236328125,
+      "rssMiB": 18.625,
+      "samples": [
+        2.6595458984375,
+        2.6561737060546875,
+        2.6562042236328125
+      ]
+    },
+    "legacy": {
+      "heapMiB": 3.400421142578125,
+      "rssMiB": 19.671875,
+      "samples": [
+        3.400421142578125,
+        3.400421142578125,
+        3.400421142578125
+      ]
+    }
+  },
+  "A1": {
+    "label": "pi-ui 0.10.2 candidate",
+    "piUi": "0.10.2",
+    "piUiSha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec",
+    "piUiDistSha256": "fa37e4dae92a2ed2d0f8ff71664db4e0f17bb13e314cf3294fbfaa0506f6eca1",
+    "piUiRoot": "/tmp/pi-h4-128/node_modules/@jackice/pi-ui",
+    "piToolUi": "1.2.8",
+    "piToolUiDistSha256": "8ddd6361e68f8ac040886b2db4ff523d6dcf5c472defd8e4580af1212d23765f",
+    "piToolUiRoot": "/tmp/pi-h4-128/node_modules/@jackice/pi-tool-ui",
+    "omp": {
+      "heapMiB": 2.65966796875,
+      "rssMiB": 19.3125,
+      "samples": [
+        2.6599960327148438,
+        2.65966796875,
+        2.6561737060546875
+      ]
+    },
+    "legacy": {
+      "heapMiB": 3.4036865234375,
+      "rssMiB": 19.6875,
+      "samples": [
+        3.4036865234375,
+        3.4036865234375,
+        3.400421142578125
+      ]
+    }
+  },
+  "deltaMiB": {
+    "omp_A1_minus_A0": 0.0034637451171875,
+    "legacy_A1_minus_A0": 0.003265380859375,
+    "feature_A1_omp_minus_legacy": -0.7440185546875
+  },
+  "verdict": "pass",
+  "notes": [
+    "A0 与 A1 使用同一 heap 脚本，仅替换 pi-ui dist；A0 配对旧 1.2.7 dist（不依赖 0.10.2 的 core/layout export）。",
+    "delta 均 < 0.01 MiB，feature delta 在 2 MiB 预算内。",
+    "A0 目录由 /tmp/pi-a0-workspace/pi-tool-ui 的 1.2.7 dist 与 pi-ui 0.10.1 tarball 组成，仅用于 heap 对照。"
+  ]
+}

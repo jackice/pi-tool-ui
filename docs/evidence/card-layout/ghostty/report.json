@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "gate": "A07-Ghostty",
+  "host": "Pi 1.8.0 + Ghostty 1.4.0 + tmux 3.8",
+  "candidate": {
+    "piToolUi": "1.2.8",
+    "tarballSha256": "50ba374cb8063de53327ebe17e8f4b21c641ef9d573f1290ce9669801ce21f23",
+    "entrySha256": "8ddd6361e68f8ac040886b2db4ff523d6dcf5c472defd8e4580af1212d23765f",
+    "piUi": "0.10.2",
+    "piUiSha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec",
+    "loadedPath": "/tmp/pi-h4-128/node_modules/@jackice/pi-tool-ui",
+    "resolution": "installed from the 1.2.8 tarball (50ba374c); loaded dist/index.js sha256 matches tarball entry 8ddd6361",
+    "capturedAt": "2026-12-05T09:09:00Z"
+  },
+  "directGhostty": {
+    "status": "PASS",
+    "command": "Ghostty -e /tmp/a07/pi-run.sh -> pi -e tests/pty/a07-image-provider.ts -e /tmp/pi-h4-128/node_modules/@jackice/pi-tool-ui --tools read Show the image (PI_IMAGE_PROTOCOL=kitty)",
+    "screenshot": "direct-ghostty.png",
+    "screenshotSize": [
+      2992,
+      1868
+    ],
+    "magentaPixels": 1032240,
+    "bbox": [
+      8,
+      494,
+      1027,
+      1505
+    ],
+    "detection": "Pillow RGB threshold r>180 && g<90 && b>180; contiguous magenta bbox covers the 96x96 source image raster",
+    "notes": "Kitty APC rendered as raster; direct Ghostty without inherited TMUX detects images=kitty. Window 46094 captured with screencapture -l."
+  },
+  "ghosttyTmux": {
+    "status": "KNOWN-UPSTREAM-ACCEPTED",
+    "command": "Ghostty -> tmux 3.8 allow-passthrough on -> pi read image",
+    "screenshot": "tmux-fallback.png",
+    "screenshotSize": [
+      2992,
+      1868
+    ],
+    "magentaPixels": 0,
+    "bbox": null,
+    "paneEvidence": "tmux capture-pane shows 'read /tmp/a07/image.png' and A07_PI_DONE with no image APC and no text placeholder",
+    "notes": [
+      "Pi 在 TMUX 环境按设计返回 images:null，不发送图片 APC；无协议泄漏。",
+      "结果为空的 read 卡片，未出现文本占位；这是上游 Pi 的图像回退行为。",
+      "tmux-image-passthrough.py 已证明 tmux DCS 转发 upload/placement/query/delete。"
+    ],
+    "waiver": "a07-waiver.md; accepted by project owner 2026-12-05"
+  },
+  "rawProtocol": {
+    "directTap": "capture_tui with TERM_PROGRAM=ghostty emitted kitty APC (2 delete sequences; transmit only when images enabled)",
+    "tmuxFail": "forcing PI_IMAGE_PROTOCOL=kitty under tmux leaked literal APC into status; not supported without upstream DCS wrapping"
+  }
+}

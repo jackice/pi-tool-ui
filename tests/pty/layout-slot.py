@@ -7,7 +7,7 @@ import tempfile
 from terminal import capture_tui
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 probe = repo / 'tests/pty/layout-slot-probe.ts'
@@ -89,7 +89,7 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
         'status': 'pending',
         'baseline_commits': ['da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc'],
         'candidate_commits': [],
-        'versions': {'pi': '1.6.0', 'renderer_shell': shell, 'cols': cols},
+        'versions': {'pi': version, 'renderer_shell': shell, 'cols': cols},
         'commands': [f'python3 tests/pty/layout-slot.py (PI_SLOT_COLS={cols}' + (' PI_SLOT_FAIL=1)' if fail else ' PI_SLOT_SHELL=default)' if shell == 'default' else ')')],
         'fixtures': ['faux provider', 'bash printf first; sleep; printf second'],
         'assertions': ['call callback precedes result callback', 'same-frame width match', 'preflight failure keeps call visible'],
@@ -97,7 +97,7 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-layout-slot-') as directory:
         'reviewer': None,
         'remaining_risks': ['resize', 'media', '历史 replay', 'W=1/2/40/80 与 pad=0/1/3 矩阵'],
         'candidate': 'A-preflight-fail' if fail else 'A-pending-review',
-        'host': 'Pi 1.6.0',
+        'host': version,
         'renderer_shell': shell,
         'paired_result_callbacks': paired,
         'frames': len(frames),

@@ -10,9 +10,11 @@ from terminal import capture_tui
 
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 version = subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip()
-assert version == '1.6.0', version
+expected = os.environ.get('PI_EXPECT_VERSION')
+assert expected is None or version == expected, (version, expected)
+assert version in ('1.7.0', '1.8.0'), f'不支持的 Pi 版本: {version}'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 provider = repo / 'tests/pty/write-cases-provider.ts'

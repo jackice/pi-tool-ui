@@ -7,7 +7,7 @@ import tempfile
 from terminal import capture_tui
 
 pi = os.environ.get('PI_BIN') or shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 probe = repo / 'tests/pty/layout-slot-tools-probe.ts'
@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix=f'pi-tool-ui-layout-{tool}-') as directo
         'status': 'pending',
         'baseline_commits': ['da75b0142cde70ceb2a7b46dbdbf1c3a93f833cc'],
         'candidate_commits': [],
-        'versions': {'pi': '1.6.0', 'renderer_shell': 'self'},
+        'versions': {'pi': version, 'renderer_shell': 'self'},
         'commands': [f'PI_SLOT_TOOL={tool} python3 tests/pty/layout-slot-tools.py'],
         'fixtures': ['faux provider', f'{tool} fixture'],
         'assertions': ['call callback precedes result callback', 'same-frame width match', 'call hidden after result'],
@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory(prefix=f'pi-tool-ui-layout-{tool}-') as directo
         'reviewer': None,
         'remaining_risks': ['streaming/error/media/fallback', 'width/pad matrix', 'resize/replay'],
         'candidate': 'A-tool-probe',
-        'host': 'Pi 1.6.0',
+        'host': version,
         'tool': tool,
         'renderer_shell': 'self',
         'paired_result_callbacks': paired,

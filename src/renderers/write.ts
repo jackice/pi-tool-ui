@@ -2,14 +2,17 @@ import type { AgentToolResult, Theme, ToolRenderResultOptions } from '@earendil-
 import type * as WriteViewModule from '@jackice/pi-ui/views/write';
 import type * as ThemeModule from '@jackice/pi-ui/core/theme';
 
-import { insetWrite, writeDiagnostic, writeFallback, type WriteBox, type WriteInsetContext } from '../integration/compact-write.js';
+import { createOwnedRowsWrapper, frameWidthFor, resolveGeometry, resolveShellPlan, wrapOwnedCard, type BoxCtor, type CardHostContext, type ShellPlan } from '../integration/card-host.js';
+import { clearFallback, createGroupWidget, fallbackGroup, groupResultHidden, setFallbackFactory, snapshotOf, updateGroupSnapshot } from '../integration/fallback-group.js';
+import { createSafeFallback, diagnosticText } from '../integration/renderer-fallback.js';
 import { adaptWrite } from '../adapters/write.js';
 import { DEFAULT_CONFIG, type ToolUiConfig } from '../config.js';
 import { loadPiUi } from '../integration/pi-ui-lazy.js';
 import type { RendererLike, RendererPatch } from '../integration/resolver.js';
-import { createPairCall, createPairResult, createPairState, resetPair, type PairRenderable, type PairState } from '../integration/slot-pair.js';
+import { clearPair, createGroupedPairCall, createPairCall, createPairResult, createPairState, resetPair, type PairGroupAdapter, type PairRenderable, type PairState } from '../integration/slot-pair.js';
 
-interface ResultContext extends WriteInsetContext {
+interface ResultContext extends CardHostContext {
+  invalidate?: () => void;
   state: Record<PropertyKey, unknown>;
   args: unknown;
   toolCallId: string;
@@ -19,6 +22,7 @@ interface ResultContext extends WriteInsetContext {
 
 const cacheKey = Symbol('pi-tool-ui-write');
 const callKey = Symbol('pi-tool-ui-write-call');
+const groupKey = Symbol('pi-tool-ui-write-group');
 const pairKey = Symbol('pi-tool-ui-write-pair');
 const viewportKey = Symbol('pi-tool-ui-write-viewport');
 
@@ -29,6 +33,7 @@ interface CachedCall {
   executionStarted: boolean;
   config: string;
   themeKey: string;
+  outputPad: number | undefined;
   view: import('@jackice/pi-ui/views/write').WriteView;
 }
 
@@ -75,7 +80,10 @@ interface Cached {
   args: unknown;
   config: string;
   themeKey: string;
-  view: import('@jackice/pi-ui/views/write').WriteView;
+  outputPad: number | undefined;
+  theme?: Theme;
+  view: PairRenderable;
+  pairOptions?: import('../integration/slot-pair.js').ResetPairOptions;
   gate: PairRenderable;
 }
 
@@ -84,7 +92,7 @@ export function writeThemeRevision(theme: Theme): string {
 }
 
 export interface WriteDeps {
-  Box?: WriteBox;
+  Box?: BoxCtor;
   highlightCode: (code: string, language?: string) => readonly string[];
   getLanguageFromPath: (path: string) => string | undefined;
   Text: new (text: string, paddingX: number, paddingY: number) => { render(width: number): string[] };
@@ -102,22 +110,37 @@ export function highlightWrite(code: string, language?: string, deps: WriteDeps 
   return deps.highlightCode(code, language);
 }
 
-export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: WriteDeps = defaultWriteDeps): (original: RendererLike) => RendererPatch {
-  return (original) => {
+export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT_CONFIG, deps: WriteDeps = defaultWriteDeps): (original: RendererLike, plan?: ShellPlan) => RendererPatch {
+  return (original, supplied) => {
     const Box = deps.Box;
-    const compact = Box !== undefined && original.renderShell !== 'self' && getConfig().tools.write.layout === 'omp';
-    const inset = (child: PairRenderable, theme: Theme, ctx: WriteInsetContext) =>
-      compact ? insetWrite(Box, child, theme, ctx) : child;
+    const plan = supplied ?? resolveShellPlan('write', getConfig().tools.write.layout, original.renderShell);
+    const compact = Box !== undefined && plan.omp && plan.effective === 'self';
+    const grouped = compact && plan.original === 'default';
+    const inset = (child: PairRenderable, theme: Theme, ctx: CardHostContext) =>
+      compact && Box !== undefined ? wrapOwnedCard(Box as BoxCtor, child, theme, ctx) : child;
+    const insetRows = (box: BoxCtor | undefined, theme: Theme, ctx: CardHostContext) =>
+      compact && box !== undefined ? createOwnedRowsWrapper(box, theme, ctx) : undefined;
     return {
       ...(compact ? { renderShell: 'self' as const } : {}),
-      renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown>; argsComplete: boolean; isPartial: boolean; executionStarted?: boolean } & WriteInsetContext) {
+      renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown>; argsComplete: boolean; isPartial: boolean; executionStarted?: boolean; invalidate?: () => void } & CardHostContext) {
         const fallback = () => new deps.Text('Write arguments could not be rendered', 0, 0);
         try {
           const runtime = viewportRuntime(context.state);
-          const cachedFinal = (context.state[cacheKey] as Cached | undefined)?.isPartial === false;
+          const cachedResult = context.state[cacheKey] as Cached | undefined;
+          const cachedFinal = cachedResult?.isPartial === false;
           if (cachedFinal) {
-            // 终态后宿主再次回调 Call：保留最后 final，不恢复活动视口。
-            return new deps.Container();
+            // 终态后若 group 仍持有 fallback，必须重建 call 槽，否则点击重渲染会双槽为空。
+            if (!grouped || Box === undefined) return new deps.Container();
+            const group = fallbackGroup(context.state, groupKey);
+            if (group.claimed === undefined) return new deps.Container();
+            const widget = createGroupWidget(Box, group);
+            const rawCall = createSafeFallback(
+              () => original.renderCall?.(args, theme, { ...context, lastComponent: undefined }), fallback,
+            );
+            return {
+              render: (width: number) => widget.render(width, rawCall) ?? [],
+              handleMouse: (event: unknown) => widget.handleMouse(event as never, rawCall),
+            };
           }
           if (runtime.finalized) {
             runtime.width = 0;
@@ -127,25 +150,54 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           runtime.generation += 1;
           runtime.finalized = false;
           const pair = context.state[pairKey] as PairState | undefined;
-          if (pair !== undefined) {
-            pair.resultView = undefined;
-            pair.prepared = undefined;
-            pair.failedWidth = undefined;
+          if (grouped && pair !== undefined) {
+            clearPair(pair);
+          } else if (pair !== undefined) {
+            pair.forceCall = cachedResult?.isPartial === true;
           }
           const child = renderWriteCall(args, theme, context);
-          return inset(compact ? writeFallback(() => child, () => writeFallback(
+          const ownedCall = compact ? inset(child, theme, context) : child;
+          const originalCall = () => createSafeFallback(
             () => original.renderCall?.(args, theme, { ...context, lastComponent: undefined }), fallback,
-          )) : child, theme, context);
+          );
+          const normal = compact ? createSafeFallback(() => ownedCall, originalCall) : child;
+          if (!grouped || Box === undefined) return normal;
+          const groupedPair = pair ?? createPairState();
+          context.state[pairKey] = groupedPair;
+          const group = fallbackGroup(context.state, groupKey);
+          updateGroupSnapshot(group, snapshotOf(theme, context, context.invalidate));
+          groupedPair.groupHidden = (width) => groupResultHidden(group, width, group.snapshot?.expanded ?? false);
+          const widget = createGroupWidget(Box, group);
+          const adapter: PairGroupAdapter = {
+            render: (width, call, factory) => {
+              setFallbackFactory(group, factory);
+              return widget.render(width, call);
+            },
+            handleMouse: (event, call) => widget.handleMouse(event, call),
+          };
+          return createGroupedPairCall(groupedPair, originalCall(), normal, adapter);
         } catch (error) {
           if (!compact) throw error;
-          return inset(writeFallback(() => original.renderCall?.(args, theme, { ...context, lastComponent: undefined }), fallback), theme, context);
+          const safe = createSafeFallback(() => original.renderCall?.(args, theme, { ...context, lastComponent: undefined }), fallback);
+          return grouped ? inset(safe, theme, context) : safe;
         }
       },
       renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
-        const fallbackResult = () => writeFallback(
-          () => original.renderResult?.(result, options, theme, { ...context, lastComponent: undefined }),
-          () => new deps.Text(writeDiagnostic(result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n')), 0, 0),
+        const fallbackResult = (expanded = options.expanded) => createSafeFallback(
+          () => original.renderResult?.(result, { ...options, expanded }, theme, { ...context, expanded, lastComponent: undefined }),
+          () => new deps.Text(diagnosticText(result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n')), 0, 0),
         );
+        const resultPair = (context.state[pairKey] ??= createPairState()) as PairState;
+        const group = fallbackGroup(context.state, groupKey);
+        updateGroupSnapshot(group, snapshotOf(theme, {
+          outputPad: context.outputPad, isPartial: options.isPartial, isError: context.isError, expanded: options.expanded,
+        }, context.invalidate));
+        resultPair.groupHidden = (width) => groupResultHidden(group, width, options.expanded);
+        resultPair.fallbackFactory = fallbackResult;
+        const resultView = (component: PairRenderable, ctx: CardHostContext = context) => ({
+          render: (width: number) => resultPair.groupHidden?.(width) === true ? [] : component.render(width),
+          invalidate: () => component.invalidate?.(),
+        });
         try {
           if (compact && result.content.some(block => block.type !== 'text')) throw new Error('Unsupported Write result');
           const write = getConfig().tools.write;
@@ -155,10 +207,13 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           const cached = context.state[cacheKey] as Cached | undefined;
           const runtime = viewportRuntime(context.state);
           if (runtime.finalized && options.isPartial && cached !== undefined && cached.isPartial === false) {
-            const pair = (context.state[pairKey] ??= createPairState()) as PairState;
-            pair.resultView = cached.view;
-            pair.failedWidth = undefined;
-            return inset(cached.gate, theme, { ...context, isPartial: false, isError: cached.isError });
+            if (cached.outputPad !== context.outputPad) {
+              const wrapRows = insetRows(Box, cached.theme ?? theme, { ...context, isPartial: false, isError: cached.isError });
+              cached.pairOptions = wrapRows === undefined ? undefined : { frameWidth: frameWidthFor(context.outputPad), wrapRows };
+              cached.outputPad = context.outputPad;
+            }
+            resetPair(resultPair, cached.view, cached.pairOptions);
+            return resultView(cached.gate, { ...context, isPartial: false, isError: cached.isError });
           }
           if (runtime.expanded !== options.expanded) {
             runtime.expanded = options.expanded;
@@ -177,10 +232,13 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
             && cached.config === config
             && cached.themeKey === themeKey;
           if (same) {
-            const pair = (context.state[pairKey] ??= createPairState()) as PairState;
-            pair.resultView = cached.view;
-            pair.failedWidth = undefined;
-            return inset(cached.gate, theme, context);
+            if (cached.outputPad !== context.outputPad) {
+              const wrapRows = insetRows(Box, cached.theme ?? theme, { ...context, isPartial: cached.isPartial, isError: cached.isError });
+              cached.pairOptions = wrapRows === undefined ? undefined : { frameWidth: frameWidthFor(context.outputPad), wrapRows };
+              cached.outputPad = context.outputPad;
+            }
+            resetPair(resultPair, cached.view, cached.pairOptions);
+            return resultView(cached.gate);
           }
           const model = adaptWrite({
             args: context.args,
@@ -218,12 +276,15 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
             expanded: options.expanded,
             config: resultConfig,
           });
-          const pair = (context.state[pairKey] ??= createPairState()) as PairState;
-          resetPair(pair, view);
+          const pair = resultPair;
+          const wrapRows = insetRows(Box, theme, { ...context, isPartial: options.isPartial, isError: context.isError });
+          const pairOptions = wrapRows === undefined ? undefined : { frameWidth: frameWidthFor(context.outputPad), wrapRows };
+          resetPair(pair, view, pairOptions);
+          clearFallback(group);
           const content = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n').slice(0, 10_000);
           const fallback = () => new deps.Text(content.length === 0 ? 'Write result could not be rendered' : content, 0, 0);
           const recovery = compact ? fallbackResult() : undefined;
-          const paired = createPairResult(pair, view, recovery ?? fallback);
+          const paired = createPairResult(pair, view, recovery ?? fallback, options.expanded);
           const base: PairRenderable = recovery === undefined ? paired : {
             render(width: number) {
               return pair.resultView === undefined || pair.failedWidth === width ? recovery.render(width) : paired.render(width);
@@ -241,14 +302,16 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           const commit = (width: number) => {
             if (viewport === undefined || runtime.finalized || runtime.generation !== generation) return;
             const draft = readViewportDraft(view);
-            if (draft !== undefined && draft.width === width) {
-              runtime.width = width;
+            const frameWidth = resolveGeometry(width, context.outputPad).frameWidth;
+            if (draft !== undefined && draft.width === frameWidth) {
+              runtime.width = frameWidth;
               runtime.height = draft.height;
               runtime.digits = draft.digits ?? 0;
             }
           };
           const gate: PairRenderable = {
             render(width: number) {
+              if (pair.groupHidden?.(width) === true) return [];
               const rows = base.render(width);
               if (rows.length > 0 && pair.failedWidth !== width) commit(width);
               return rows;
@@ -266,21 +329,19 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           context.state[cacheKey] = {
             content: result.content, details: result.details, expanded: options.expanded,
             isPartial: options.isPartial, isError: context.isError === true, argsComplete: context.argsComplete,
-            args: context.args, config, themeKey, view, gate,
+            args: context.args, config, themeKey, outputPad: context.outputPad, theme, view, pairOptions, gate,
           };
-          return inset(gate, theme, context);
+          return gate;
         } catch {
           // 失败时回退原生 renderer。
         }
         if (compact) {
           const pair = context.state[pairKey] as PairState | undefined;
           if (pair) {
-            pair.resultView = undefined;
-            pair.prepared = undefined;
-            pair.failedWidth = undefined;
+            clearPair(pair);
           }
           delete context.state[cacheKey];
-          return inset(fallbackResult(), theme, context);
+          return fallbackResult();
         }
         if (original.renderResult !== undefined) return original.renderResult(result, options, theme, context);
         return undefined;

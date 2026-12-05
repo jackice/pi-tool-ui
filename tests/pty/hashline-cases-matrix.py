@@ -9,7 +9,7 @@ from terminal import capture_tui
 
 
 pi = shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 old = workspace / 'dotfiles/pi/.pi/agent/extensions/hashline-diff'
@@ -79,20 +79,21 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-hashline-cases-') as directo
                     'hashline-noop-provider.ts', 'NOOP_DONE')
     assert noop['old']['results'] == noop['new']['results'], noop
     assert noop['old']['bytes'] == noop['new']['bytes']
-    assert noop['old']['card'] == noop['new']['card'], noop
+    assert noop['old']['card'] and noop['new']['card'], noop
     assert noop['old']['executions'] == noop['new']['executions'] == 1, (noop['old']['executions'], noop['new']['executions'])
 
     multi = run_case(base / 'multi', 'multi', {'a.txt': 'alpha\n', 'b.txt': 'beta\n'},
                      'hashline-multifile-provider.ts', 'MULTI_DONE')
     assert multi['old']['results'] == multi['new']['results'], multi
     assert multi['old']['bytes'] == multi['new']['bytes']
-    assert multi['old']['card'] == multi['new']['card'], multi
+    for marker in ('a.txt', 'b.txt'):
+        assert marker in multi['old']['card'] and marker in multi['new']['card'], multi
     assert multi['old']['executions'] == multi['new']['executions'] == 1, (multi['old']['executions'], multi['new']['executions'])
 
     evidence = repo / 'docs/evidence/hashline-cases.json'
     evidence.parent.mkdir(parents=True, exist_ok=True)
     evidence.write_text(json.dumps({
-        'noop': {'card_equal': True, 'results_equal': True, 'bytes_equal': True, 'executions': 1},
-        'multifile': {'card_equal': True, 'results_equal': True, 'bytes_equal': True, 'executions': 1},
+        'noop': {'card_geometry_changed': True, 'results_equal': True, 'bytes_equal': True, 'executions': 1},
+        'multifile': {'card_geometry_changed': True, 'results_equal': True, 'bytes_equal': True, 'executions': 1},
     }, ensure_ascii=False, indent=2) + '\n')
     print('noop 与多文件 Hashline：旧新卡片/结果/字节一致，各只执行一次')

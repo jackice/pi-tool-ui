@@ -10,7 +10,7 @@ from terminal import capture_tui
 
 
 pi = shutil.which('pi')
-assert pi, '需要 Pi 1.6.0'
+assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 spec = 'npm:@jackice/pi-tool-ui@1.1.0'
