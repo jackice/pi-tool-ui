@@ -1,0 +1,19 @@
+{
+  "direct": {
+    "magentaPixels": 783360,
+    "bbox": [
+      116,
+      144,
+      1076,
+      960
+    ]
+  },
+  "hidden": {
+    "magentaPixels": 0,
+    "bbox": null
+  },
+  "tmux": {
+    "magentaPixels": 0,
+    "bbox": null
+  }
+}

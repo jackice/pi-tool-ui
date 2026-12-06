@@ -6,11 +6,12 @@ import subprocess
 import tempfile
 
 
-pi = shutil.which('pi')
+pi = os.environ.get('PI_BIN') or shutil.which('pi')
 assert pi, '需要显式 PI_BIN'
 workspace = Path(__file__).resolve().parents[3]
 live = Path.home() / '.pi/agent'
 installed = live / 'npm/node_modules'
+candidate = os.environ.get('PI_TOOL_UI_PROBE_PACKAGE')
 
 
 def run(command, cwd, env):
@@ -22,8 +23,8 @@ def run(command, cwd, env):
 with tempfile.TemporaryDirectory(prefix='pi-tool-ui-full-') as directory:
     root = Path(directory)
     agent = root / 'agent'
-    shutil.copytree(workspace / 'dotfiles/pi/.pi/agent/extensions', agent / 'extensions')
-    shutil.rmtree(agent / 'extensions/hashline-diff')
+    shutil.copytree(workspace / 'dotfiles/pi/.pi/agent/extensions', agent / 'extensions',
+                    ignore=shutil.ignore_patterns('hashline-diff'))
     for config in ('pi-prompt.json', 'shell-compressor.json', 'keybindings.json'):
         shutil.copyfile(live / config, agent / config)
     packages = []
@@ -31,10 +32,15 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-full-') as directory:
         name = spec.removeprefix('npm:')
         if '@' in name[1:]:
             name = name[:name.rindex('@')]
-        target = installed / name
+        target = Path(candidate) if candidate and name == '@jackice/pi-tool-ui' else installed / name
         assert (target / 'package.json').is_file(), spec
         packages.append(str(target))
-    (agent / 'settings.json').write_text(json.dumps({'packages': packages}))
+    settings = {'packages': packages}
+    if candidate:
+        settings['toolUi'] = {'enabled': True, 'tools': {'bash': {
+            'enabled': True, 'layout': 'omp', 'runningAnimation': True,
+        }}}
+    (agent / 'settings.json').write_text(json.dumps(settings))
     env = dict(PATH=os.environ['PATH'], HOME=directory, TERM='xterm-256color',
                PI_CODING_AGENT_DIR=str(agent), PI_TELEMETRY='0')
     output = run([pi, '--offline', '--no-approve', '--no-mcp', '-nc', '--help'], root, env)

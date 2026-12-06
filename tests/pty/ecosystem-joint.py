@@ -16,6 +16,8 @@ assert expected is None or version == expected, (version, expected)
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 observer = repo / 'tests/pty/card-layout-observer.ts'
+candidate = os.environ.get('PI_TOOL_UI_ENTRY')
+matrix = Path(os.environ.get('PI_CARD_LAYOUT_EVIDENCE', str(repo / 'docs/evidence/card-layout/runs')))
 ECOSYSTEMS = {
     'ask': (workspace / 'pi-ask/tests/pty/ask-pad-provider.ts', 'ask-history', b'ASK_PAD_DONE', 'ask-pad/local'),
     'task': (workspace / 'pi-subagents/tests/pty/task-export-provider.ts', 'task', b'TASK_EXPORT_DONE', 'task-export/local'),
@@ -34,7 +36,12 @@ for name, (provider, tool, marker, model) in ECOSYSTEMS.items():
                 root = Path(directory)
                 agent = root / 'agent'
                 agent.mkdir()
-                (agent / 'settings.json').write_text(json.dumps({'outputPad': pad}))
+                settings = {'outputPad': pad}
+                if candidate:
+                    settings['toolUi'] = {'enabled': True, 'tools': {'bash': {
+                        'enabled': True, 'layout': 'omp', 'runningAnimation': True,
+                    }}}
+                (agent / 'settings.json').write_text(json.dumps(settings))
                 log = root / 'events.jsonl'
                 env = dict(PATH=os.environ['PATH'], HOME=str(root), TERM='xterm-256color',
                            PI_CODING_AGENT_DIR=str(agent), PI_TELEMETRY='0', PI_TOOL_UI_PROBE_LOG=str(log))
@@ -42,7 +49,8 @@ for name, (provider, tool, marker, model) in ECOSYSTEMS.items():
                 stats = {}
                 screen = capture_tui(
                     [pi, '--offline', '--no-approve', '--no-mcp', '-nc', '--no-session', '-ne',
-                     '-e', str(observer), '-e', str(provider), '--model', model, '--tools', tool, 'Run the joint fixture'],
+                     '-e', str(observer), *(['-e', candidate] if candidate else []), '-e', str(provider),
+                     '--model', model, '--tools', tool, 'Run the joint fixture'],
                     env, root, marker, marker, rows=120, cols=width, stats=stats)
                 times1 = os.times()
                 max_rss_mib = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024 / 1024
@@ -65,14 +73,14 @@ for name, (provider, tool, marker, model) in ECOSYSTEMS.items():
 # 五工具候选矩阵使用相同 W/P 的运行记录
 for pad in PADS:
     for width in WIDTHS:
-        path = repo / f'docs/evidence/card-layout/runs/{version}-w{width}-p{pad}-real.json'
+        path = matrix / f'{version}-w{width}-p{pad}-real.json'
         assert path.is_file(), path
         data = json.loads(path.read_text())
         assert all(data['aligned'].values()), (path, data['aligned'])
         for tool, aligned in data['aligned'].items():
             report['cases'][f'tool-ui/{tool}/w{width}/p{pad}'] = {'aligned': aligned}
 
-out = repo / f'docs/evidence/card-layout/ecosystem-joint-{version}.json'
+out = Path(os.environ.get('PI_JOINT_EVIDENCE', str(repo / f'docs/evidence/card-layout/ecosystem-joint-{version}.json')))
 out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps({'host': version, 'cases': len(report['cases']), 'ecosystems': sorted(ECOSYSTEMS)}, ensure_ascii=False))
 print('ECOSYSTEM_JOINT_PASS')

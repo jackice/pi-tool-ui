@@ -234,7 +234,7 @@ def main():
                       'terminal_assigned_id_reply': reply.decode('ascii', errors='replace'),
                       'kitty_replies': replies,
                       'visible_inactive_pane': inactive, 'cross_sender_id_collision': collision}
-            evidence = Path(__file__).parents[2] / 'docs' / 'evidence' / 'tmux-image-passthrough.json'
+            evidence = Path(os.environ.get('PI_IMAGE_EVIDENCE', str(Path(__file__).parents[2] / 'docs' / 'evidence' / 'tmux-image-passthrough.json')))
             evidence.parent.mkdir(parents=True, exist_ok=True)
             evidence.write_text(json.dumps(report, indent=2) + '\n')
             print(json.dumps(report, indent=2))

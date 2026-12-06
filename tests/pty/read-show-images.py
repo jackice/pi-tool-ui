@@ -17,6 +17,7 @@ assert version in ('1.7.0', '1.8.0'), f'不支持的 Pi 版本: {version}'
 workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 provider = repo / 'tests/pty/read-t0-provider.ts'
+candidate = os.environ.get('PI_TOOL_UI_PROBE_PACKAGE')
 
 with tempfile.TemporaryDirectory(prefix='pi-tool-ui-rshow-') as directory:
     root = Path(directory)
@@ -25,7 +26,13 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-rshow-') as directory:
     for show in (False, True):
         work = root / ('on' if show else 'off'); work.mkdir()
         agent = work / 'agent'; agent.mkdir()
-        (agent / 'settings.json').write_text(json.dumps({'terminal': {'showImages': show}}))
+        settings = {'terminal': {'showImages': show}}
+        if candidate:
+            settings.update({'packages': [candidate], 'toolUi': {'enabled': True, 'tools': {
+                'bash': {'enabled': True, 'layout': 'omp', 'runningAnimation': True},
+                'read': {'enabled': True, 'layout': 'omp'},
+            }}})
+        (agent / 'settings.json').write_text(json.dumps(settings))
         for name in ('pixel.png',):
             shutil.copyfile(root / name, work / name)
         log = work / 'events.jsonl'
@@ -38,7 +45,7 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-rshow-') as directory:
         events = [json.loads(line) for line in log.read_text().splitlines()]
         observed['on' if show else 'off'] = next(item for item in events if item.get('event') == 'result')['showImages']
     assert observed == {'on': True, 'off': False}, observed
-    evidence = repo / 'docs/evidence/read-show-images.json'
+    evidence = Path(os.environ.get('PI_IMAGE_EVIDENCE', str(repo / 'docs/evidence/read-show-images.json')))
     evidence.write_text(json.dumps({'pi_version': version, 'showImages': observed, 'owner': 'native renderer'},
                                    ensure_ascii=False, indent=2) + '\n')
     print('Read showImages：渲染上下文 true/false 与设置一致，图片仍归原生')

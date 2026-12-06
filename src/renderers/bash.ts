@@ -10,6 +10,7 @@ import { createOwnedRowsWrapper, frameWidthFor, resolveGeometry, resolveShellPla
 import { clearFallback, createGroupWidget, fallbackGroup, groupResultHidden, setFallbackFactory, snapshotOf, updateGroupSnapshot } from '../integration/fallback-group.js';
 import { createSafeFallback } from '../integration/renderer-fallback.js';
 import { clearPair, createGroupedPairCall, createPairCall, createPairResult, createPairState, resetPair, type PairRenderable, type PairGroupAdapter, type PairState } from '../integration/slot-pair.js';
+import type { BashAnimation } from '../integration/bash-animation.js';
 
 interface ResultContext {
   state: Record<PropertyKey, unknown>;
@@ -70,12 +71,14 @@ interface Cached {
   pairOptions?: import('../integration/slot-pair.js').ResetPairOptions;
   view: PairRenderable;
   gate: ReturnType<typeof createPairResult>;
+  refresh?: (invalidate: (() => void) | undefined, geometryChanged: boolean) => void;
 }
 
 export interface BashDeps {
   Box?: new (paddingX: number, paddingY: number, background?: (line: string) => string) => PairRenderable & { addChild(child: PairRenderable): void; setPaddingX(padding: number): void };
   highlightCode: (code: string, language?: string) => readonly string[];
   Text: new (text: string, paddingX: number, paddingY: number) => { render(width: number): readonly string[]; invalidate?(): void };
+  animation?: BashAnimation;
 }
 
 export const defaultBashDeps: BashDeps = {
@@ -180,12 +183,13 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
             && cached.details === result.details
             && cached.expanded === options.expanded
             && cached.isPartial === options.isPartial
-            && cached.isError === context.isError
+            && cached.isError === (context.isError === true)
             && cached.durationMs === context.durationMs
             && cached.args === context.args
             && cached.config === config
             && cached.theme === theme;
           if (same) {
+            cached.refresh?.(context.invalidate, cached.outputPad !== context.outputPad);
             if (cached.outputPad !== context.outputPad) {
               const pair = (context.state[pairKey] ??= createPairState()) as PairState;
               const wrapRows = compact && Box !== undefined
@@ -220,6 +224,7 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
             stableStreamingViewport: bash.stableStreamingViewport,
             streamingViewportRows: bash.streamingViewportRows,
             ...(viewport === undefined ? {} : { viewport }),
+            ...(compact && bash.runningAnimation ? { prepareRunningGlyph: true } : {}),
             ...(bash.command.highlight ? { highlight: (code: string, language?: string) => deps.highlightCode(code, language || 'bash') } : {}),
           };
           const view = new BashView(fromPiTheme(theme), {
@@ -274,13 +279,54 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
               runtime.height = draft.height;
             }
           };
-          const gate: PairRenderable = viewport === undefined ? inner : {
+          const glyphView = view as typeof view & { renderRunningGlyph?: (width: number, glyph: string) => readonly string[] | undefined };
+          const animation = compact && bash.runningAnimation && model.status === 'running' &&
+            options.isPartial && typeof glyphView.renderRunningGlyph === 'function' ? deps.animation : undefined;
+          let invalidate = context.invalidate;
+          let animationInvalidate = false;
+          let presented: { base: readonly string[]; width: number; glyph: string; rows: readonly string[] } | undefined;
+          const detach = () => {
+            presented = undefined;
+            animation?.detach(context.toolCallId);
+          };
+          const prepare = (unicode: string, ascii: string): boolean | undefined => {
+            const decision = pair.decision;
+            if (!invalidate || decision?.kind !== 'ready' || pair.resultView !== view || pair.groupHidden?.(decision.width)) return undefined;
+            const glyph = bash.runningAnimation === 'ascii' ? ascii : unicode;
+            if (presented?.glyph === glyph && presented.base === decision.rows) return false;
+            const frame = pair.frameWidth?.(decision.width) ?? decision.width;
+            const patched = glyphView.renderRunningGlyph?.(frame, glyph) ??
+              (glyph === ascii ? undefined : glyphView.renderRunningGlyph?.(frame, ascii));
+            if (!patched) return undefined;
+            presented = { base: decision.rows, width: decision.width, glyph, rows: pair.wrapRows?.(patched, decision.width) ?? patched };
+            return true;
+          };
+          const draw = (unicode: string, ascii: string) => {
+            const changed = prepare(unicode, ascii);
+            if (changed === undefined) return false;
+            if (!changed) return true;
+            animationInvalidate = true;
+            try { invalidate?.(); } finally { animationInvalidate = false; }
+            return true;
+          };
+          const gate: PairRenderable = animation === undefined && viewport === undefined ? inner : {
             render(width: number) {
+              if (presented?.width === width && pair.decision?.kind === 'ready' && pair.decision.rows === presented.base &&
+                  !pair.groupHidden?.(width)) return presented.rows;
               const rows = inner.render(width);
-              if (rows.length > 0 && pair.failedWidth !== width) commit(width);
+              if (rows.length > 0 && pair.decision?.kind === 'ready' && pair.failedWidth !== width) {
+                commit(width);
+                animation?.attach(context.toolCallId, draw);
+                const frame = animation?.current(context.toolCallId);
+                if (frame && prepare(...frame)) return presented!.rows;
+              } else detach();
               return rows;
             },
-            invalidate: () => inner.invalidate?.(),
+            invalidate() {
+              if (animationInvalidate) return;
+              detach();
+              inner.invalidate?.();
+            },
           };
           if (!options.isPartial) {
             runtime.finalized = true;
@@ -291,12 +337,17 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
             content: result.content, details: result.details, expanded: options.expanded,
             isPartial: options.isPartial, isError: context.isError === true, durationMs: context.durationMs,
             args: context.args, config, outputPad: context.outputPad, theme, view, gate, pairOptions,
+            ...(animation === undefined ? {} : { refresh(next: (() => void) | undefined, geometryChanged: boolean) {
+              invalidate = next;
+              if (geometryChanged) detach();
+            } }),
           };
           return gate;
         } catch {
           // 适配或渲染失败时交还原生 renderer。
         }
         if (compact) {
+          deps.animation?.detach(context.toolCallId);
           const pair = context.state[pairKey] as PairState | undefined;
           if (pair) {
             clearPair(pair);

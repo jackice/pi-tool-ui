@@ -31,7 +31,7 @@ WIDTHS = [int(item) for item in os.environ.get('PI_CARD_LAYOUT_WIDTHS', '40,80,1
 PADS = [int(item) for item in os.environ.get('PI_CARD_LAYOUT_PADS', '0,1').split(',')]
 SCENARIOS = os.environ.get('PI_CARD_LAYOUT_SCENARIOS', 'real').split(',')
 ROWS = int(os.environ.get('PI_CARD_LAYOUT_ROWS', '120'))
-EVIDENCE = repo / 'docs/evidence/card-layout/runs'
+EVIDENCE = Path(os.environ.get('PI_CARD_LAYOUT_EVIDENCE', str(repo / 'docs/evidence/card-layout/runs')))
 EVIDENCE.mkdir(parents=True, exist_ok=True)
 TOOLS = ('read', 'bash', 'write', 'edit', 'hashline')
 BODY_MARKERS = {
@@ -69,6 +69,8 @@ def run_case(width: int, pad: int, scenario: str) -> dict:
                 'tools': {tool: {'enabled': True, 'layout': 'omp'} for tool in TOOLS},
             },
         }
+        if os.environ.get('PI_F4_LAYOUT') == '1':
+            settings['toolUi']['tools']['bash']['runningAnimation'] = True
         (agent / 'settings.json').write_text(json.dumps(settings))
         log = root / 'events.jsonl'
         env = dict(

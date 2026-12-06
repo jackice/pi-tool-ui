@@ -1,3 +1,7 @@
+# Unreleased
+
+- Add opt-in `toolUi.tools.bash.runningAnimation` for live OMP Bash cards. It changes only the corner glyph; final and historical cards remain static.
+
 # 1.2.7
 
 - Use `@jackice/pi-ui ^0.10.0` so Pi installations keep one UI copy alongside Gate/Subagents.

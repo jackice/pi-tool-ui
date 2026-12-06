@@ -1,0 +1,18 @@
+{
+  "fixture": "同一对本地 tarball 隔离安装；80 列 × 160 行；实际 Bash 先输出一行再静默 4 秒。最后一个工具启动后 1–3 秒为计数窗口。",
+  "candidateSha256": {
+    "pi-ui@0.10.3": "d62ee39dfea0c7e012b9274f2e8d3a9cf789a5399908c5f99840b396eecf4200",
+    "pi-tool-ui@1.2.9": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  "probe": "tests/pty/bash-stable-viewport.py；PI_BASH_INVALIDATE_PROBE=budget-off|budget-on；PI_BASH_PROBE_CARDS=1|20；显式 PI_BIN 和 PI_TOOL_UI_PROBE_PACKAGE。",
+  "windowMs": 2000,
+  "rows": [
+    {"pi": "1.7.0", "visibleCards": 1, "drawOff": 25, "drawOn": 41, "ticks": 16, "cardInvalidations": 16, "maxTicksPerSecond": 9},
+    {"pi": "1.7.0", "visibleCards": 20, "drawOff": 25, "drawOn": 40, "ticks": 17, "cardInvalidations": 340, "maxTicksPerSecond": 9},
+    {"pi": "1.8.0", "visibleCards": 1, "drawOff": 25, "drawOn": 41, "ticks": 16, "cardInvalidations": 16, "maxTicksPerSecond": 9},
+    {"pi": "1.8.0", "visibleCards": 20, "drawOff": 25, "drawOn": 37, "ticks": 17, "cardInvalidations": 340, "maxTicksPerSecond": 9}
+  ],
+  "allEnabledWindows": {"peakTimers": 1, "bodyRenders": 0, "viewportCommits": 0, "duplicateInvalidationsPerTick": 0, "invalidationsAfterToolEnd": 0},
+  "packageRollback": {"probe": "tests/pty/viewport-package-smoke.py，PI_F4_PACK_SMOKE=1", "passHosts": ["1.7.0", "1.8.0"], "restore": {"pi-tool-ui": "1.2.8", "pi-ui": "0.10.2"}, "candidateStartsWithAnimation": true, "candidateStartsWithAnimationDisabled": true},
+  "scope": "静默窗口预算；不代表完整 F4-LAYOUT、切换焦点、流式输出、resize、历史或人工 Ghostty+tmux 验收。不发布候选。"
+}

@@ -106,6 +106,10 @@ Bash can use the same Tail viewport for OMP output. It is off by default:
 - Capacity is `min(streamingViewportRows, output.previewRows)` and includes the summary row.
 - Final success/error and expanded mode keep the existing preview. Set the option to `false` (default) for no change.
 
+### Bash running corner (opt-in)
+
+Set `toolUi.tools.bash.runningAnimation` to `true` to animate the corner dot on running OMP Bash cards, or to `"ascii"` to use `| / - \`. The default is `false`. Pending, completed, historical, legacy, and native fallback cards do not animate. The option has no effect with UI packages that lack the Bash footer cache. Set it back to `false` and reload to restore the static dot without changing viewport settings or session history.
+
 ### Card First (Write/Bash, OMP)
 
 Card First is enabled by default for OMP Write and Bash in this release:

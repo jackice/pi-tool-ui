@@ -1,0 +1,31 @@
+
+ ▀▀█  v1.8.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+[Extensions]
+  bash-viewport-provider.ts, dist
+
+
+ Run Ghostty fixture
+
+
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ $ echo quiet-start-0; sleep 4; echo quiet-end-0                                                │
+ ├─ Output ───────────────────────────────────────────────────────────────────────────────────────┤
+ │ quiet-start-0                                                                                  │
+ │ quiet-end-0                                                                                    │
+ ╰───────────────────────────────────────────────────────────────────────────────────── ✓ · 4.0s ─╯
+
+ Warning: tmux extended-keys is off. Modified Enter keys may not work. Add `set -g extended-keys
+ on` to ~/.tmux.conf and restart tmux.
+
+ BASH_VIEWPORT_DONE
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+/private/tmp/f4-ghostty.3lNwSr
+↓21 R611 W641 CH95.3% 0.5%/128k (auto)                                                         local

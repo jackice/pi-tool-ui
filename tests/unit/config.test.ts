@@ -206,6 +206,15 @@ describe('Card First 配置', () => {
 });
 
 describe('Bash 稳定视口配置', () => {
+  test('Bash 角标动画默认不启用，可显式要求 ASCII', () => {
+    const configure = (runningAnimation?: unknown) => parseToolUiConfig({
+      enabled: true,
+      tools: { bash: { enabled: true, layout: 'omp', ...(runningAnimation === undefined ? {} : { runningAnimation }) } },
+    }, []).tools.bash;
+    expect(configure().runningAnimation).toBeFalsy();
+    expect(configure('ascii').runningAnimation).toBe('ascii');
+    expect(configure('yes').enabled).toBe(false);
+  });
   test('默认关闭并进行容量校验', () => {
     expect(DEFAULT_CONFIG.tools.bash.stableStreamingViewport).toBe(false);
     expect(DEFAULT_CONFIG.tools.bash.streamingViewportRows).toBe(12);

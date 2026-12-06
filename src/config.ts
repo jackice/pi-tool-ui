@@ -22,6 +22,7 @@ export interface BashConfig {
   stableStreamingViewport: boolean;
   streamingViewportRows: number;
   cardFirst: boolean;
+  runningAnimation?: boolean | 'ascii';
 }
 
 export interface WriteConfig {
@@ -155,7 +156,7 @@ function parseEditTool(value: unknown): { enabled: boolean; layout: LayoutMode }
 }
 
 function parseBashTool(value: unknown): BashConfig | undefined {
-  const common = parseCommon(value, ['command', 'output', 'showDuration', 'showCwd', 'stableStreamingViewport', 'streamingViewportRows', 'cardFirst']);
+  const common = parseCommon(value, ['command', 'output', 'showDuration', 'showCwd', 'stableStreamingViewport', 'streamingViewportRows', 'cardFirst', 'runningAnimation']);
   if (!common) return undefined;
   const record = value as Record_;
   const command = record.command ?? {};
@@ -174,6 +175,7 @@ function parseBashTool(value: unknown): BashConfig | undefined {
     stableStreamingViewport: readBoolean(record.stableStreamingViewport, false),
     streamingViewportRows: readViewportRows(record.streamingViewportRows, 12),
     cardFirst: readBoolean(record.cardFirst, true),
+    runningAnimation: record.runningAnimation === 'ascii' ? 'ascii' : readBoolean(record.runningAnimation, false),
   };
   if (Object.values(values).some((item) => item === undefined)) return undefined;
   return {
@@ -191,6 +193,7 @@ function parseBashTool(value: unknown): BashConfig | undefined {
     stableStreamingViewport: values.stableStreamingViewport as boolean,
     streamingViewportRows: values.streamingViewportRows as number,
     cardFirst: values.cardFirst as boolean,
+    ...(values.runningAnimation === true || values.runningAnimation === 'ascii' ? { runningAnimation: values.runningAnimation } : {}),
   };
 }
 

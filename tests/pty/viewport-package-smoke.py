@@ -63,13 +63,16 @@ def run_node(root: Path, source: str) -> str:
     return result.stdout.strip()
 
 
-def start_pi(work: Path, package: Path, stable: bool = True) -> None:
+def start_pi(work: Path, package: Path, stable: bool = True, animation: bool = False) -> None:
     work.mkdir()
     agent = work / 'agent'
     agent.mkdir()
     (agent / 'settings.json').write_text(json.dumps({
         'packages': [str(package)],
-        'toolUi': {'enabled': True, 'tools': {'write': {'enabled': True, 'layout': 'omp', 'stableStreamingViewport': stable}}},
+        'toolUi': {'enabled': True, 'tools': {
+            'write': {'enabled': True, 'layout': 'omp', 'stableStreamingViewport': stable},
+            'bash': {'enabled': True, 'layout': 'omp', 'runningAnimation': animation},
+        }},
     }))
     master, slave = pty.openpty()
     fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 100, 0, 0))
@@ -147,6 +150,7 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-viewport-package-') as direc
     ui_version = json.loads((ui_repo / 'package.json').read_text())['version']
     ui_tar = Path(os.environ['PI_UI_TARBALL']) if os.environ.get('PI_UI_TARBALL') else packs / npm_pack(ui_repo, packs)
     tool_tar = Path(os.environ['PI_TOOL_UI_TARBALL']) if os.environ.get('PI_TOOL_UI_TARBALL') else stage_candidate_pack(repo, packs, ui_version)
+    f4 = os.environ.get('PI_F4_PACK_SMOKE') == '1'
 
     candidate = root / 'candidate'
     install(candidate, [str(tool_tar), str(ui_tar)])
@@ -161,13 +165,18 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-viewport-package-') as direc
     assert result['bashHeight'] == 6, result
     assert result['outputHeight'] == 6, result
 
-    start_pi(root / 'candidate-start', candidate / 'node_modules/@jackice/pi-tool-ui')
+    start_pi(root / 'candidate-start', candidate / 'node_modules/@jackice/pi-tool-ui',
+             animation=f4)
     start_pi(root / 'candidate-rollback', candidate / 'node_modules/@jackice/pi-tool-ui', stable=False)
 
     production = root / 'production'
-    install(production, ['@jackice/pi-tool-ui@1.2.5', '@jackice/pi-ui@0.9.2'])
+    old_tool, old_ui = ('1.2.8', '0.10.2') if f4 else ('1.2.5', '0.9.2')
+    install(production, [f'@jackice/pi-tool-ui@{old_tool}', f'@jackice/pi-ui@{old_ui}'])
     old = json.loads(run_node(production, OLD_CHECK))
-    assert old['hasDraft'] is False, old
+    assert old['hasDraft'] is f4, old
+    if f4:
+        assert run_node(candidate, "import { BashView } from '@jackice/pi-ui'; console.log(typeof BashView.prototype.renderRunningGlyph)") == 'function'
+        assert run_node(production, "import { BashView } from '@jackice/pi-ui'; console.log(typeof BashView.prototype.renderRunningGlyph)") == 'undefined'
     assert old['rows'] > 2, old
 
     start_pi(root / 'production-start', production / 'node_modules/@jackice/pi-tool-ui')
@@ -185,14 +194,14 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-viewport-package-') as direc
         'candidate': {'pi_ui': ui_tar.name, 'pi_ui_version': ui_version, 'pi_tool_ui': tool_tar.name,
                       'pi_ui_sha256': ui_sha,
                       'pi_tool_ui_sha256': tool_sha, **result},
-        'candidate_manifest_note': 'staged package pins the candidate pi-ui; repo manifest stays 0.9.2 until the pi-ui release',
+        'animation_enabled_at_candidate_start': f4,
         'single_pi_ui_copy': True,
         'no_pi_tui_copy': True,
-        'production_rollback': {'pi_tool_ui': '1.2.5', 'pi_ui': '0.9.2', **old, 'starts': True},
+        'production_rollback': {'pi_tool_ui': old_tool, 'pi_ui': old_ui, **old, 'starts': True},
         'candidate_starts': True,
         'level1_rollback_starts': True,
         'passed': True,
     }
-    out = repo / f'docs/evidence/viewport-package-smoke-{version}.json'
+    out = Path(os.environ.get('PI_VIEWPORT_EVIDENCE', str(repo / f'docs/evidence/viewport-package-smoke-{version}.json')))
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(report, ensure_ascii=False))

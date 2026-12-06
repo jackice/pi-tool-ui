@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import { createResolver, type RendererFactory, type RendererLike } from './integration/resolver.js';
 import type { ShellPlan } from './integration/card-host.js';
 import { migrateSettingsFile, migrationReport } from './migration.js';
+import { BashAnimation } from './integration/bash-animation.js';
 
 const requireLocal = createRequire(import.meta.url);
 const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
@@ -42,8 +43,17 @@ function agentDir(): string {
 export default async function (pi: ExtensionAPI) {
   let config: ToolUiConfig = cloneDefaultConfig();
   let announced = false;
+  const animation = new BashAnimation();
+  pi.on('tool_execution_start', (event, ctx) => {
+    if (ctx.hasUI && config.enabled && config.tools.bash.runningAnimation &&
+        event.toolName === 'bash' && event.parentToolCallId === undefined) animation.start(event.toolCallId);
+  });
+  pi.on('tool_execution_end', (event) => { animation.end(event.toolCallId); });
+  pi.on('agent_settled', () => { animation.clear(); });
+  pi.on('session_shutdown', () => { animation.clear(); });
 
   pi.on('session_start', (_, ctx) => {
+    animation.clear();
     const settings = pi.getSettings() as Settings;
     if (existsSync(join(agentDir(), 'extensions/hashline-diff'))) {
       config = cloneDefaultConfig();
@@ -108,7 +118,7 @@ export default async function (pi: ExtensionAPI) {
   pi.registerToolRenderer(createResolver(() => config, {
     edit: lazyDiffFactory('edit', () => config),
     hashline: lazyDiffFactory('hashline', () => config),
-    bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, bashDeps),
+    bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, { ...bashDeps, animation }),
     write: lazyViewFactory('./renderers/write.js', 'createWriteFactory', () => config, { ...uiDeps, Box }),
     read: lazyViewFactory('./renderers/read.js', 'createReadFactory', () => config, { ...uiDeps, Box }),
   }) as never);

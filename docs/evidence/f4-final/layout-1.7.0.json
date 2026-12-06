@@ -1,0 +1,762 @@
+[
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "bash": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "write": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "edit": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "hashline": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "bash": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "write": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "edit": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      },
+      "hashline": {
+        "left": 0,
+        "right": 119,
+        "frame_width": 120
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "bash": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "write": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "edit": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "hashline": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "bash": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "write": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "edit": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      },
+      "hashline": {
+        "left": 1,
+        "right": 118,
+        "frame_width": 118
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "bash": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "write": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "edit": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "hashline": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "bash": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "write": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "edit": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      },
+      "hashline": {
+        "left": 0,
+        "right": 159,
+        "frame_width": 160
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "bash": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "write": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "edit": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "hashline": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "bash": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "write": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "edit": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      },
+      "hashline": {
+        "left": 1,
+        "right": 158,
+        "frame_width": 158
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "bash": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "write": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "edit": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "hashline": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "bash": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "write": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "edit": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      },
+      "hashline": {
+        "left": 0,
+        "right": 239,
+        "frame_width": 240
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "bash": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "write": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "edit": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "hashline": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "bash": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "write": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "edit": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      },
+      "hashline": {
+        "left": 1,
+        "right": 238,
+        "frame_width": 238
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "bash": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "write": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "edit": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "hashline": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "bash": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "write": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "edit": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      },
+      "hashline": {
+        "left": 0,
+        "right": 39,
+        "frame_width": 40
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "bash": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "write": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "edit": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "hashline": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "bash": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "write": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "edit": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      },
+      "hashline": {
+        "left": 1,
+        "right": 38,
+        "frame_width": 38
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "bash": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "write": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "edit": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "hashline": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "bash": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "write": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "edit": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      },
+      "hashline": {
+        "left": 0,
+        "right": 79,
+        "frame_width": 80
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "bash": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "write": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "edit": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "hashline": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  },
+  {
+    "host": "1.7.0",
+    "aligned": {
+      "read": true,
+      "bash": true,
+      "write": true,
+      "edit": true,
+      "hashline": true
+    },
+    "cards": {
+      "read": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "bash": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "write": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "edit": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      },
+      "hashline": {
+        "left": 1,
+        "right": 78,
+        "frame_width": 78
+      }
+    },
+    "tarballSha256": "6db69acc460ed030b77c666b3f53afabb99d4491f4ad6981453f2a2d7f821aed"
+  }
+]

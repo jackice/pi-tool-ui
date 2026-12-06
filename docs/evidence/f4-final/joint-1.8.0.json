@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "host": "1.8.0",
+  "widths": [
+    40,
+    80,
+    120,
+    160,
+    240
+  ],
+  "pads": [
+    0,
+    1
+  ],
+  "cases": {
+    "ask/w40/p0": {
+      "left": 0,
+      "right": 39,
+      "frame": "╭─ Ask ────────────────────────────────╮",
+      "cpuMs": 269.99999999999994,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 141.59375
+    },
+    "ask/w80/p0": {
+      "left": 0,
+      "right": 79,
+      "frame": "╭─ Ask ────────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 239.99999999999997,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 140.484375
+    },
+    "ask/w120/p0": {
+      "left": 0,
+      "right": 119,
+      "frame": "╭─ Ask ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 260.00000000000006,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 141.5625
+    },
+    "ask/w160/p0": {
+      "left": 0,
+      "right": 159,
+      "frame": "╭─ Ask ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 260.0,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 140.234375
+    },
+    "ask/w240/p0": {
+      "left": 0,
+      "right": 239,
+      "frame": "╭─ Ask ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 270.0,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 140.984375
+    },
+    "ask/w40/p1": {
+      "left": 1,
+      "right": 38,
+      "frame": " ╭─ Ask ──────────────────────────────╮",
+      "cpuMs": 249.99999999999997,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 140.15625
+    },
+    "ask/w80/p1": {
+      "left": 1,
+      "right": 78,
+      "frame": " ╭─ Ask ──────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 260.0,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 140.71875
+    },
+    "ask/w120/p1": {
+      "left": 1,
+      "right": 118,
+      "frame": " ╭─ Ask ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 249.99999999999994,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 140.375
+    },
+    "ask/w160/p1": {
+      "left": 1,
+      "right": 158,
+      "frame": " ╭─ Ask ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 250.00000000000023,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 139.609375
+    },
+    "ask/w240/p1": {
+      "left": 1,
+      "right": 238,
+      "frame": " ╭─ Ask ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
+      "cpuMs": 269.99999999999994,
+      "renderCalls": 0,
+      "renderResults": 1,
+      "rssMiB": 140.65625
+    },
+    "task/w40/p0": {
+      "left": 0,
+      "right": 39,
+      "frame": "╭─ Task ──── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 259.9999999999997,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 140.34375
+    },
+    "task/w80/p0": {
+      "left": 0,
+      "right": 79,
+      "frame": "╭─ Task ──────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 260.0000000000002,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 140.453125
+    },
+    "task/w120/p0": {
+      "left": 0,
+      "right": 119,
+      "frame": "╭─ Task ──────────────────────────────────────────────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 249.99999999999972,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 140.203125
+    },
+    "task/w160/p0": {
+      "left": 0,
+      "right": 159,
+      "frame": "╭─ Task ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 260.0000000000002,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 140.03125
+    },
+    "task/w240/p0": {
+      "left": 0,
+      "right": 239,
+      "frame": "╭─ Task ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 250.00000000000023,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.15625
+    },
+    "task/w40/p1": {
+      "left": 1,
+      "right": 38,
+      "frame": " ╭─ Task ── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 279.9999999999997,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 145.0
+    },
+    "task/w80/p1": {
+      "left": 1,
+      "right": 78,
+      "frame": " ╭─ Task ────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 260.0000000000002,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 140.640625
+    },
+    "task/w120/p1": {
+      "left": 1,
+      "right": 118,
+      "frame": " ╭─ Task ────────────────────────────────────────────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 259.9999999999998,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.34375
+    },
+    "task/w160/p1": {
+      "left": 1,
+      "right": 158,
+      "frame": " ╭─ Task ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 289.99999999999994,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.734375
+    },
+    "task/w240/p1": {
+      "left": 1,
+      "right": 238,
+      "frame": " ╭─ Task ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✗ · 2 agents · foreground ╮",
+      "cpuMs": 280.0000000000002,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 146.421875
+    },
+    "lsp/w40/p0": {
+      "left": 0,
+      "right": 39,
+      "frame": "╭─ lsp diagnostics ───────────────── ✓ ╮",
+      "cpuMs": 279.9999999999996,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.578125
+    },
+    "lsp/w80/p0": {
+      "left": 0,
+      "right": 79,
+      "frame": "╭─ lsp diagnostics ───────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 260.00000000000034,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.03125
+    },
+    "lsp/w120/p0": {
+      "left": 0,
+      "right": 119,
+      "frame": "╭─ lsp diagnostics ───────────────────────────────────────────────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 259.9999999999998,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.21875
+    },
+    "lsp/w160/p0": {
+      "left": 0,
+      "right": 159,
+      "frame": "╭─ lsp diagnostics ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 259.9999999999998,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.484375
+    },
+    "lsp/w240/p0": {
+      "left": 0,
+      "right": 239,
+      "frame": "╭─ lsp diagnostics ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 289.99999999999994,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 144.71875
+    },
+    "lsp/w40/p1": {
+      "left": 1,
+      "right": 38,
+      "frame": " ╭─ lsp diagnostics ─────────────── ✓ ╮",
+      "cpuMs": 250.00000000000088,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.15625
+    },
+    "lsp/w80/p1": {
+      "left": 1,
+      "right": 78,
+      "frame": " ╭─ lsp diagnostics ─────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 259.9999999999998,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.40625
+    },
+    "lsp/w120/p1": {
+      "left": 1,
+      "right": 118,
+      "frame": " ╭─ lsp diagnostics ─────────────────────────────────────────────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 280.0000000000002,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.171875
+    },
+    "lsp/w160/p1": {
+      "left": 1,
+      "right": 158,
+      "frame": " ╭─ lsp diagnostics ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 259.9999999999998,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.265625
+    },
+    "lsp/w240/p1": {
+      "left": 1,
+      "right": 238,
+      "frame": " ╭─ lsp diagnostics ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ ╮",
+      "cpuMs": 269.9999999999994,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.1875
+    },
+    "dap/w40/p0": {
+      "left": 0,
+      "right": 39,
+      "frame": "╭─ debug threads ───────── ✓ · threads ╮",
+      "cpuMs": 280.0000000000002,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 144.015625
+    },
+    "dap/w80/p0": {
+      "left": 0,
+      "right": 79,
+      "frame": "╭─ debug threads ───────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 259.9999999999998,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.03125
+    },
+    "dap/w120/p0": {
+      "left": 0,
+      "right": 119,
+      "frame": "╭─ debug threads ───────────────────────────────────────────────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 260.0000000000007,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.21875
+    },
+    "dap/w160/p0": {
+      "left": 0,
+      "right": 159,
+      "frame": "╭─ debug threads ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 279.9999999999994,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.1875
+    },
+    "dap/w240/p0": {
+      "left": 0,
+      "right": 239,
+      "frame": "╭─ debug threads ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 280.00000000000114,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.765625
+    },
+    "dap/w40/p1": {
+      "left": 1,
+      "right": 38,
+      "frame": " ╭─ debug threads ─────── ✓ · threads ╮",
+      "cpuMs": 249.99999999999866,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 142.421875
+    },
+    "dap/w80/p1": {
+      "left": 1,
+      "right": 78,
+      "frame": " ╭─ debug threads ─────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 280.0000000000002,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.703125
+    },
+    "dap/w120/p1": {
+      "left": 1,
+      "right": 118,
+      "frame": " ╭─ debug threads ─────────────────────────────────────────────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 270.00000000000045,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 144.421875
+    },
+    "dap/w160/p1": {
+      "left": 1,
+      "right": 158,
+      "frame": " ╭─ debug threads ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 260.0000000000007,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.0
+    },
+    "dap/w240/p1": {
+      "left": 1,
+      "right": 238,
+      "frame": " ╭─ debug threads ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ✓ · threads ╮",
+      "cpuMs": 259.9999999999989,
+      "renderCalls": 1,
+      "renderResults": 1,
+      "rssMiB": 143.46875
+    },
+    "tool-ui/read/w40/p0": {
+      "aligned": true
+    },
+    "tool-ui/bash/w40/p0": {
+      "aligned": true
+    },
+    "tool-ui/write/w40/p0": {
+      "aligned": true
+    },
+    "tool-ui/edit/w40/p0": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w40/p0": {
+      "aligned": true
+    },
+    "tool-ui/read/w80/p0": {
+      "aligned": true
+    },
+    "tool-ui/bash/w80/p0": {
+      "aligned": true
+    },
+    "tool-ui/write/w80/p0": {
+      "aligned": true
+    },
+    "tool-ui/edit/w80/p0": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w80/p0": {
+      "aligned": true
+    },
+    "tool-ui/read/w120/p0": {
+      "aligned": true
+    },
+    "tool-ui/bash/w120/p0": {
+      "aligned": true
+    },
+    "tool-ui/write/w120/p0": {
+      "aligned": true
+    },
+    "tool-ui/edit/w120/p0": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w120/p0": {
+      "aligned": true
+    },
+    "tool-ui/read/w160/p0": {
+      "aligned": true
+    },
+    "tool-ui/bash/w160/p0": {
+      "aligned": true
+    },
+    "tool-ui/write/w160/p0": {
+      "aligned": true
+    },
+    "tool-ui/edit/w160/p0": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w160/p0": {
+      "aligned": true
+    },
+    "tool-ui/read/w240/p0": {
+      "aligned": true
+    },
+    "tool-ui/bash/w240/p0": {
+      "aligned": true
+    },
+    "tool-ui/write/w240/p0": {
+      "aligned": true
+    },
+    "tool-ui/edit/w240/p0": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w240/p0": {
+      "aligned": true
+    },
+    "tool-ui/read/w40/p1": {
+      "aligned": true
+    },
+    "tool-ui/bash/w40/p1": {
+      "aligned": true
+    },
+    "tool-ui/write/w40/p1": {
+      "aligned": true
+    },
+    "tool-ui/edit/w40/p1": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w40/p1": {
+      "aligned": true
+    },
+    "tool-ui/read/w80/p1": {
+      "aligned": true
+    },
+    "tool-ui/bash/w80/p1": {
+      "aligned": true
+    },
+    "tool-ui/write/w80/p1": {
+      "aligned": true
+    },
+    "tool-ui/edit/w80/p1": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w80/p1": {
+      "aligned": true
+    },
+    "tool-ui/read/w120/p1": {
+      "aligned": true
+    },
+    "tool-ui/bash/w120/p1": {
+      "aligned": true
+    },
+    "tool-ui/write/w120/p1": {
+      "aligned": true
+    },
+    "tool-ui/edit/w120/p1": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w120/p1": {
+      "aligned": true
+    },
+    "tool-ui/read/w160/p1": {
+      "aligned": true
+    },
+    "tool-ui/bash/w160/p1": {
+      "aligned": true
+    },
+    "tool-ui/write/w160/p1": {
+      "aligned": true
+    },
+    "tool-ui/edit/w160/p1": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w160/p1": {
+      "aligned": true
+    },
+    "tool-ui/read/w240/p1": {
+      "aligned": true
+    },
+    "tool-ui/bash/w240/p1": {
+      "aligned": true
+    },
+    "tool-ui/write/w240/p1": {
+      "aligned": true
+    },
+    "tool-ui/edit/w240/p1": {
+      "aligned": true
+    },
+    "tool-ui/hashline/w240/p1": {
+      "aligned": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+
+ ▀▀█  v1.8.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+[Extensions]
+  a07-image-provider.ts, dist
+
+
+ Show the image
+
+
+ read /tmp/f4-a07-fixed.XsAa34/tmux/image.png
+
+ Warning: tmux extended-keys is off. Modified Enter keys may not work. Add `set -g extended-keys
+ on` to ~/.tmux.conf and restart tmux.
+
+ A07_PI_DONE
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+/private/tmp/f4-a07-fixed.XsAa34/tmux
+↓17 R619 W653 CH94.8% 0.5%/128k (auto)                                                         local

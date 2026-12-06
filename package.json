@@ -1,6 +1,6 @@
 {
   "name": "@jackice/pi-tool-ui",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "description": "Tool renderer cards for Pi: migration-compatible Edit/Hashline diff views.",
   "type": "module",
   "license": "MIT",
@@ -49,7 +49,7 @@
     "test:pty:release": "uv run --with pyte python tests/pty/release-candidate.py"
   },
   "dependencies": {
-    "@jackice/pi-ui": "^0.10.2"
+    "@jackice/pi-ui": "^0.10.3"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",

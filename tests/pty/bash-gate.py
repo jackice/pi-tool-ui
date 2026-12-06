@@ -22,6 +22,10 @@ workspace = Path(__file__).resolve().parents[3]
 repo = workspace / 'pi-tool-ui'
 gate = workspace / 'pi-approval-gate'
 provider = repo / 'tests/pty/bash-cases-provider.ts'
+candidate = os.environ.get('PI_TOOL_UI_PROBE_PACKAGE')
+animated = candidate is not None
+if animated:
+    provider = repo / 'tests/pty/bash-viewport-provider.ts'
 
 
 def interact(work, agent, case, action, timeout_ms=0):
@@ -31,9 +35,13 @@ def interact(work, agent, case, action, timeout_ms=0):
                PI_CODING_AGENT_DIR=str(agent), PI_BASH_CASE=case,
                PI_BASH_TIMEOUT=str(timeout_ms),
                PI_TOOL_UI_PROBE_LOG=str(work / 'events.jsonl'))
+    if animated:
+        env['PI_BASH_INVALIDATE_PROBE'] = 'approval'
     command = [pi, '--offline', '--no-approve', '--no-mcp', '-nc', '--no-session',
-               '-e', str(provider), '--model', 'tool-ui-probe/local', '--tools', 'bash',
+               '-e', str(provider), '--model', 'tool-ui-bash-viewport/local' if animated else 'tool-ui-probe/local', '--tools', 'bash',
                '--approval-timeout-ms', '900', '--approval-arm-ms', '100', 'Run the local bash']
+    if animated:
+        command[1:1] = ['-e', str(gate / 'index.ts')]
     output = bytearray()
     count = work / 'count.txt'
 
@@ -55,6 +63,11 @@ def interact(work, agent, case, action, timeout_ms=0):
             try:
                 wait_for(b'navigate')
                 assert not count.exists(), '批准前命令已执行'
+                if animated:
+                    time.sleep(0.30)
+                    pending = (work / 'events.jsonl').read_text()
+                    assert '"event":"card-invalidate"' not in pending and '"event":"animation-timer"' not in pending, pending
+                    assert not count.exists(), '批准前命令已执行'
                 if action == 'allow':
                     time.sleep(0.2)
                     os.write(master, b'\r')
@@ -64,7 +77,7 @@ def interact(work, agent, case, action, timeout_ms=0):
                 elif action == 'cancel':
                     time.sleep(0.2)
                     os.write(master, b'\r')
-                wait_for(b'BASH_DONE')
+                wait_for(b'BASH_VIEWPORT_DONE' if animated else b'BASH_DONE')
             finally:
                 if process.poll() is None:
                     process.kill()
@@ -73,6 +86,10 @@ def interact(work, agent, case, action, timeout_ms=0):
         os.close(master)
     lines = count.read_text().splitlines() if count.exists() else []
     events = [json.loads(line) for line in (work / 'events.jsonl').read_text().splitlines()]
+    if animated:
+        final = next(item for item in reversed(events) if item['event'] == 'frame' and not item['partial'])
+        return {'runs': len(lines), 'error': final['error'],
+                'ticks': sum(e['event'] == 'animation-tick' for e in events)}
     final = next(item for item in events if item.get('event') == 'result' and not item['partial'])
     return {
         'runs': len(lines),
@@ -90,13 +107,28 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-gate-') as directory:
         ('timeout', 'risky', 'timeout'),
         ('cancel', 'risky_slow', 'cancel'),
     ):
+        if animated and name == 'cancel':
+            continue
         work = root / name
         work.mkdir()
         agent = work / 'agent'
         (agent / 'extensions').mkdir(parents=True)
-        shutil.copytree(gate, agent / 'extensions/approval-gate')
-        (agent / 'settings.json').write_text('{}')
+        if not animated:
+            shutil.copytree(gate, agent / 'extensions/approval-gate')
+        settings = {'approvalGate': {'mode': 'always-ask'}}
+        if animated:
+            settings.update({'packages': [candidate], 'toolUi': {'enabled': True, 'tools': {'bash': {
+                'enabled': True, 'layout': 'omp', 'runningAnimation': True, 'stableStreamingViewport': True,
+            }}}})
+        (agent / 'settings.json').write_text(json.dumps(settings))
         observed[name] = interact(work, agent, case, action, 1 if name == 'cancel' else 0)
+
+    if animated:
+        assert observed['allow']['runs'] == 1 and not observed['allow']['error'] and observed['allow']['ticks'] > 0, observed
+        for name in ('deny', 'timeout'):
+            assert observed[name] == {'runs': 0, 'error': True, 'ticks': 0}, observed
+        print(json.dumps({'host': version, 'preApprovalTicks': 0, **observed}))
+        raise SystemExit(0)
 
     assert observed['allow']['runs'] == 1 and observed['allow']['error'] is False, observed
     for name in ('deny', 'timeout', 'cancel'):
