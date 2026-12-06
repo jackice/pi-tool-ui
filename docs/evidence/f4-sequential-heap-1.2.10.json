@@ -1,0 +1,30 @@
+{
+  "scope": "F4 侧 1000 次真实顺序 Bash 的动画净持有对照；不单独证明宿主历史占用或正常退出",
+  "host": "Pi 1.8.0",
+  "packages": {
+    "pi-tool-ui": {"version": "1.2.10", "tarballSha256": "644e208b9c9d1c5e0111a743a935dba358f66bda7eb52f1f59cd6cfbebd0548b"},
+    "pi-ui": {"version": "0.10.3", "tarballSha256": "d62ee39dfea0c7e012b9274f2e8d3a9cf789a5399908c5f99840b396eecf4200"}
+  },
+  "method": "已发布 tarball 隔离安装；离线 faux provider 连续派发 1000 次真实 Bash（每次 sleep 0.15s）；每 100 次结算后强制 GC 两次并采样 heapUsed；结束时写 V8 快照。动画开/关两组并行，同一主机与视口。",
+  "samples": {
+    "counts": [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
+    "heapUsedOff": [33547696, 42572992, 43688408, 44136880, 46358392, 48664296, 51019968, 53163632, 55325680, 57423384, 59648560],
+    "heapUsedOn": [33609824, 42759472, 45452088, 46288344, 48478832, 48832880, 51137968, 53341992, 55455808, 57586248, 59775752],
+    "deltaBytes": [62128, 186480, 1763680, 2151464, 2120440, 168584, 118000, 178360, 130128, 162864, 127192]
+  },
+  "result": {
+    "finalCount": 1000,
+    "activeTimersOff": 0,
+    "activeTimersOn": 0,
+    "animationRegistrationsOn": 1000,
+    "animationRegistrationsOff": 0,
+    "deltaAt120Runs": 122144,
+    "deltaAt1000Runs": 127192,
+    "hostGrowth100To1000Off": 17075568,
+    "hostGrowth100To1000On": 17016280,
+    "snapshotBytesOff": 67038678,
+    "snapshotBytesOn": 67119448
+  },
+  "conclusion": "动画相关净持有差在 120 次与 1000 次之间保持约 0.12 MB，未随卡片数增长；两组宿主绝对增长几乎相同，来自宿主保留 1000 张历史工具卡，不由动画引入。中途 200-400 次出现约 2 MB 的 GC/JIT 波动后回落。",
+  "limits": "未观察到正常 shutdown，驱动在采样后终止进程；60 秒静置另见 f4-footer-cleanup.json。仍需独立 Reviewer 签署。"
+}
