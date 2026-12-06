@@ -1,4 +1,8 @@
-# Unreleased
+# 1.2.10
+
+- Stop Bash renderer closures from retaining obsolete tool card components through the host render context.
+
+# 1.2.9
 
 - Animate the corner glyph on live OMP Bash cards by default. Set `toolUi.tools.bash.runningAnimation` to `false` to disable it; final and historical cards remain static.
 

@@ -1,0 +1,15 @@
+{
+  "scope": "根因定位，不是修复或重新验收",
+  "runtime": "Pi 1.8.0，真实 PTY，离线 faux provider，每组 120 次真实顺序 Bash；结算后强制 GC 两次并采集 V8 快照",
+  "toolUi": "1.2.9",
+  "toolUiSha256": "aaf9d9badc2f62294d629072ebbfd81ee3aef3a95cff1b8c99a469af393dacb0",
+  "probe": "tests/pty/bash-sequential-heap.ts；PI_F4_HEAP_COUNT=120，PI_F4_HEAP_SNAPSHOT=<path>；PI_F4_HEAP_OMIT_LAST_COMPONENT 不设、1、both 分别保留宿主行为、仅省略结果槽旧组件、同时省略调用和结果槽旧组件",
+  "experiments": [
+    {"omitLastComponent": "none", "heapOff": 45672608, "heapOn": 47396248, "deltaBytes": 1723640, "bashViewsOff": 1201, "bashViewsOn": 1321, "boxesOff": 1084, "boxesOn": 1204, "stringNodesWithBrailleOff": 43, "stringNodesWithBrailleOn": 271},
+    {"omitLastComponent": "result", "heapOff": 45184608, "heapOn": 45756664, "deltaBytes": 572056, "bashViewsOff": 962, "bashViewsOn": 1082, "boxesOff": 1084, "boxesOn": 1204, "stringNodesWithBrailleOff": 43, "stringNodesWithBrailleOn": 49},
+    {"omitLastComponent": "call-and-result", "heapOff": 43038696, "heapOn": 43242400, "deltaBytes": 203704, "bashViewsOff": 242, "bashViewsOn": 242, "boxesOff": 364, "boxesOn": 364, "stringNodesWithBrailleOff": 43, "stringNodesWithBrailleOn": 49}
+  ],
+  "invariants": {"historyToolExecutionComponentsPerRun": 120, "activeTimersAfterCompletion": 0, "animationTicksPerEnabledRun": 120},
+  "retainer": "InteractiveMode.chatContainer → ToolExecutionComponent → 渲染组件/rendererState → 闭包捕获的完整 render context → lastComponent → 上一帧。结果槽链保留旧 BashView 的 preparedGlyph 行；调用槽链保留额外 call-side BashView/Box。动画发起宿主 invalidate，使这条原本存在的引用链持有更多帧数据。",
+  "limits": "仅参数隔离因果对照，没有修改生产代码。残余差值未归因；1000 次真实 Pi 堆门禁仍为 FAIL。"
+}

@@ -115,7 +115,9 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
     return {
       ...(compact ? { renderShell: 'self' as const } : {}),
       ...(getConfig().tools.bash.layout === 'omp' ? {
-        renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown>; argsComplete?: boolean; executionStarted?: boolean; cwd?: string; outputPad?: number; isPartial?: boolean; isError?: boolean }) {
+        renderCall(args: unknown, theme: Theme, context: { state: Record<PropertyKey, unknown>; argsComplete?: boolean; executionStarted?: boolean; cwd?: string; outputPad?: number; isPartial?: boolean; isError?: boolean; lastComponent?: unknown }) {
+          // 长期保留的回退闭包不能通过宿主上下文持有上一帧。
+          if (compact && context.lastComponent !== undefined) context = { ...context, lastComponent: undefined };
           const command = commandFrom(args);
           const bash = getConfig().tools.bash;
           if (bash.cardFirst !== false) {
@@ -162,6 +164,7 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
         },
       } : {}),
       renderResult(result: AgentToolResult<unknown>, options: ToolRenderResultOptions, theme: Theme, context: ResultContext) {
+        if (compact && context.lastComponent !== undefined) context = { ...context, lastComponent: undefined };
         try {
           if (compact && (!commandFrom(context.args) || result.content.some((block) => block.type !== 'text'))) {
             throw new Error('Unsupported Bash card input');
