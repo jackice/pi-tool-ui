@@ -27,10 +27,12 @@ export default function (pi: ExtensionAPI) {
     large: "for i in $(seq 1 1000); do echo OUT-$i; echo ERR-$i >&2; done; sleep 1",
     error: "printf 'BEFORE-ERROR\\n'; sleep 1; exit 1",
     fold: "seq 1 35; sleep 4",
+    narrow: 'sleep 1',
   };
   const workload = workloads[process.env.PI_BASH_PROBE_WORKLOAD ?? ''];
   const budget = mode === 'budget-on' || mode === 'budget-off' || transition || approval;
   let insideAnimationTick = false;
+  const measuredWrappers = new WeakSet<object>();
   const probeInvalidate = mode === '1' || glyphProbe || budget;
   const cardCount = Number(process.env.PI_BASH_PROBE_CARDS ?? 1);
   const glyphs = ['⠋', '⠙', '⠹'];
@@ -96,7 +98,7 @@ export default function (pi: ExtensionAPI) {
         fauxToolCall('bash', { command: probeInvalidate ? 'echo quiet-start; sleep 2; echo quiet-end' : 'for i in $(seq 1 60); do echo line $i; sleep 0.02; done' }, { id: 'bash-viewport' }),
       { stopReason: 'toolUse' },
     ),
-    fauxAssistantMessage('BASH_VIEWPORT_DONE'),
+    fauxAssistantMessage(process.env.PI_BASH_PROBE_WORKLOAD === 'narrow' ? 'END' : 'BASH_VIEWPORT_DONE'),
   ]);
   pi.registerProvider(faux.provider);
 
@@ -154,6 +156,18 @@ export default function (pi: ExtensionAPI) {
         const generation = generations.get(component) ?? ++nextGeneration;
         generations.set(component, generation);
         if (probeInvalidate) {
+          const pair = stateValue(context.state, 'pi-tool-ui-bash-pair') as {
+            wrapRows?: (rows: readonly string[], width: number) => readonly string[];
+          } | undefined;
+          const wrap = pair?.wrapRows;
+          if (pair && wrap && !measuredWrappers.has(wrap)) {
+            const measuredWrap = (rows: readonly string[], width: number) => {
+              if (insideAnimationTick) log({ event: 'tick-wrap', rows: rows.length });
+              return wrap(rows, width);
+            };
+            measuredWrappers.add(measuredWrap);
+            pair.wrapRows = measuredWrap;
+          }
           type OmpView = { renderOmp(width: number): readonly string[] };
           const cached = stateValue(context.state, 'pi-tool-ui-bash') as { view?: OmpView } | undefined;
           const view = cached?.view;

@@ -175,7 +175,7 @@ function parseBashTool(value: unknown): BashConfig | undefined {
     stableStreamingViewport: readBoolean(record.stableStreamingViewport, false),
     streamingViewportRows: readViewportRows(record.streamingViewportRows, 12),
     cardFirst: readBoolean(record.cardFirst, true),
-    runningAnimation: record.runningAnimation === 'ascii' ? 'ascii' : readBoolean(record.runningAnimation, false),
+    runningAnimation: record.runningAnimation === 'ascii' ? 'ascii' : readBoolean(record.runningAnimation, common.layout === 'omp'),
   };
   if (Object.values(values).some((item) => item === undefined)) return undefined;
   return {
@@ -193,7 +193,7 @@ function parseBashTool(value: unknown): BashConfig | undefined {
     stableStreamingViewport: values.stableStreamingViewport as boolean,
     streamingViewportRows: values.streamingViewportRows as number,
     cardFirst: values.cardFirst as boolean,
-    ...(values.runningAnimation === true || values.runningAnimation === 'ascii' ? { runningAnimation: values.runningAnimation } : {}),
+    runningAnimation: values.runningAnimation as boolean | 'ascii',
   };
 }
 

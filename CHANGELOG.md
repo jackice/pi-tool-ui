@@ -1,6 +1,6 @@
 # Unreleased
 
-- Add opt-in `toolUi.tools.bash.runningAnimation` for live OMP Bash cards. It changes only the corner glyph; final and historical cards remain static.
+- Animate the corner glyph on live OMP Bash cards by default. Set `toolUi.tools.bash.runningAnimation` to `false` to disable it; final and historical cards remain static.
 
 # 1.2.7
 

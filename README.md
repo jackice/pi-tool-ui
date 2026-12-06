@@ -106,9 +106,9 @@ Bash can use the same Tail viewport for OMP output. It is off by default:
 - Capacity is `min(streamingViewportRows, output.previewRows)` and includes the summary row.
 - Final success/error and expanded mode keep the existing preview. Set the option to `false` (default) for no change.
 
-### Bash running corner (opt-in)
+### Bash running corner
 
-Set `toolUi.tools.bash.runningAnimation` to `true` to animate the corner dot on running OMP Bash cards, or to `"ascii"` to use `| / - \`. The default is `false`. Pending, completed, historical, legacy, and native fallback cards do not animate. The option has no effect with UI packages that lack the Bash footer cache. Set it back to `false` and reload to restore the static dot without changing viewport settings or session history.
+Running OMP Bash cards animate the corner dot by default. Set `toolUi.tools.bash.runningAnimation` to `false` and reload to restore the static dot, or use `"ascii"` for `| / - \`. Pending, completed, historical, legacy, and native fallback cards do not animate. Older UI packages without the Bash footer cache keep the static dot.
 
 ### Card First (Write/Bash, OMP)
 

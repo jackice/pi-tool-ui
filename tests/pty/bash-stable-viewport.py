@@ -56,10 +56,11 @@ def run(root: Path, stable: bool, width: int) -> dict:
         PI_BASH_PROBE_CARDS=str(cards),
         **({'PI_BASH_PROBE_WORKLOAD': workload} if workload else {}),
     )
+    done = b'END' if workload == 'narrow' else b'BASH_VIEWPORT_DONE'
     output = capture_tui(
         [pi, '--offline', '--no-approve', '--no-mcp', '-nc', '--no-session',
          '-e', str(provider), '--model', 'tool-ui-bash-viewport/local', '--tools', 'bash', 'Run the viewport bash'],
-        env, work, b'BASH_VIEWPORT_DONE', b'BASH_VIEWPORT_DONE', rows=160 if budget else 60, cols=width,
+        env, work, done, done, rows=160 if budget else 60, cols=width,
     )
     events = [json.loads(line) for line in log.read_text().splitlines()]
     frames = [item for item in events if item.get('event') == 'frame' and item.get('width') == width]
@@ -129,10 +130,16 @@ def budget_report(events, wire):
 with tempfile.TemporaryDirectory(prefix='pi-tool-ui-bash-viewport-') as directory:
     root = Path(directory)
     if invalidate_probe:
-        report = run(root, True, 80)
+        report = run(root, True, 5 if workload == 'narrow' else 80)
         events = report['events']
         if budget:
             if workload:
+                if workload == 'narrow':
+                    assert any(e['partial'] and e['height'] for e in report['frames'])
+                    assert not any(e['event'] == 'animation-timer' for e in events), '无角标时启动了动画定时器'
+                if workload == 'fold' and probe_mode == 'budget-on':
+                    wrapped = [e['rows'] for e in events if e['event'] == 'tick-wrap']
+                    assert wrapped and set(wrapped) == {1}, ('动画 tick 包装的行数', sorted(set(wrapped)))
                 print(json.dumps({'pi_version': version, 'mode': probe_mode, 'workload': workload, 'events': events}, ensure_ascii=False))
                 raise SystemExit(0)
             print(json.dumps({'pi_version': version, 'mode': probe_mode, 'cards': cards,

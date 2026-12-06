@@ -1,0 +1,96 @@
+{
+  "packageSha256": {
+    "pi-tool-ui@1.2.9": "aaf9d9badc2f62294d629072ebbfd81ee3aef3a95cff1b8c99a469af393dacb0",
+    "pi-ui@0.10.3": "d62ee39dfea0c7e012b9274f2e8d3a9cf789a5399908c5f99840b396eecf4200"
+  },
+  "drawBudget": [
+    {
+      "host": "1.7.0",
+      "cards": 1,
+      "ticks": 16,
+      "peakPerSecond": 9,
+      "drawOff": 25,
+      "drawOn": 41
+    },
+    {
+      "host": "1.7.0",
+      "cards": 20,
+      "ticks": 17,
+      "peakPerSecond": 9,
+      "drawOff": 25,
+      "drawOn": 37
+    },
+    {
+      "host": "1.8.0",
+      "cards": 1,
+      "ticks": 16,
+      "peakPerSecond": 9,
+      "drawOff": 25,
+      "drawOn": 41
+    },
+    {
+      "host": "1.8.0",
+      "cards": 20,
+      "ticks": 17,
+      "peakPerSecond": 9,
+      "drawOff": 25,
+      "drawOn": 39
+    }
+  ],
+  "idle": [
+    {
+      "host": "1.7.0",
+      "cancelledByEscape": true,
+      "reloadStatic": true,
+      "idleSeconds": 60.0,
+      "treeNavigation": false,
+      "staticErrorHistory": true,
+      "lateTicks": 0,
+      "replayTicks": 0
+    },
+    {
+      "host": "1.8.0",
+      "cancelledByEscape": true,
+      "reloadStatic": true,
+      "idleSeconds": 60.0,
+      "treeNavigation": false,
+      "staticErrorHistory": true,
+      "lateTicks": 0,
+      "replayTicks": 0
+    }
+  ],
+  "retained": {
+    "scope": "packed scheduler, synthetic lifecycle without Pi history retention",
+    "sequential": 1000,
+    "parallel": 20,
+    "baseline": {
+      "samples": [
+        4333216,
+        4341552,
+        4350712,
+        4359464,
+        4366920,
+        4376848,
+        4377744
+      ],
+      "retainedCallbacks": 0,
+      "registered": 0,
+      "lateCallbacks": 0
+    },
+    "animated": {
+      "samples": [
+        4334864,
+        4342760,
+        4351920,
+        4360672,
+        4367072,
+        4377000,
+        4385360
+      ],
+      "retainedCallbacks": 0,
+      "registered": 0,
+      "lateCallbacks": 0
+    }
+  },
+  "fullHostSequentialHeap": "NOT-RUN"
+}

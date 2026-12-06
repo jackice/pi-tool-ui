@@ -101,6 +101,7 @@ describe('新配置校验', () => {
     expect(config.tools.bash).toEqual({
       enabled: true,
       layout: 'legacy',
+      runningAnimation: false,
       command: { highlight: true, previewRows: 6 },
       output: { previewRows: 12, ansi: true, showTruncation: true, showFullOutputPath: true },
       showDuration: true,
@@ -206,12 +207,13 @@ describe('Card First 配置', () => {
 });
 
 describe('Bash 稳定视口配置', () => {
-  test('Bash 角标动画默认不启用，可显式要求 ASCII', () => {
+  test('已启用的 OMP Bash 默认动画，支持显式关闭和 ASCII', () => {
     const configure = (runningAnimation?: unknown) => parseToolUiConfig({
       enabled: true,
       tools: { bash: { enabled: true, layout: 'omp', ...(runningAnimation === undefined ? {} : { runningAnimation }) } },
     }, []).tools.bash;
-    expect(configure().runningAnimation).toBeFalsy();
+    expect(configure().runningAnimation).toBe(true);
+    expect(configure(false).runningAnimation).toBe(false);
     expect(configure('ascii').runningAnimation).toBe('ascii');
     expect(configure('yes').enabled).toBe(false);
   });

@@ -298,7 +298,18 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
             const patched = glyphView.renderRunningGlyph?.(frame, glyph) ??
               (glyph === ascii ? undefined : glyphView.renderRunningGlyph?.(frame, ascii));
             if (!patched) return undefined;
-            presented = { base: decision.rows, width: decision.width, glyph, rows: pair.wrapRows?.(patched, decision.width) ?? patched };
+            const wrap = pair.wrapRows;
+            let rows = patched;
+            if (wrap) {
+              const footer = patched.at(-1);
+              if (footer === undefined || patched.length !== decision.rows.length) return undefined;
+              const wrapped = wrap([footer], decision.width);
+              if (wrapped.length !== 1) return undefined;
+              const next = decision.rows.slice();
+              next[next.length - 1] = wrapped[0]!;
+              rows = next;
+            }
+            presented = { base: decision.rows, width: decision.width, glyph, rows };
             return true;
           };
           const draw = (unicode: string, ascii: string) => {
@@ -316,9 +327,14 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
               const rows = inner.render(width);
               if (rows.length > 0 && pair.decision?.kind === 'ready' && pair.failedWidth !== width) {
                 commit(width);
-                animation?.attach(context.toolCallId, draw);
-                const frame = animation?.current(context.toolCallId);
-                if (frame && prepare(...frame)) return presented!.rows;
+                if (animation) {
+                  const frame = animation.current(context.toolCallId);
+                  if (frame && prepare(...frame) !== undefined && presented) {
+                    animation.attach(context.toolCallId, draw);
+                    return presented.rows;
+                  }
+                  detach();
+                }
               } else detach();
               return rows;
             },

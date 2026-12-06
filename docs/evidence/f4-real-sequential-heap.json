@@ -1,0 +1,456 @@
+{
+  "candidateToolUiSha256": "aaf9d9badc2f62294d629072ebbfd81ee3aef3a95cff1b8c99a469af393dacb0",
+  "status": "FAIL",
+  "method": "真实 Pi PTY、离线 faux provider，每次派发一个真实 Bash；每 100 次结算后强制 GC 两次。",
+  "shutdown": "未观察到正常 shutdown；驱动在最后一次采样后发送 Ctrl+D 并等待超时，不能用此轮证明正常退出。",
+  "runs": {
+    "1.7.0-off": [
+      {
+        "count": 0,
+        "active": 0,
+        "peak": 0,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 33596720,
+        "rss": 188268544
+      },
+      {
+        "count": 100,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 44922760,
+        "rss": 176357376
+      },
+      {
+        "count": 200,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 47584800,
+        "rss": 195215360
+      },
+      {
+        "count": 300,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 50925984,
+        "rss": 225837056
+      },
+      {
+        "count": 400,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 55348400,
+        "rss": 236126208
+      },
+      {
+        "count": 500,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 59963264,
+        "rss": 291749888
+      },
+      {
+        "count": 600,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 64539432,
+        "rss": 302497792
+      },
+      {
+        "count": 700,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 68977048,
+        "rss": 308199424
+      },
+      {
+        "count": 800,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 73341992,
+        "rss": 313917440
+      },
+      {
+        "count": 900,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 77721136,
+        "rss": 321552384
+      },
+      {
+        "count": 1000,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 82153352,
+        "rss": 327565312
+      }
+    ],
+    "1.7.0-on": [
+      {
+        "count": 0,
+        "active": 0,
+        "peak": 0,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 33595496,
+        "rss": 178372608
+      },
+      {
+        "count": 100,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 100,
+        "ticks": 100,
+        "heapUsed": 46340856,
+        "rss": 177487872
+      },
+      {
+        "count": 200,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 200,
+        "ticks": 200,
+        "heapUsed": 52646272,
+        "rss": 201932800
+      },
+      {
+        "count": 300,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 300,
+        "ticks": 300,
+        "heapUsed": 56324544,
+        "rss": 232554496
+      },
+      {
+        "count": 400,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 400,
+        "ticks": 400,
+        "heapUsed": 60775784,
+        "rss": 242434048
+      },
+      {
+        "count": 500,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 500,
+        "ticks": 500,
+        "heapUsed": 66692832,
+        "rss": 306790400
+      },
+      {
+        "count": 600,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 600,
+        "ticks": 600,
+        "heapUsed": 72619016,
+        "rss": 313556992
+      },
+      {
+        "count": 700,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 700,
+        "ticks": 700,
+        "heapUsed": 78423488,
+        "rss": 320192512
+      },
+      {
+        "count": 800,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 800,
+        "ticks": 800,
+        "heapUsed": 84110808,
+        "rss": 327385088
+      },
+      {
+        "count": 900,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 900,
+        "ticks": 900,
+        "heapUsed": 89777176,
+        "rss": 340787200
+      },
+      {
+        "count": 1000,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 1000,
+        "ticks": 1000,
+        "heapUsed": 95549560,
+        "rss": 347570176
+      }
+    ],
+    "1.8.0-off": [
+      {
+        "count": 0,
+        "active": 0,
+        "peak": 0,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 33680496,
+        "rss": 189284352
+      },
+      {
+        "count": 100,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 44965312,
+        "rss": 173391872
+      },
+      {
+        "count": 200,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 49933832,
+        "rss": 194199552
+      },
+      {
+        "count": 300,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 53088472,
+        "rss": 228425728
+      },
+      {
+        "count": 400,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 57538328,
+        "rss": 237813760
+      },
+      {
+        "count": 500,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 60020744,
+        "rss": 267255808
+      },
+      {
+        "count": 600,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 64573800,
+        "rss": 301203456
+      },
+      {
+        "count": 700,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 68995296,
+        "rss": 307462144
+      },
+      {
+        "count": 800,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 73354112,
+        "rss": 313671680
+      },
+      {
+        "count": 900,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 77735536,
+        "rss": 320389120
+      },
+      {
+        "count": 1000,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 82178520,
+        "rss": 328630272
+      }
+    ],
+    "1.8.0-on": [
+      {
+        "count": 0,
+        "active": 0,
+        "peak": 0,
+        "timers": 0,
+        "starts": 0,
+        "ticks": 0,
+        "heapUsed": 33742192,
+        "rss": 188710912
+      },
+      {
+        "count": 100,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 100,
+        "ticks": 100,
+        "heapUsed": 46451864,
+        "rss": 174456832
+      },
+      {
+        "count": 200,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 200,
+        "ticks": 200,
+        "heapUsed": 51176872,
+        "rss": 197115904
+      },
+      {
+        "count": 300,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 300,
+        "ticks": 300,
+        "heapUsed": 55062968,
+        "rss": 229408768
+      },
+      {
+        "count": 400,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 400,
+        "ticks": 400,
+        "heapUsed": 60892184,
+        "rss": 238534656
+      },
+      {
+        "count": 500,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 500,
+        "ticks": 500,
+        "heapUsed": 66850784,
+        "rss": 300580864
+      },
+      {
+        "count": 600,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 600,
+        "ticks": 600,
+        "heapUsed": 72781512,
+        "rss": 308756480
+      },
+      {
+        "count": 700,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 700,
+        "ticks": 700,
+        "heapUsed": 78492032,
+        "rss": 315523072
+      },
+      {
+        "count": 800,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 800,
+        "ticks": 800,
+        "heapUsed": 84166696,
+        "rss": 327630848
+      },
+      {
+        "count": 900,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 900,
+        "ticks": 900,
+        "heapUsed": 89879928,
+        "rss": 333496320
+      },
+      {
+        "count": 1000,
+        "active": 0,
+        "peak": 1,
+        "timers": 0,
+        "starts": 1000,
+        "ticks": 1000,
+        "heapUsed": 95652416,
+        "rss": 344621056
+      }
+    ]
+  }
+}

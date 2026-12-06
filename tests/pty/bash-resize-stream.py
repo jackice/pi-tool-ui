@@ -107,8 +107,9 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-resize-') as directory:
                             return bytes(output), 0
                         os.write(master, b'\x1b')
                         pump_until(lambda: b'"event":"execution-end"' in log.read_bytes(), 2)
-                        settled = time.monotonic() + 0.5
-                        pump_until(lambda: time.monotonic() >= settled, 1)
+                        idle_seconds = float(os.environ.get('PI_F4_IDLE_SECONDS', '0.5'))
+                        settled = time.monotonic() + idle_seconds
+                        pump_until(lambda: time.monotonic() >= settled, idle_seconds + 1)
                         os.write(master, b'/reload\r')
                         pump_until(lambda: b'Reloaded keybindings, extensions' in output, 5)
                         reloaded = time.monotonic() + 0.4
@@ -190,6 +191,7 @@ with tempfile.TemporaryDirectory(prefix='pi-tool-ui-resize-') as directory:
         assert any(e['event'] == 'frame' and not e['partial'] and e['error'] and e['rows'] for e in history)
         assert not any(e['event'] in ('animation-timer', 'animation-tick', 'card-invalidate', 'execution-start') for e in history)
         print(json.dumps({'host': version, 'cancelledByEscape': True, 'reloadStatic': True,
+                          'idleSeconds': float(os.environ.get('PI_F4_IDLE_SECONDS', '0.5')),
                           'treeNavigation': os.environ.get('PI_F4_TREE') == '1',
                           'staticErrorHistory': True, 'lateTicks': 0, 'replayTicks': 0}))
         raise SystemExit(0)

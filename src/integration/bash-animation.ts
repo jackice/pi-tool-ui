@@ -31,7 +31,7 @@ export class BashAnimation {
   }
 
   current(id: string): readonly [string, string] | undefined {
-    return this.running.has(id) && this.timer !== undefined ? this.frame() : undefined;
+    return this.running.has(id) ? this.frame() : undefined;
   }
 
   private frame(): readonly [string, string] {
