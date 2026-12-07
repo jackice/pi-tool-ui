@@ -1,4 +1,4 @@
-import json,os,pty,select,shlex,shutil,struct,subprocess,tempfile,termios,threading,time,fcntl,sys
+import json,os,pty,select,shlex,shutil,struct,subprocess,tempfile,termios,threading,time,fcntl,sys,re
 from pathlib import Path
 sys.path.insert(0,str(Path('tests/pty').resolve())); from tmux_image_fixture import png_fixture
 ROOT=Path(__file__).resolve().parents[2]; SOCK='pi-reattach2'; PH=chr(0x10eeee).encode()
@@ -21,7 +21,13 @@ def wait(b,n,t=20):
  while b.find(n)<0:
   if time.time()>end: raise AssertionError(bytes(b[-1000:]).decode(errors='replace'))
   time.sleep(.2)
-def cnt(b): return {'apc':b.count(b'\x1b_G'),'uploads':b.count(b'\x1b_Ga=t'),'placements':b.count(b'\x1b_Ga=p'),'ph':b.count(PH)}
+def actions(raw):
+ out=[]
+ for m in re.finditer(rb'\x1b_G([^;\x1b]*)(?:;([^\x1b]*))?\x1b\\', raw):
+  params=dict(x.split(b'=',1) for x in m.group(1).split(b',') if b'=' in x)
+  out.append({'a':params.get(b'a',b'').decode(),'i':params.get(b'i',b'').decode(),'m':params.get(b'm',b'').decode()})
+ return out
+def cnt(b): return {'apc':b.count(b'\x1b_G'),'uploads':b.count(b'\x1b_Ga=t'),'placements':b.count(b'\x1b_Ga=p'),'ph':b.count(PH),'actions':actions(b)}
 pi=shutil.which('pi'); tm('kill-server')
 with tempfile.TemporaryDirectory() as d:
  w=Path(d); a=w/'agent'; a.mkdir(); (a/'settings.json').write_text(json.dumps({'terminal':{'showImages':True,'images':'auto'},'toolUi':{'enabled':True,'tools':{'read':{'enabled':True,'layout':'legacy'}},'images':{'enabled':True,'maxWidthCells':60,'maxHeightCells':20}}})); (w/'fixture.png').write_bytes(png_fixture(padding=7000))
@@ -38,7 +44,19 @@ with tempfile.TemporaryDirectory() as d:
   while not (b2.count(b'\x1b_G')>0 and b2.count(PH)>0):
    if time.time()>end: print('second fail',cnt(b2)); raise SystemExit(1)
    time.sleep(.2)
-  print('second',cnt(b2)); (ROOT / 'docs/evidence/g2-reattach-manual.json').write_text(json.dumps({'first':cnt(b),'second':cnt(b2)},ensure_ascii=False,indent=2)+'\n')
+  time.sleep(.5)
+  first=cnt(b); second=cnt(b2)
+  seq=second['actions']
+  deletes=[a for a in seq if a['a']=='d']
+  uploads=[a for a in seq if a['a']=='t']
+  placements=[a for a in seq if a['a']=='p']
+  assert len(deletes)==1 and len(uploads)==1 and len(placements)>=1, second
+  assert len([a for a in seq if a['m']=='1'])==2 and len([a for a in seq if a['m']=='0'])==1, second
+  assert deletes[0]['i'] and uploads[0]['i'] and deletes[0]['i'] != uploads[0]['i'], second
+  assert all(a['i'] == uploads[0]['i'] for a in placements), second
+  assert seq.index(deletes[0]) < seq.index(uploads[0]) < seq.index(placements[0]), second
+  print('second',second)
+  (ROOT / 'docs/evidence/g2-reattach-manual.json').write_text(json.dumps({'first':first,'second':second},ensure_ascii=False,indent=2)+'\n')
   st2.set(); p2.kill(); p2.wait(); os.close(m2)
  finally:
   tm('kill-server')
