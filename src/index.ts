@@ -11,6 +11,7 @@ import { createResolver, type RendererFactory, type RendererLike } from './integ
 import type { ShellPlan } from './integration/card-host.js';
 import { migrateSettingsFile, migrationReport } from './migration.js';
 import { BashAnimation } from './integration/bash-animation.js';
+import { createImageHost } from './integration/image-host.js';
 
 const requireLocal = createRequire(import.meta.url);
 const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
@@ -42,6 +43,7 @@ function agentDir(): string {
 
 export default async function (pi: ExtensionAPI) {
   let config: ToolUiConfig = cloneDefaultConfig();
+  const imageHost = createImageHost(() => config, { Text });
   let announced = false;
   const animation = new BashAnimation();
   pi.on('tool_execution_start', (event, ctx) => {
@@ -50,10 +52,11 @@ export default async function (pi: ExtensionAPI) {
   });
   pi.on('tool_execution_end', (event) => { animation.end(event.toolCallId); });
   pi.on('agent_settled', () => { animation.clear(); });
-  pi.on('session_shutdown', () => { animation.clear(); });
+  pi.on('session_shutdown', () => { animation.clear(); imageHost.reset(); });
 
   pi.on('session_start', (_, ctx) => {
     animation.clear();
+    imageHost.reset();
     const settings = pi.getSettings() as Settings;
     if (existsSync(join(agentDir(), 'extensions/hashline-diff'))) {
       config = cloneDefaultConfig();
@@ -120,6 +123,6 @@ export default async function (pi: ExtensionAPI) {
     hashline: lazyDiffFactory('hashline', () => config),
     bash: lazyViewFactory('./renderers/bash.js', 'createBashFactory', () => config, { ...bashDeps, animation }),
     write: lazyViewFactory('./renderers/write.js', 'createWriteFactory', () => config, { ...uiDeps, Box }),
-    read: lazyViewFactory('./renderers/read.js', 'createReadFactory', () => config, { ...uiDeps, Box }),
+    read: lazyViewFactory('./renderers/read.js', 'createReadFactory', () => config, { ...uiDeps, Box, images: imageHost }),
   }) as never);
 }

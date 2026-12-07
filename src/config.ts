@@ -48,8 +48,15 @@ export interface ReadConfig {
   hideHashAnchors: boolean;
 }
 
+export interface ImagesConfig {
+  enabled: boolean;
+  maxWidthCells: number;
+  maxHeightCells: number;
+}
+
 export interface ToolUiConfig {
   enabled: boolean;
+  images: ImagesConfig;
   tools: {
     edit: EditConfig;
     hashline: EditConfig;
@@ -78,6 +85,7 @@ type Record_ = Record<string, unknown>;
 
 export const DEFAULT_CONFIG: ToolUiConfig = Object.freeze({
   enabled: false,
+  images: Object.freeze({ enabled: false, maxWidthCells: 60, maxHeightCells: 20 }),
   tools: Object.freeze({
     edit: Object.freeze({ enabled: false, layout: 'legacy' }),
     hashline: Object.freeze({ enabled: false, layout: 'legacy' }),
@@ -142,6 +150,15 @@ function hasUnknownKeys(value: Record_, allowed: readonly string[]): boolean {
 function readLayout(value: unknown, fallback: LayoutMode): LayoutMode | undefined {
   if (value === undefined) return fallback;
   return value === 'legacy' || value === 'omp' ? value : undefined;
+}
+
+function parseImages(value: unknown): ImagesConfig | undefined {
+  if (!isRecord(value) || hasUnknownKeys(value, ['enabled', 'maxWidthCells', 'maxHeightCells'])) return undefined;
+  const enabled = readBoolean(value.enabled, false);
+  const width = readPreview(value.maxWidthCells, 60);
+  const height = readPreview(value.maxHeightCells, 20);
+  if (enabled === undefined || width === undefined || height === undefined || width > 297 || height > 297) return undefined;
+  return { enabled, maxWidthCells: width, maxHeightCells: height };
 }
 
 function parseCommon(value: unknown, allowed: readonly string[]): { enabled: boolean; layout: LayoutMode } | undefined {
@@ -272,7 +289,7 @@ export function parseToolUiConfig(raw: unknown, diagnostics: string[]): ToolUiCo
     diagnostics.push('toolUi 必须是对象，已关闭全部工具');
     return config;
   }
-  if (hasUnknownKeys(raw, ['enabled', 'tools'])) {
+  if (hasUnknownKeys(raw, ['enabled', 'tools', 'images'])) {
     diagnostics.push('toolUi 含未知键，已关闭全部工具');
     return config;
   }
@@ -280,6 +297,11 @@ export function parseToolUiConfig(raw: unknown, diagnostics: string[]): ToolUiCo
   if (enabled === undefined) {
     diagnostics.push('toolUi.enabled 必须是布尔值，已关闭全部工具');
     return config;
+  }
+  if (raw.images !== undefined) {
+    const images = parseImages(raw.images);
+    if (!images) diagnostics.push('toolUi.images 配置无效，已关闭图片');
+    else config.images = images;
   }
   const tools = raw.tools ?? {};
   if (!isRecord(tools)) {

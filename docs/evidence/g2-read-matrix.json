@@ -1,0 +1,35 @@
+{
+  "pi_version": "1.8.0",
+  "cases": [
+    {
+      "name": "on",
+      "dcs": 4,
+      "placeholders": 800,
+      "done": true
+    },
+    {
+      "name": "images-off",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    },
+    {
+      "name": "show-images-off",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    },
+    {
+      "name": "native-kitty",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    },
+    {
+      "name": "native-none",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    }
+  ]
+}

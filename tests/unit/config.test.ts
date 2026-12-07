@@ -236,3 +236,24 @@ describe('Bash 稳定视口配置', () => {
     expect(invalid.tools.bash.enabled).toBe(false);
   });
 });
+
+describe('images 配置', () => {
+  test('默认关闭且宽高为 60/20', () => {
+    expect(DEFAULT_CONFIG.images).toEqual({ enabled: false, maxWidthCells: 60, maxHeightCells: 20 });
+  });
+
+  test('接受合法 images 配置', () => {
+    const diagnostics: string[] = [];
+    const config = parseToolUiConfig({ images: { enabled: true, maxWidthCells: 40, maxHeightCells: 12 } }, diagnostics);
+    expect(config.images).toEqual({ enabled: true, maxWidthCells: 40, maxHeightCells: 12 });
+    expect(diagnostics).toEqual([]);
+  });
+
+  test('非法 images 只关闭图片并诊断', () => {
+    const diagnostics: string[] = [];
+    const config = parseToolUiConfig({ enabled: true, images: { enabled: true, maxWidthCells: 0 } }, diagnostics);
+    expect(config.images.enabled).toBe(false);
+    expect(config.enabled).toBe(true);
+    expect(diagnostics.some((item) => item.includes('images'))).toBe(true);
+  });
+});

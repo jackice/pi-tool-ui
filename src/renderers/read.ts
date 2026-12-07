@@ -18,6 +18,7 @@ interface ResultContext {
   isError?: boolean;
   outputPad?: number;
   invalidate?: () => void;
+  showImages?: boolean;
 }
 
 const cacheKey = Symbol('pi-tool-ui-read');
@@ -38,6 +39,7 @@ interface Cached {
 }
 
 export interface ReadDeps {
+  images?: (result: AgentToolResult<unknown>, options: { showImages?: boolean; expanded?: boolean; isPartial?: boolean; invalidate?: () => void }, theme: Theme, context: ResultContext) => PairRenderable | undefined;
   Box?: BoxCtor;
   highlightCode: (code: string, language?: string) => readonly string[];
   getLanguageFromPath: (path: string) => string | undefined;
@@ -121,6 +123,8 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
         delete context.state[cacheKey];
       };
       if (result.content.some((block) => block.type === 'image')) {
+        const custom = deps.images?.(result, { showImages: context.showImages, expanded: options.expanded, isPartial: options.isPartial, invalidate: context.invalidate }, theme, context);
+        if (custom !== undefined) return custom;
         if (compact) {
           clearResultPair();
           return recover();
