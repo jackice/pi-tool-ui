@@ -84,13 +84,14 @@ export function createDefaultTerminalProbe(): TerminalProbe {
           if (passthrough === 'off' || passthrough === '0') value = { visible: false };
           else {
             const pane = process.env['TMUX_PANE'] ?? '';
-            const [active = '0', attached = '0'] = command('tmux', ['display-message', '-p', '-t', pane, '#{window_active}\t#{session_attached}']).split('\t');
-            if (active !== '1' || attached === '0') value = { visible: false };
+            const [active = '0', paneActive = '0', attached = '0', sessionName = ''] = command('tmux', ['display-message', '-p', '-t', pane, '#{window_active}\t#{pane_active}\t#{session_attached}\t#{session_name}']).split('\t');
+            if (active !== '1' || paneActive !== '1' || attached === '0') value = { visible: false };
             else {
               let attachment = pane;
               try {
-                const clients = command('tmux', ['list-clients', '-F', '#{client_tty}\t#{client_flags}']).split('\n');
-                const focused = clients.find((line) => line.includes('focused'));
+                const clients = command('tmux', ['list-clients', '-F', '#{client_tty}\t#{client_flags}\t#{client_session}']).split('\n');
+                const scoped = clients.filter((line) => sessionName === '' || line.split('\t')[2] === sessionName);
+                const focused = scoped.find((line) => line.includes('focused')) ?? scoped[0];
                 if (focused !== undefined) attachment = focused.split('\t')[0] ?? pane;
               } catch {
                 // 没有可用 client 时使用 pane 作为稳定 attachment。

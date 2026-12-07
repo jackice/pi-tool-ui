@@ -1,13 +1,25 @@
 {
   "pi_version": "1.8.0",
   "tmux": "tmux 3.8",
-  "client": "/dev/ttys005 attached,focused,UTF-8",
-  "on_visible": {
+  "clients": [
+    "/dev/ttys124 attached,focused,UTF-8 main",
+    "/dev/ttys127 attached,focused,UTF-8 second"
+  ],
+  "on_visible_main": {
     "visible": true,
-    "attachment": "/dev/ttys005"
+    "attachment": "/dev/ttys124"
   },
-  "off_visible": {
+  "on_visible_second": {
+    "visible": true,
+    "attachment": "/dev/ttys127"
+  },
+  "hidden_window": {
     "visible": false
   },
-  "hidden": null
+  "hidden_pane": {
+    "visible": false
+  },
+  "off_visible_main": {
+    "visible": false
+  }
 }
