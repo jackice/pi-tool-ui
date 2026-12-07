@@ -183,6 +183,7 @@ export interface ImageHost {
   (result: HostResult, options: ImageHostOptions, theme: Theme, context: HostContext): PairRenderable | undefined;
   reset(): void;
   refresh(): void;
+  invalidateProbe(): void;
   prime(): Promise<void>;
   setAttachment(attachment: string): boolean;
 }
@@ -406,6 +407,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     if (terminal.checkAsync !== undefined) await terminal.checkAsync();
     else terminal.check();
   };
+  host.invalidateProbe = () => { terminal.invalidate(); };
   host.refresh = () => {
     terminal.invalidate();
     if (budget !== undefined) {
