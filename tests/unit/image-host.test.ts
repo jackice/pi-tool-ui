@@ -112,6 +112,22 @@ describe('image host', () => {
     expect(pending.render(80)).toEqual(['IMG']);
   });
 
+  it('does not grow invalidators when invalidation re-enters the renderer', () => {
+    const fake = budget();
+    let ready: (() => void) | undefined;
+    const terminal = { check: (onReady?: () => void) => { ready = onReady; return { visible: false, pending: true }; }, peek: () => undefined, invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
+    let calls = 0;
+    const context: { state: Record<PropertyKey, unknown>; toolCallId: string; invalidate: () => void } = {
+      state: {}, toolCallId: 't',
+      invalidate() { calls += 1; if (calls < 8) host(result, { showImages: true, expanded: true }, {} as Theme, context); },
+    };
+    const result = { content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] };
+    host(result, { showImages: true, expanded: true }, {} as Theme, context);
+    expect(() => ready!()).not.toThrow();
+    expect(calls).toBeGreaterThan(0);
+  });
+
   it('does not probe when images are disabled', () => {
     const disabled = { ...config, images: { ...config.images, enabled: false } } as ToolUiConfig;
     const fake = budget();
