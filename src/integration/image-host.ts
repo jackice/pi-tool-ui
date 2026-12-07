@@ -22,6 +22,8 @@ export interface ImageBudgetLike {
 
 export interface TerminalView {
   visible: boolean;
+  pending?: boolean;
+  supported?: boolean;
   attachment?: string;
   cellSize?: { widthPx: number; heightPx: number };
 }
@@ -101,10 +103,10 @@ export function createDefaultTerminalProbe(): TerminalProbe {
     return { visible: true, ...(pane ? { attachment: pane } : {}) };
   };
   const evaluate = async (): Promise<TerminalView> => {
-    if (!process.env['TMUX']) return { visible: false };
+    if (!process.env['TMUX']) return { visible: false, supported: false };
     const forced = forceVisible();
     if (forced !== undefined) return forced;
-    if (!supportedOuterTerminal()) return { visible: false };
+    if (!supportedOuterTerminal()) return { visible: false, supported: false };
     const passthrough = (await command('tmux', ['show-options', '-gv', 'allow-passthrough'])).toLowerCase();
     if (passthrough === 'off' || passthrough === '0') return { visible: false };
     const pane = process.env['TMUX_PANE'] ?? '';
@@ -141,20 +143,20 @@ export function createDefaultTerminalProbe(): TerminalProbe {
   };
   return {
     check(onReady) {
-      if (!process.env['TMUX']) return { visible: false };
+      if (!process.env['TMUX']) return { visible: false, supported: false };
       const forced = forceVisible();
       if (forced !== undefined) return forced;
-      if (!supportedOuterTerminal()) return { visible: false };
+      if (!supportedOuterTerminal()) return { visible: false, supported: false };
       if (cached !== undefined && Date.now() - cached.at < 500) return cached.value;
       if (onReady !== undefined) listeners.add(onReady);
       void start();
-      return { visible: false };
+      return { visible: false, pending: true };
     },
     async checkAsync() {
-      if (!process.env['TMUX']) return { visible: false };
+      if (!process.env['TMUX']) return { visible: false, supported: false };
       const forced = forceVisible();
       if (forced !== undefined) return forced;
-      if (!supportedOuterTerminal()) return { visible: false };
+      if (!supportedOuterTerminal()) return { visible: false, supported: false };
       if (cached !== undefined && Date.now() - cached.at < 500) return cached.value;
       return start();
     },
@@ -183,7 +185,6 @@ export interface ImageHost {
   (result: HostResult, options: ImageHostOptions, theme: Theme, context: HostContext): PairRenderable | undefined;
   reset(): void;
   refresh(): void;
-  invalidateProbe(): void;
   prime(): Promise<void>;
   setAttachment(attachment: string): boolean;
 }
@@ -193,7 +194,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   let failedLoad = false;
   const terminal = deps.terminal ?? createDefaultTerminalProbe();
   const states = new Set<HostState>();
-  const invalidators = new Set<() => void>();
+  const invalidators = new Map<HostState, () => void>();
   let attachment: string | undefined;
   const budgetFor = (): ImageBudgetLike | undefined => {
     if (budget !== undefined || failedLoad) return budget;
@@ -220,7 +221,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         entry.generation = (entry.generation ?? 0) + 1;
       }
     }
-    if (notify) for (const invalidate of invalidators) invalidate();
+    if (notify) for (const invalidate of [...invalidators.values()]) invalidate();
   };
 
   let lastCellSize: { widthPx: number; heightPx: number } | undefined;
@@ -238,7 +239,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         return;
       }
       resetEntries(budget, false, false);
-      for (const invalidate of invalidators) invalidate();
+      for (const invalidate of [...invalidators.values()]) invalidate();
     });
   };
   const startEntry = (active: ImageBudgetLike, entry: HostEntry, block: { mimeType?: string; data?: string }, index: number, config: ToolUiConfig, context: HostContext, cellSize?: { widthPx: number; heightPx: number }): void => {
@@ -292,7 +293,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
       };
     }
     if (!options.showImages || !options.expanded || options.isPartial) return undefined;
-    if (context.invalidate !== undefined) invalidators.add(context.invalidate);
+    if (context.invalidate !== undefined) invalidators.set(state, context.invalidate);
     const valid = images.slice(0, 4);
     const prepareImages = (view: TerminalView): void => {
       if (!view.visible) return;
@@ -327,7 +328,8 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
       }
     };
     if (budgetFor() === undefined) return undefined;
-    const view = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
+    const view = terminal.check(() => { for (const invalidate of [...invalidators.values()]) invalidate(); });
+    if (!view.visible && view.pending !== true) return undefined;
     if (view.visible) prepareImages(view);
     return {
       render(width: number) {
@@ -407,7 +409,6 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     if (terminal.checkAsync !== undefined) await terminal.checkAsync();
     else terminal.check();
   };
-  host.invalidateProbe = () => { terminal.invalidate(); };
   host.refresh = () => {
     terminal.invalidate();
     if (budget !== undefined) {
@@ -416,7 +417,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     }
     failedLoad = false;
     budget = undefined;
-    for (const invalidate of invalidators) invalidate();
+    for (const invalidate of [...invalidators.values()]) invalidate();
   };
   host.setAttachment = (next) => {
     if (next === attachment) return true;

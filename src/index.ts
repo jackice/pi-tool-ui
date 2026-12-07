@@ -12,7 +12,6 @@ import type { ShellPlan } from './integration/card-host.js';
 import { migrateSettingsFile, migrationReport } from './migration.js';
 import { BashAnimation } from './integration/bash-animation.js';
 import { createImageHost, type TerminalImages } from './integration/image-host.js';
-import { installReattachHook } from './integration/tmux-reattach.js';
 
 const requireLocal = createRequire(import.meta.url);
 const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
@@ -47,9 +46,7 @@ export default async function (pi: ExtensionAPI) {
   let config: ToolUiConfig = cloneDefaultConfig();
   let terminalImages: TerminalImages;
   let terminalShowImages: boolean | undefined;
-  let removeReattachHook: (() => void) | undefined;
   const imageHost = createImageHost(() => config, { Text, terminalImages: () => terminalImages, terminalShowImages: () => terminalShowImages });
-  process.on('SIGWINCH', () => { imageHost.invalidateProbe(); });
   let announced = false;
   const animation = new BashAnimation();
   pi.on('tool_execution_start', (event, ctx) => {
@@ -58,7 +55,7 @@ export default async function (pi: ExtensionAPI) {
   });
   pi.on('tool_execution_end', (event) => { animation.end(event.toolCallId); });
   pi.on('agent_settled', () => { animation.clear(); });
-  pi.on('session_shutdown', () => { animation.clear(); removeReattachHook?.(); removeReattachHook = undefined; imageHost.reset(); });
+  pi.on('session_shutdown', () => { animation.clear(); imageHost.reset(); });
   pi.on('session_tree', async () => { imageHost.reset(); await imageHost.prime(); });
 
   pi.on('session_start', async (_, ctx) => {
@@ -82,10 +79,6 @@ export default async function (pi: ExtensionAPI) {
     });
     config = result.config;
     await imageHost.prime();
-    removeReattachHook?.();
-    const nativeImages = terminalImages === 'kitty' || terminalImages === 'iterm2' || terminalImages === false;
-    removeReattachHook = config.enabled && config.images.enabled && config.tools.read.enabled && terminalShowImages !== false && !nativeImages
-      ? installReattachHook() : undefined;
     if (!announced && result.diagnostics.length > 0) {
       announced = true;
       for (const item of result.diagnostics) ctx.ui.notify(`toolUi: ${item}`, 'warning');

@@ -98,7 +98,7 @@ describe('image host', () => {
     let ready: (() => void) | undefined;
     let visible = false;
     let peeked = false;
-    const terminal = { check: (onReady?: () => void) => { ready = onReady; return { visible }; }, peek: () => (peeked ? { visible } : undefined), invalidate: vi.fn() };
+    const terminal = { check: (onReady?: () => void) => { ready = onReady; return { visible, pending: !peeked }; }, peek: () => (peeked ? { visible } : undefined), invalidate: vi.fn() };
     const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
     const context = { state: {}, toolCallId: 't' };
     const result = { content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] };
@@ -190,8 +190,7 @@ describe('image host', () => {
       Text, loadBudget: () => fake,
       terminal: { check: () => ({ visible: false }), peek: () => ({ visible: false }), invalidate: vi.fn() },
     });
-    const component = host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' });
-    expect(component?.render(80)).toEqual(['[image unavailable]']);
+    expect(host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' })).toBeUndefined();
     expect(fake.prepare).not.toHaveBeenCalled();
   });
 
