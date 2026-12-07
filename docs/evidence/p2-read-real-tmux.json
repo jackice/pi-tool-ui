@@ -7,5 +7,10 @@
   "placements": 1,
   "placeholders": 1,
   "marker": true,
-  "client_cell": "17x44"
+  "client_cell": "17x44",
+  "scope": "G2 frozen 2026-12-07 (plan §6.1.1)",
+  "deferred": [
+    "real nested tmux server",
+    "full visual matrix"
+  ]
 }

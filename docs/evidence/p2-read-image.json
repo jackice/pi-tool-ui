@@ -3,5 +3,7 @@
   "host": "官方 Pi + pi-tool-ui dist + pi-ui image (PTY simulated tmux)",
   "tmux_dcs": 4,
   "placeholders": 2,
-  "marker": true
+  "marker": true,
+  "scope": "G2 frozen 2026-12-07 (plan §6.1.1)",
+  "deferred": []
 }

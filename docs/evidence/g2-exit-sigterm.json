@@ -5,5 +5,10 @@
   "exit_deletes": 1,
   "exit_uploads": 0,
   "exit_placements": 0,
-  "exit_placeholders": 0
+  "exit_placeholders": 0,
+  "scope": "G2 frozen 2026-12-07 (plan §6.1.1)",
+  "deferred": [
+    "fullscreen SIGTERM",
+    "full session/tree/reload cleanup"
+  ]
 }

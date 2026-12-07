@@ -5,5 +5,7 @@
   "after_dcs": 9,
   "after_placeholders": 4,
   "delta_dcs": 5,
-  "delta_placeholders": 2
+  "delta_placeholders": 2,
+  "scope": "G2 frozen 2026-12-07 (plan §6.1.1)",
+  "deferred": []
 }

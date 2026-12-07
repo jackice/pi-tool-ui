@@ -49,5 +49,9 @@
   },
   "off_visible_main": {
     "visible": false
-  }
+  },
+  "scope": "G2 frozen 2026-12-07 (plan §6.1.1)",
+  "deferred": [
+    "real nested tmux server"
+  ]
 }
