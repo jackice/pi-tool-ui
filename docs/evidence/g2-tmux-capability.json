@@ -1,0 +1,13 @@
+{
+  "pi_version": "1.8.0",
+  "tmux": "tmux 3.8",
+  "client": "/dev/ttys005 attached,focused,UTF-8",
+  "on_visible": {
+    "visible": true,
+    "attachment": "/dev/ttys005"
+  },
+  "off_visible": {
+    "visible": false
+  },
+  "hidden": null
+}

@@ -16,12 +16,16 @@ const Text = class {
 };
 
 function budget() {
+  const viewDelete = vi.fn((): readonly string[] => []);
+  const view = { render: () => ['IMG'], invalidate: vi.fn(), delete: viewDelete, submitted: true };
   return {
     prepare: vi.fn(async () => {}),
-    view: vi.fn(() => ({ render: () => ['IMG'], invalidate: vi.fn(), delete: () => [], submitted: true })),
+    view: vi.fn((_key: string, _options: { maxWidthCells: number; maxHeightCells: number }) => view),
     release: vi.fn(),
     reset: vi.fn(),
     dispose: vi.fn(),
+    setAttachment: vi.fn(),
+    viewDelete,
   };
 }
 
@@ -71,7 +75,8 @@ describe('image host', () => {
     const first = budget();
     const second = budget();
     let calls = 0;
-    const host = createImageHost(() => config, { Text, loadBudget: () => (calls++ === 0 ? first : second) });
+    const terminal = { check: () => ({ visible: true }), invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => (calls++ === 0 ? first : second), terminal });
     host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' });
     host.reset();
     host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' });
@@ -87,6 +92,61 @@ describe('image host', () => {
     } finally {
       delete process.env['PI_IMAGE_PROTOCOL'];
     }
+  });
+
+  it('hides when tmux visibility or passthrough rejects the pane', () => {
+    const fake = budget();
+    const host = createImageHost(() => config, {
+      Text, loadBudget: () => fake,
+      terminal: { check: () => ({ visible: false }), invalidate: vi.fn() },
+    });
+    expect(host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' })).toBeUndefined();
+    expect(fake.prepare).not.toHaveBeenCalled();
+  });
+
+  it('switches attachment and re-prepares views', async () => {
+    const fake = budget();
+    let current = 'client-a';
+    const terminal = { check: () => ({ visible: true, attachment: current }), invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
+    const context = { state: {}, toolCallId: 't' };
+    host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context);
+    await Promise.resolve(); await Promise.resolve();
+    expect(fake.setAttachment).toHaveBeenLastCalledWith('client-a');
+    current = 'client-b';
+    host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context);
+    expect(fake.setAttachment).toHaveBeenLastCalledWith('client-b');
+    expect(fake.release).toHaveBeenCalled();
+    expect(fake.prepare).toHaveBeenCalledTimes(2);
+  });
+
+  it('manual refresh deletes old views and re-prepares', async () => {
+    const fake = budget();
+    const terminal = { check: () => ({ visible: true }), invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
+    const context = { state: {}, toolCallId: 't' };
+    host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context)!.render(80);
+    await Promise.resolve(); await Promise.resolve();
+    host.refresh();
+    expect(fake.viewDelete).toHaveBeenCalledTimes(1);
+    expect(fake.dispose).toHaveBeenCalledTimes(1);
+    const next = host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context)!;
+    expect(next.render(80)).toContain('[preparing image]');
+    expect(fake.prepare).toHaveBeenCalledTimes(2);
+  });
+
+  it('exposes a direct attachment switch', () => {
+    const fake = budget();
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake });
+    expect(host.setAttachment('client-b')).toBe(true);
+    expect(fake.setAttachment).toHaveBeenCalledWith('client-b');
+  });
+
+  it('returns false when an attachment switch exceeds the cleanup budget', () => {
+    const fake = budget();
+    fake.setAttachment.mockImplementation(() => { throw new Error('full'); });
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake });
+    expect(host.setAttachment('client-b')).toBe(false);
   });
 
   it('falls back when the image package or budget is unavailable', () => {

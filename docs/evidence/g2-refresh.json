@@ -1,0 +1,9 @@
+{
+  "pi_version": "1.8.0",
+  "before_dcs": 4,
+  "before_placeholders": 800,
+  "after_dcs": 9,
+  "after_placeholders": 1600,
+  "delta_dcs": 5,
+  "delta_placeholders": 800
+}

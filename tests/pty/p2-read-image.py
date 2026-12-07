@@ -49,7 +49,7 @@ def main():
         env = {
             'PATH': os.environ['PATH'], 'HOME': str(work), 'TERM': 'tmux-256color',
             'TMUX': str(work / 'unused.sock') + ',1,0',
-            'PI_HYPERLINKS': '0', 'PI_TELEMETRY': '0',
+            'PI_HYPERLINKS': '0', 'PI_TELEMETRY': '0', 'PI_TMUX_IMAGE_FORCE_VISIBLE': '1',
             'PI_A07_IMAGE': 'fixture.png',
         }
         command = [

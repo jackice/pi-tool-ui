@@ -118,6 +118,15 @@ export default async function (pi: ExtensionAPI) {
     },
   });
 
+  const refreshImages = async (_args: string, ctx: { ui: { notify: (message: string, level: 'info') => void } }) => {
+    imageHost.refresh();
+    ctx.ui.notify('toolUi: 图片已刷新', 'info');
+  };
+  pi.registerCommand('refresh-images', {
+    description: 'Clear and re-upload inline images after terminal or tmux changes',
+    handler: refreshImages,
+  });
+
   pi.registerToolRenderer(createResolver(() => config, {
     edit: lazyDiffFactory('edit', () => config),
     hashline: lazyDiffFactory('hashline', () => config),
