@@ -2,6 +2,6 @@
   "pi_version": "1.8.0",
   "host": "官方 Pi + pi-tool-ui dist + pi-ui image (PTY simulated tmux)",
   "tmux_dcs": 4,
-  "placeholders": 800,
+  "placeholders": 2,
   "marker": true
 }

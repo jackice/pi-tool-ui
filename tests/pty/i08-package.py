@@ -19,6 +19,8 @@ def run(command, cwd, env=None):
 def main():
     with tempfile.TemporaryDirectory(prefix='pi-i08-') as directory:
         work = Path(directory); app = work/'app'; app.mkdir()
+        build = run(['npm', 'run', 'build'], ROOT)
+        assert build.returncode == 0, build.stderr
         pack = run(['npm', 'pack', '--pack-destination', str(work)], ROOT)
         assert pack.returncode == 0, pack.stderr
         tarball = next(work.glob('*.tgz'))
@@ -28,11 +30,18 @@ def main():
         assert any(name.endswith('dist/index.d.ts') for name in listing)
         assert any(name.endswith('package.json') for name in listing)
         (app/'package.json').write_text('{"type":"module"}')
-        install = run(['npm', 'install', '--ignore-scripts', '--no-save', '--package-lock=false', str(tarball)], app)
+        install = run(['npm', 'install', '--ignore-scripts', '--no-save', '--package-lock=false', str(tarball),
+                       '@earendil-works/pi-tui@1.7.0', '@earendil-works/pi-coding-agent@1.7.0'], app)
         assert install.returncode == 0, install.stderr
-        env = {**os.environ, 'NODE_PATH': str(ROOT/'node_modules')}
+        env = dict(os.environ)
         imported = run(['node', '--input-type=module', '-e', "import('@jackice/pi-tool-ui').then(m=>console.log(typeof m.default))"], app, env)
         assert imported.returncode == 0 and imported.stdout.strip() == 'function', (imported.stdout, imported.stderr)
+        image_imported = run(['node', '--input-type=module', '-e', "import('@jackice/pi-ui/image').then(m=>console.log(typeof m.createImageBudget))"], app, env)
+        assert image_imported.returncode == 0 and image_imported.stdout.strip() == 'function', (image_imported.stdout, image_imported.stderr)
+        (app/'consumer.ts').write_text("import extension from '@jackice/pi-tool-ui';\nimport { createImageBudget } from '@jackice/pi-ui/image';\nconsole.log(typeof extension, typeof createImageBudget);\n")
+        tsc = ROOT/'node_modules/.bin/tsc'
+        typed = run([str(tsc), '--noEmit', '--target', 'ES2022', '--module', 'Node16', '--moduleResolution', 'Node16', '--skipLibCheck', 'consumer.ts'], app)
+        assert typed.returncode == 0, (typed.stdout, typed.stderr)
         installed = json.loads((app/'node_modules/@jackice/pi-tool-ui/package.json').read_text())
         assert installed['pi']['extensions'] == ['./dist/index.js']
         assert (app/'node_modules/@jackice/pi-tool-ui/dist/index.d.ts').is_file()
@@ -44,6 +53,9 @@ def main():
             'has_types': True,
             'installed_version': installed['version'],
             'dependency_pi_ui': installed['dependencies']['@jackice/pi-ui'],
+            'installed_pi_ui': json.loads((app/'node_modules/@jackice/pi-ui/package.json').read_text())['version'],
+            'image_import': image_imported.stdout.strip(),
+            'typescript_consumer': True,
             'extension': installed['pi']['extensions'],
             'import': imported.stdout.strip(),
         }

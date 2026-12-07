@@ -93,7 +93,7 @@ def main():
         cases.append(run_case(pi, work, 'no-tmux', base, {'TMUX': ''}))
         cases.append(run_case(pi, work, 'native-kitty', base, {'PI_IMAGE_PROTOCOL': 'kitty'}))
         cases.append(run_case(pi, work, 'native-none', base, {'PI_IMAGE_PROTOCOL': 'none'}))
-    expectations = {'on': (4, 800), 'images-off': (0, 0), 'show-images-off': (0, 0), 'settings-images-off': (0, 0),
+    expectations = {'on': (4, 2), 'images-off': (0, 0), 'show-images-off': (0, 0), 'settings-images-off': (0, 0),
                     'settings-kitty': (0, 0), 'settings-iterm2': (0, 0), 'no-tmux': (0, 0),
                     'native-kitty': (0, 0), 'native-none': (0, 0)}
     for case in cases:

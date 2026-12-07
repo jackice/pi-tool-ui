@@ -50,8 +50,10 @@ with tempfile.TemporaryDirectory() as d:
   deletes=[a for a in seq if a['a']=='d']
   uploads=[a for a in seq if a['a']=='t']
   placements=[a for a in seq if a['a']=='p']
-  assert len(deletes)==1 and len(uploads)==1 and len(placements)>=1, second
+  assert len(deletes)==1 and len(uploads)==1 and len(placements)==1, second
   assert len([a for a in seq if a['m']=='1'])==2 and len([a for a in seq if a['m']=='0'])==1, second
+  first_placement = next(a for a in first['actions'] if a['a']=='p')
+  assert deletes[0]['i'] == first_placement['i'], second
   assert deletes[0]['i'] and uploads[0]['i'] and deletes[0]['i'] != uploads[0]['i'], second
   assert all(a['i'] == uploads[0]['i'] for a in placements), second
   assert seq.index(deletes[0]) < seq.index(uploads[0]) < seq.index(placements[0]), second
