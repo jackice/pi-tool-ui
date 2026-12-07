@@ -69,8 +69,8 @@ def main():
                       'after_dcs': after_dcs, 'after_placeholders': after_cells,
                       'delta_dcs': after_dcs - before_dcs, 'delta_placeholders': after_cells - before_cells}
             assert before_dcs > 0 and before_cells > 0, report
-            assert after_dcs - before_dcs >= 5, report
-            assert after_cells > before_cells, report
+            assert after_dcs - before_dcs == 5, report
+            assert after_cells - before_cells == 800, report
             out = ROOT / 'docs/evidence/g2-refresh.json'; out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
             print(json.dumps(report, ensure_ascii=False, indent=2))
         finally:

@@ -80,8 +80,8 @@ def main():
                 'placeholders': text.count(PLACEHOLDER),
                 'marker': b'A07_PI_DONE' in text,
             }
-            assert report['tmux_dcs'] > 0, report
-            assert report['placeholders'] > 0, report
+            assert report['tmux_dcs'] == 4, report
+            assert report['placeholders'] == 800, report
             out = ROOT / 'docs/evidence/p2-read-image.json'
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')

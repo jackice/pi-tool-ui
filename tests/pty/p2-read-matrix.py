@@ -93,12 +93,12 @@ def main():
         cases.append(run_case(pi, work, 'no-tmux', base, {'TMUX': ''}))
         cases.append(run_case(pi, work, 'native-kitty', base, {'PI_IMAGE_PROTOCOL': 'kitty'}))
         cases.append(run_case(pi, work, 'native-none', base, {'PI_IMAGE_PROTOCOL': 'none'}))
-    expectations = {'on': True, 'images-off': False, 'show-images-off': False, 'settings-images-off': False,
-                    'settings-kitty': False, 'settings-iterm2': False, 'no-tmux': False,
-                    'native-kitty': False, 'native-none': False}
+    expectations = {'on': (4, 800), 'images-off': (0, 0), 'show-images-off': (0, 0), 'settings-images-off': (0, 0),
+                    'settings-kitty': (0, 0), 'settings-iterm2': (0, 0), 'no-tmux': (0, 0),
+                    'native-kitty': (0, 0), 'native-none': (0, 0)}
     for case in cases:
         assert case['done'], case
-        assert (case['placeholders'] > 0) is expectations[case['name']], case
+        assert (case['dcs'], case['placeholders']) == expectations[case['name']], case
     report = {'pi_version': subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip(), 'cases': cases}
     out = ROOT / 'docs/evidence/g2-read-matrix.json'
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
