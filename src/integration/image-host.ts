@@ -200,6 +200,9 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   const states = new Set<HostState>();
   const invalidators = new Map<HostState, () => void>();
   let attachment: string | undefined;
+  let pollTimer: ReturnType<typeof setInterval> | undefined;
+  let sawDetached = false;
+  let reattaching = false;
   let shuttingDown = false;
   const budgetFor = (): ImageBudgetLike | undefined => {
     if (budget !== undefined || failedLoad) return budget;
@@ -417,6 +420,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     return lines;
   };
   host.reset = () => {
+    if (pollTimer !== undefined) clearInterval(pollTimer); pollTimer=undefined;
     if (budget !== undefined) resetEntries(budget, false, false);
     budget?.reset();
     budget = undefined;
@@ -434,6 +438,20 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     if (!process.env['TMUX']) return;
     if (terminal.checkAsync !== undefined) await terminal.checkAsync();
     else terminal.check();
+    if (pollTimer === undefined) {
+      pollTimer = setInterval(async () => {
+        terminal.invalidate();
+        const current = terminal.checkAsync !== undefined ? await terminal.checkAsync() : terminal.check();
+        if (current.visible !== true) { sawDetached = true; return; }
+        if (!sawDetached || reattaching) return;
+        sawDetached = false; reattaching = true;
+        const pane = process.env['TMUX_PANE'];
+        if (pane) execFile('tmux', ['resize-pane', '-Z', '-t', pane], () => setTimeout(() => execFile('tmux', ['resize-pane', '-Z', '-t', pane], () => {}), 150));
+        host.refresh();
+        for (const invalidate of [...invalidators.values()]) invalidate();
+        setTimeout(() => { reattaching = false; }, 800);
+      }, 1000); pollTimer.unref?.();
+    }
   };
   host.refresh = () => {
     terminal.invalidate();
