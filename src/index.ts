@@ -56,9 +56,9 @@ export default async function (pi: ExtensionAPI) {
   pi.on('tool_execution_end', (event) => { animation.end(event.toolCallId); });
   pi.on('agent_settled', () => { animation.clear(); });
   pi.on('session_shutdown', () => { animation.clear(); imageHost.reset(); });
-  pi.on('session_tree', () => { imageHost.reset(); imageHost.prime(); });
+  pi.on('session_tree', async () => { imageHost.reset(); await imageHost.prime(); });
 
-  pi.on('session_start', (_, ctx) => {
+  pi.on('session_start', async (_, ctx) => {
     animation.clear();
     imageHost.reset();
     const settings = pi.getSettings() as Settings;
@@ -78,7 +78,7 @@ export default async function (pi: ExtensionAPI) {
       envHashline: process.env.PI_HASHLINE_DIFF,
     });
     config = result.config;
-    imageHost.prime();
+    await imageHost.prime();
     if (!announced && result.diagnostics.length > 0) {
       announced = true;
       for (const item of result.diagnostics) ctx.ui.notify(`toolUi: ${item}`, 'warning');

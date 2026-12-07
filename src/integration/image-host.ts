@@ -183,7 +183,7 @@ export interface ImageHost {
   (result: HostResult, options: ImageHostOptions, theme: Theme, context: HostContext): PairRenderable | undefined;
   reset(): void;
   refresh(): void;
-  prime(): void;
+  prime(): Promise<void>;
   setAttachment(attachment: string): boolean;
 }
 
@@ -396,14 +396,13 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     invalidators.clear();
     terminal.invalidate();
   };
-  host.prime = () => {
+  host.prime = async () => {
     const config = getConfig();
     if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return;
     if (deps.terminalShowImages?.() === false) return;
     if (!process.env['TMUX']) return;
-    terminal.check(() => {
-      for (const invalidate of invalidators) invalidate();
-    });
+    if (terminal.checkAsync !== undefined) await terminal.checkAsync();
+    else terminal.check();
   };
   host.refresh = () => {
     terminal.invalidate();
