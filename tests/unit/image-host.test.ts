@@ -139,7 +139,14 @@ describe('image host', () => {
     host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context)!.render(80);
     await Promise.resolve(); await Promise.resolve();
     const cleanup = host({ content: [{ type: 'text', text: 'plain' }] }, { showImages: true, expanded: true }, {} as Theme, context);
-    expect(cleanup?.render(80)).toEqual(['DEL']);
+    expect(cleanup?.render(80)).toEqual(['DEL', 'plain']);
+  });
+
+  it('does not probe for text-only results without image history', () => {
+    const terminal = { check: vi.fn(() => ({ visible: true })), invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => budget(), terminal });
+    expect(host({ content: [{ type: 'text', text: 'plain' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' })).toBeUndefined();
+    expect(terminal.check).not.toHaveBeenCalled();
   });
 
   it('defers to terminal.images settings', () => {

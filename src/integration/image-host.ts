@@ -29,6 +29,7 @@ export interface TerminalView {
 export interface TerminalProbe {
   check(onReady?: () => void): TerminalView;
   checkAsync?(): Promise<TerminalView>;
+  peek?(): TerminalView | undefined;
   invalidate(): void;
 }
 
@@ -52,6 +53,7 @@ interface HostEntry {
 
 interface HostState {
   entries: Map<number, HostEntry>;
+  cleanup?: string[];
 }
 
 export type TerminalImages = 'kitty' | 'iterm2' | 'auto' | false | undefined;
@@ -76,6 +78,7 @@ export interface ImageContentDeps {
   loadBudget?: () => ImageBudgetLike | undefined;
   terminal?: TerminalProbe;
   terminalImages?: () => TerminalImages;
+  terminalShowImages?: () => boolean | undefined;
 }
 
 function command(exe: string, args: string[]): Promise<string> {
@@ -155,6 +158,7 @@ export function createDefaultTerminalProbe(): TerminalProbe {
       if (cached !== undefined && Date.now() - cached.at < 500) return cached.value;
       return start();
     },
+    peek() { return cached?.value; },
     invalidate() {
       probeGeneration += 1;
       cached = undefined;
@@ -219,7 +223,6 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   };
 
   let lastCellSize: { widthPx: number; heightPx: number } | undefined;
-  const pendingCleanup: string[] = [];
   let attachmentResetQueued = false;
   const scheduleAttachmentReset = (next: string, previous: string | undefined): void => {
     if (previous === undefined || attachmentResetQueued) return;
@@ -230,6 +233,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
       try {
         budget.setAttachment?.(next);
       } catch {
+        attachment = previous;
         return;
       }
       resetEntries(budget, false, false);
@@ -264,26 +268,33 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   const host = ((result: HostResult, options: ImageHostOptions, _theme: Theme, context: HostContext): PairRenderable | undefined => {
     const config = getConfig();
     if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return undefined;
-    if (!options.showImages || !options.expanded || options.isPartial) return undefined;
-    if (context.invalidate !== undefined) invalidators.add(context.invalidate);
-    const view = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
-    if (!view.visible) return undefined;
-    lastCellSize = view.cellSize;
     const images = result.content.filter((block) => block.type === 'image' && block.data && block.mimeType);
     const state = (context.state['pi-tool-ui-image-host'] ??= { entries: new Map() }) as HostState;
     states.add(state);
     if (images.length === 0) {
       for (const [index, entry] of state.entries) {
-        if (entry.view !== undefined) pendingCleanup.push(...entry.view.delete());
+        if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
         if (entry.key !== undefined) budget?.release(entry.key);
         state.entries.delete(index);
       }
-      if (pendingCleanup.length === 0) return undefined;
+      if ((state.cleanup?.length ?? 0) === 0) return undefined;
       return {
-        render() { return pendingCleanup.splice(0); },
+        render(width: number) {
+          const lines = [...(state.cleanup ?? [])];
+          state.cleanup = [];
+          for (const block of result.content) {
+            if (block.type === 'text' && block.text) lines.push(...new deps.Text(block.text, 0, 0).render(width));
+          }
+          return lines;
+        },
         invalidate() {},
       };
     }
+    if (!options.showImages || !options.expanded || options.isPartial) return undefined;
+    if (context.invalidate !== undefined) invalidators.add(context.invalidate);
+    const view = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
+    if (!view.visible) return undefined;
+    lastCellSize = view.cellSize;
     const valid = images.slice(0, 4);
     const active = budgetFor();
     if (active === undefined) return undefined;
@@ -294,7 +305,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     }
     for (const [index, entry] of state.entries) {
       if (index >= images.length) {
-        if (entry.view !== undefined) pendingCleanup.push(...entry.view.delete());
+        if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
         if (entry.key !== undefined) active.release(entry.key);
         state.entries.delete(index);
       }
@@ -316,11 +327,22 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     return {
       render(width: number) {
         const lines: string[] = [];
-        if (pendingCleanup.length > 0) lines.push(...pendingCleanup.splice(0));
+        if ((state.cleanup?.length ?? 0) > 0) {
+          lines.push(...state.cleanup!);
+          state.cleanup = [];
+        }
         let imageIndex = 0;
         const current = budgetFor();
-        const probe = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
-        if (probe.visible && probe.attachment !== undefined && probe.attachment !== attachment) {
+        const probe = terminal.peek?.();
+        if (probe?.cellSize !== undefined) lastCellSize = probe.cellSize;
+        if (probe?.visible === false) {
+          for (const block of result.content) {
+            if (block.type === 'text' && block.text) lines.push(...new deps.Text(block.text, 0, 0).render(width));
+            else if (block.type === 'image') lines.push('[image unavailable]');
+          }
+          return lines;
+        }
+        if (probe?.visible === true && probe.attachment !== undefined && probe.attachment !== attachment) {
           const previous = attachment;
           attachment = probe.attachment;
           scheduleAttachmentReset(probe.attachment, previous);
@@ -377,6 +399,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   host.prime = () => {
     const config = getConfig();
     if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return;
+    if (deps.terminalShowImages?.() === false) return;
     if (!process.env['TMUX']) return;
     terminal.check(() => {
       for (const invalidate of invalidators) invalidate();

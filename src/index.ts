@@ -35,7 +35,7 @@ function lazyDiffFactory(mode: 'edit' | 'hashline', config: () => ToolUiConfig):
 interface Settings {
   toolUi?: unknown;
   editDiff?: { nativeEdit?: unknown };
-  terminal?: { images?: TerminalImages };
+  terminal?: { images?: TerminalImages; showImages?: boolean };
 }
 
 function agentDir(): string {
@@ -45,7 +45,8 @@ function agentDir(): string {
 export default async function (pi: ExtensionAPI) {
   let config: ToolUiConfig = cloneDefaultConfig();
   let terminalImages: TerminalImages;
-  const imageHost = createImageHost(() => config, { Text, terminalImages: () => terminalImages });
+  let terminalShowImages: boolean | undefined;
+  const imageHost = createImageHost(() => config, { Text, terminalImages: () => terminalImages, terminalShowImages: () => terminalShowImages });
   let announced = false;
   const animation = new BashAnimation();
   pi.on('tool_execution_start', (event, ctx) => {
@@ -62,7 +63,7 @@ export default async function (pi: ExtensionAPI) {
     imageHost.reset();
     const settings = pi.getSettings() as Settings;
     terminalImages = settings.terminal?.images;
-    imageHost.prime();
+    terminalShowImages = settings.terminal?.showImages;
     if (existsSync(join(agentDir(), 'extensions/hashline-diff'))) {
       config = cloneDefaultConfig();
       if (!announced) {
@@ -77,6 +78,7 @@ export default async function (pi: ExtensionAPI) {
       envHashline: process.env.PI_HASHLINE_DIFF,
     });
     config = result.config;
+    imageHost.prime();
     if (!announced && result.diagnostics.length > 0) {
       announced = true;
       for (const item of result.diagnostics) ctx.ui.notify(`toolUi: ${item}`, 'warning');
