@@ -1,0 +1,13 @@
+{
+  "tarball": "jackice-pi-tool-ui-1.2.10.tgz",
+  "sha256": "079a06fc108fc4956a98f82522a674a9b70dee917f1e8983295471c7bae81931",
+  "files": 48,
+  "has_dist_index": true,
+  "has_types": true,
+  "installed_version": "1.2.10",
+  "dependency_pi_ui": "^0.11.1",
+  "extension": [
+    "./dist/index.js"
+  ],
+  "import": "function"
+}

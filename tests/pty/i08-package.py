@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""I08: pack pi-tool-ui, install tarball, verify extension/types import."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def run(command, cwd, env=None):
+    return subprocess.run(command, cwd=cwd, env=env, capture_output=True, text=True)
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix='pi-i08-') as directory:
+        work = Path(directory); app = work/'app'; app.mkdir()
+        pack = run(['npm', 'pack', '--pack-destination', str(work)], ROOT)
+        assert pack.returncode == 0, pack.stderr
+        tarball = next(work.glob('*.tgz'))
+        digest = hashlib.sha256(tarball.read_bytes()).hexdigest()
+        listing = subprocess.run(['tar', '-tzf', str(tarball)], capture_output=True, text=True, check=True).stdout.splitlines()
+        assert any(name.endswith('dist/index.js') for name in listing)
+        assert any(name.endswith('dist/index.d.ts') for name in listing)
+        assert any(name.endswith('package.json') for name in listing)
+        (app/'package.json').write_text('{"type":"module"}')
+        install = run(['npm', 'install', '--ignore-scripts', '--no-save', '--package-lock=false', str(tarball)], app)
+        assert install.returncode == 0, install.stderr
+        env = {**os.environ, 'NODE_PATH': str(ROOT/'node_modules')}
+        imported = run(['node', '--input-type=module', '-e', "import('@jackice/pi-tool-ui').then(m=>console.log(typeof m.default))"], app, env)
+        assert imported.returncode == 0 and imported.stdout.strip() == 'function', (imported.stdout, imported.stderr)
+        installed = json.loads((app/'node_modules/@jackice/pi-tool-ui/package.json').read_text())
+        assert installed['pi']['extensions'] == ['./dist/index.js']
+        assert (app/'node_modules/@jackice/pi-tool-ui/dist/index.d.ts').is_file()
+        report = {
+            'tarball': tarball.name,
+            'sha256': digest,
+            'files': len(listing),
+            'has_dist_index': True,
+            'has_types': True,
+            'installed_version': installed['version'],
+            'dependency_pi_ui': installed['dependencies']['@jackice/pi-ui'],
+            'extension': installed['pi']['extensions'],
+            'import': imported.stdout.strip(),
+        }
+        (ROOT/'docs/evidence/i08-package.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()
