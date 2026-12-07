@@ -1,0 +1,10 @@
+{
+  "pi_version": "1.8.0",
+  "tmux": "tmux 3.8",
+  "tmux_dcs": 0,
+  "bare_apc": 4,
+  "uploads": 1,
+  "placements": 1,
+  "placeholders": 800,
+  "marker": true
+}

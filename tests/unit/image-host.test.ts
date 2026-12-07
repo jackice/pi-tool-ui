@@ -97,14 +97,19 @@ describe('image host', () => {
     const fake = budget();
     let ready: (() => void) | undefined;
     let visible = false;
-    const terminal = { check: (onReady?: () => void) => { ready = onReady; return { visible }; }, invalidate: vi.fn() };
+    let peeked = false;
+    const terminal = { check: (onReady?: () => void) => { ready = onReady; return { visible }; }, peek: () => (peeked ? { visible } : undefined), invalidate: vi.fn() };
     const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
     const context = { state: {}, toolCallId: 't' };
     const result = { content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] };
-    expect(host(result, { showImages: true, expanded: true }, {} as Theme, context)).toBeUndefined();
+    const pending = host(result, { showImages: true, expanded: true }, {} as Theme, context)!;
+    expect(pending.render(80)).toEqual(['[preparing image]']);
     visible = true;
+    peeked = true;
     ready!();
-    expect(host(result, { showImages: true, expanded: true }, {} as Theme, context)).toBeDefined();
+    pending.render(80);
+    await Promise.resolve(); await Promise.resolve();
+    expect(pending.render(80)).toEqual(['IMG']);
   });
 
   it('does not probe when images are disabled', () => {
@@ -183,9 +188,10 @@ describe('image host', () => {
     const fake = budget();
     const host = createImageHost(() => config, {
       Text, loadBudget: () => fake,
-      terminal: { check: () => ({ visible: false }), invalidate: vi.fn() },
+      terminal: { check: () => ({ visible: false }), peek: () => ({ visible: false }), invalidate: vi.fn() },
     });
-    expect(host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' })).toBeUndefined();
+    const component = host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' });
+    expect(component?.render(80)).toEqual(['[image unavailable]']);
     expect(fake.prepare).not.toHaveBeenCalled();
   });
 

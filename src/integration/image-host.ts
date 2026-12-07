@@ -265,7 +265,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     });
   };
 
-  const host = ((result: HostResult, options: ImageHostOptions, _theme: Theme, context: HostContext): PairRenderable | undefined => {
+  const hostInternal = (result: HostResult, options: ImageHostOptions, _theme: Theme, context: HostContext): PairRenderable | undefined => {
     const config = getConfig();
     if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return undefined;
     const images = result.content.filter((block) => block.type === 'image' && block.data && block.mimeType);
@@ -292,38 +292,42 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     }
     if (!options.showImages || !options.expanded || options.isPartial) return undefined;
     if (context.invalidate !== undefined) invalidators.add(context.invalidate);
-    const view = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
-    if (!view.visible) return undefined;
-    lastCellSize = view.cellSize;
     const valid = images.slice(0, 4);
-    const active = budgetFor();
-    if (active === undefined) return undefined;
-    if (view.attachment !== undefined && view.attachment !== attachment) {
-      const previous = attachment;
-      attachment = view.attachment;
-      scheduleAttachmentReset(view.attachment, previous);
-    }
-    for (const [index, entry] of state.entries) {
-      if (index >= images.length) {
-        if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
-        if (entry.key !== undefined) active.release(entry.key);
-        state.entries.delete(index);
+    const prepareImages = (view: TerminalView): void => {
+      if (!view.visible) return;
+      const active = budgetFor();
+      if (active === undefined) return;
+      lastCellSize = view.cellSize;
+      if (view.attachment !== undefined && view.attachment !== attachment) {
+        const previous = attachment;
+        attachment = view.attachment;
+        scheduleAttachmentReset(view.attachment, previous);
       }
-    }
-    for (const [index, block] of valid.entries()) {
-      let entry = state.entries.get(index);
-      if (entry !== undefined && entry.data !== block.data) {
-        const deleted = entry.view?.delete() ?? [];
-        if (entry.key !== undefined) active.release(entry.key);
-        entry = { status: 'pending', data: block.data, key: entry.key, deleteLines: deleted };
-        state.entries.set(index, entry);
+      for (const [index, entry] of state.entries) {
+        if (index >= images.length) {
+          if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
+          if (entry.key !== undefined) active.release(entry.key);
+          state.entries.delete(index);
+        }
       }
-      if (entry === undefined) {
-        entry = { status: 'pending', data: block.data, key: `${context.toolCallId}:${index}` };
-        state.entries.set(index, entry);
+      for (const [index, block] of valid.entries()) {
+        let entry = state.entries.get(index);
+        if (entry !== undefined && entry.data !== block.data) {
+          const deleted = entry.view?.delete() ?? [];
+          if (entry.key !== undefined) active.release(entry.key);
+          entry = { status: 'pending', data: block.data, key: entry.key, deleteLines: deleted };
+          state.entries.set(index, entry);
+        }
+        if (entry === undefined) {
+          entry = { status: 'pending', data: block.data, key: `${context.toolCallId}:${index}` };
+          state.entries.set(index, entry);
+        }
+        startEntry(active, entry, block, index, config, context, lastCellSize);
       }
-      startEntry(active, entry, block, index, config, context, lastCellSize);
-    }
+    };
+    if (budgetFor() === undefined) return undefined;
+    const view = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
+    if (view.visible) prepareImages(view);
     return {
       render(width: number) {
         const lines: string[] = [];
@@ -331,10 +335,9 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
           lines.push(...state.cleanup!);
           state.cleanup = [];
         }
-        let imageIndex = 0;
-        const current = budgetFor();
         const probe = terminal.peek?.();
-        if (probe?.cellSize !== undefined) lastCellSize = probe.cellSize;
+        const current = budgetFor();
+        if (probe?.visible === true) prepareImages(probe);
         if (probe?.visible === false) {
           for (const block of result.content) {
             if (block.type === 'text' && block.text) lines.push(...new deps.Text(block.text, 0, 0).render(width));
@@ -342,11 +345,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
           }
           return lines;
         }
-        if (probe?.visible === true && probe.attachment !== undefined && probe.attachment !== attachment) {
-          const previous = attachment;
-          attachment = probe.attachment;
-          scheduleAttachmentReset(probe.attachment, previous);
-        }
+        let imageIndex = 0;
         for (const block of result.content) {
           if (block.type === 'text' && block.text) {
             lines.push(...new deps.Text(block.text, 0, 0).render(width));
@@ -374,9 +373,11 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
                 }
               }
               if (entry.status === 'ready' && entry.view) lines.push(...entry.view.render(width));
+            } else if (entry?.status === 'failed') {
+              lines.push('[image unavailable]');
+            } else {
+              lines.push('[preparing image]');
             }
-            else if (entry?.status === 'failed') lines.push(`[image unavailable]`);
-            else lines.push(`[preparing image]`);
           }
         }
         return lines;
@@ -385,7 +386,8 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         for (const entry of state.entries.values()) entry.view?.invalidate();
       },
     };
-  }) as ImageHost;
+  };
+  const host = ((result: HostResult, options: ImageHostOptions, theme: Theme, context: HostContext): PairRenderable | undefined => hostInternal(result, options, theme, context)) as ImageHost;
   host.reset = () => {
     if (budget !== undefined) resetEntries(budget, false, false);
     budget?.reset();
