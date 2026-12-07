@@ -47,6 +47,7 @@ interface HostEntry {
   deleteLines?: readonly string[];
   started?: boolean;
   generation?: number;
+  cellSize?: { widthPx: number; heightPx: number };
 }
 
 interface HostState {
@@ -89,6 +90,7 @@ function command(exe: string, args: string[]): Promise<string> {
 export function createDefaultTerminalProbe(): TerminalProbe {
   let cached: { at: number; value: TerminalView } | undefined;
   let pending: Promise<TerminalView> | undefined;
+  let probeGeneration = 0;
   const listeners = new Set<() => void>();
   const forceVisible = (): TerminalView | undefined => {
     if (process.env['PI_TMUX_IMAGE_FORCE_VISIBLE'] !== '1') return undefined;
@@ -120,9 +122,12 @@ export function createDefaultTerminalProbe(): TerminalProbe {
     return { visible: true, attachment: attachment || pane, ...(cellSize ? { cellSize } : {}) };
   };
   const start = (): Promise<TerminalView> => {
-    pending ??= evaluate()
+    if (pending !== undefined) return pending;
+    const generation = ++probeGeneration;
+    pending = evaluate()
       .catch((): TerminalView => ({ visible: false }))
       .then((value) => {
+        if (generation !== probeGeneration) return value;
         cached = { at: Date.now(), value };
         pending = undefined;
         for (const listener of listeners) listener();
@@ -151,6 +156,7 @@ export function createDefaultTerminalProbe(): TerminalProbe {
       return start();
     },
     invalidate() {
+      probeGeneration += 1;
       cached = undefined;
       pending = undefined;
       listeners.clear();
@@ -213,10 +219,28 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   };
 
   let lastCellSize: { widthPx: number; heightPx: number } | undefined;
+  const pendingCleanup: string[] = [];
+  let attachmentResetQueued = false;
+  const scheduleAttachmentReset = (next: string, previous: string | undefined): void => {
+    if (previous === undefined || attachmentResetQueued) return;
+    attachmentResetQueued = true;
+    queueMicrotask(() => {
+      attachmentResetQueued = false;
+      if (attachment !== next || budget === undefined) return;
+      try {
+        budget.setAttachment?.(next);
+      } catch {
+        return;
+      }
+      resetEntries(budget, false, false);
+      for (const invalidate of invalidators) invalidate();
+    });
+  };
   const startEntry = (active: ImageBudgetLike, entry: HostEntry, block: { mimeType?: string; data?: string }, index: number, config: ToolUiConfig, context: HostContext, cellSize?: { widthPx: number; heightPx: number }): void => {
     if (entry.started) return;
     entry.started = true;
     entry.generation = (entry.generation ?? 0) + 1;
+    entry.cellSize = cellSize;
     const generation = entry.generation;
     entry.key ??= `${context.toolCallId}:${index}`;
     const key = entry.key;
@@ -250,23 +274,27 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     states.add(state);
     if (images.length === 0) {
       for (const [index, entry] of state.entries) {
-        if (entry.view !== undefined) entry.view.delete();
+        if (entry.view !== undefined) pendingCleanup.push(...entry.view.delete());
         if (entry.key !== undefined) budget?.release(entry.key);
         state.entries.delete(index);
       }
-      return undefined;
+      if (pendingCleanup.length === 0) return undefined;
+      return {
+        render() { return pendingCleanup.splice(0); },
+        invalidate() {},
+      };
     }
     const valid = images.slice(0, 4);
     const active = budgetFor();
     if (active === undefined) return undefined;
     if (view.attachment !== undefined && view.attachment !== attachment) {
-      // 同一 session 的多 client 已被 probe fail-closed；此处只记录 attachment，
-      // 避免在同步 render 路径触发 budget 全量隔离导致重入。
+      const previous = attachment;
       attachment = view.attachment;
+      scheduleAttachmentReset(view.attachment, previous);
     }
     for (const [index, entry] of state.entries) {
       if (index >= images.length) {
-        if (entry.view !== undefined) entry.view.delete();
+        if (entry.view !== undefined) pendingCleanup.push(...entry.view.delete());
         if (entry.key !== undefined) active.release(entry.key);
         state.entries.delete(index);
       }
@@ -288,8 +316,15 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     return {
       render(width: number) {
         const lines: string[] = [];
+        if (pendingCleanup.length > 0) lines.push(...pendingCleanup.splice(0));
         let imageIndex = 0;
         const current = budgetFor();
+        const probe = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
+        if (probe.visible && probe.attachment !== undefined && probe.attachment !== attachment) {
+          const previous = attachment;
+          attachment = probe.attachment;
+          scheduleAttachmentReset(probe.attachment, previous);
+        }
         for (const block of result.content) {
           if (block.type === 'text' && block.text) {
             lines.push(...new deps.Text(block.text, 0, 0).render(width));
@@ -307,7 +342,17 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
             if (entry?.status === 'pending' && !entry.started && current !== undefined) {
               startEntry(current, entry, block, index, getConfig(), context, lastCellSize);
             }
-            if (entry?.status === 'ready' && entry.view) lines.push(...entry.view.render(width));
+            if (entry?.status === 'ready' && entry.view) {
+              if (lastCellSize !== undefined && JSON.stringify(entry.cellSize) !== JSON.stringify(lastCellSize) && entry.key !== undefined && current !== undefined) {
+                try {
+                  entry.view = current.view(entry.key, { maxWidthCells: getConfig().images.maxWidthCells, maxHeightCells: getConfig().images.maxHeightCells, cellSize: lastCellSize });
+                  entry.cellSize = lastCellSize;
+                } catch {
+                  entry.status = 'failed';
+                }
+              }
+              if (entry.status === 'ready' && entry.view) lines.push(...entry.view.render(width));
+            }
             else if (entry?.status === 'failed') lines.push(`[image unavailable]`);
             else lines.push(`[preparing image]`);
           }
@@ -320,6 +365,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     };
   }) as ImageHost;
   host.reset = () => {
+    if (budget !== undefined) resetEntries(budget, false, false);
     budget?.reset();
     budget = undefined;
     failedLoad = false;
@@ -329,6 +375,8 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     terminal.invalidate();
   };
   host.prime = () => {
+    const config = getConfig();
+    if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return;
     if (!process.env['TMUX']) return;
     terminal.check(() => {
       for (const invalidate of invalidators) invalidate();

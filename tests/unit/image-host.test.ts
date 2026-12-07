@@ -107,6 +107,41 @@ describe('image host', () => {
     expect(host(result, { showImages: true, expanded: true }, {} as Theme, context)).toBeDefined();
   });
 
+  it('does not probe when images are disabled', () => {
+    const disabled = { ...config, images: { ...config.images, enabled: false } } as ToolUiConfig;
+    const fake = budget();
+    const terminal = { check: vi.fn(() => ({ visible: true })), invalidate: vi.fn() };
+    const host = createImageHost(() => disabled, { Text, loadBudget: () => fake, terminal });
+    host.prime();
+    expect(terminal.check).not.toHaveBeenCalled();
+  });
+
+  it('rebuilds the view when measured cell size changes', async () => {
+    const fake = budget();
+    let size = { widthPx: 17, heightPx: 44 };
+    const terminal = { check: () => ({ visible: true, cellSize: size }), invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
+    const context = { state: {}, toolCallId: 't' };
+    const result = { content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] };
+    const first = host(result, { showImages: true, expanded: true }, {} as Theme, context)!;
+    await Promise.resolve(); await Promise.resolve();
+    first.render(80);
+    size = { widthPx: 18, heightPx: 45 };
+    host(result, { showImages: true, expanded: true }, {} as Theme, context)!.render(80);
+    expect(fake.view).toHaveBeenCalledTimes(2);
+  });
+
+  it('emits delete bytes when an image result becomes text-only', async () => {
+    const fake = budget();
+    fake.viewDelete.mockReturnValue(['DEL']);
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake });
+    const context = { state: {}, toolCallId: 't' };
+    host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context)!.render(80);
+    await Promise.resolve(); await Promise.resolve();
+    const cleanup = host({ content: [{ type: 'text', text: 'plain' }] }, { showImages: true, expanded: true }, {} as Theme, context);
+    expect(cleanup?.render(80)).toEqual(['DEL']);
+  });
+
   it('defers to terminal.images settings', () => {
     const fake = budget();
     for (const setting of ['kitty', 'iterm2', false] as const) {
@@ -157,8 +192,11 @@ describe('image host', () => {
     await Promise.resolve(); await Promise.resolve();
     current = 'client-b';
     host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context);
-    expect(fake.setAttachment).not.toHaveBeenCalled();
-    expect(fake.prepare).toHaveBeenCalledTimes(1);
+    await Promise.resolve();
+    expect(fake.setAttachment).toHaveBeenLastCalledWith('client-b');
+    expect(fake.release).toHaveBeenCalled();
+    host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context);
+    expect(fake.prepare).toHaveBeenCalledTimes(2);
   });
 
   it('manual refresh deletes old views and re-prepares', async () => {

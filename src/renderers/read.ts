@@ -122,9 +122,9 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
         }
         delete context.state[cacheKey];
       };
+      const custom = deps.images?.(result, { showImages: context.showImages, expanded: options.expanded, isPartial: options.isPartial, invalidate: context.invalidate }, theme, context);
+      if (custom !== undefined) return custom;
       if (result.content.some((block) => block.type === 'image')) {
-        const custom = deps.images?.(result, { showImages: context.showImages, expanded: options.expanded, isPartial: options.isPartial, invalidate: context.invalidate }, theme, context);
-        if (custom !== undefined) return custom;
         if (compact) {
           clearResultPair();
           return recover();
