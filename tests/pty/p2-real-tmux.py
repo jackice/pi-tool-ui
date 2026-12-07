@@ -41,7 +41,7 @@ def main():
         tmux('new-session', '-d', '-s', 'main', 'bash', '--noprofile', '--norc')
         time.sleep(0.5)
         master, slave = pty.openpty()
-        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', 76, 100, 0, 0))
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', 76, 100, 100 * 17, 76 * 44))
         client = subprocess.Popen(['tmux', '-L', SOCKET, 'attach-session', '-t', 'main'], stdin=slave, stdout=slave,
                                   stderr=slave, env={**os.environ, 'TERM': 'xterm-256color'})
         os.close(slave)
@@ -90,6 +90,7 @@ def main():
                 'placements': text.count(b'\x1b_Ga=p'),
                 'placeholders': text.count(PLACEHOLDER),
                 'marker': b'A07_PI_DONE' in text,
+                'client_cell': tmux('display-message', '-p', '#{client_cell_width}x#{client_cell_height}').stdout.strip(),
             }
             assert report['bare_apc'] > 0, report
             assert report['uploads'] > 0, report

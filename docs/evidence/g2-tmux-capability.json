@@ -1,24 +1,37 @@
 {
+  "client_cell": "17x44",
   "pi_version": "1.8.0",
   "tmux": "tmux 3.8",
   "clients": [
-    "/dev/ttys124 attached,focused,UTF-8 main",
-    "/dev/ttys127 attached,focused,UTF-8 second"
+    "/dev/ttys130 attached,focused,UTF-8 main",
+    "/dev/ttys132 attached,focused,UTF-8 second"
   ],
   "on_visible_main": {
     "visible": true,
-    "attachment": "/dev/ttys124"
+    "attachment": "/dev/ttys130",
+    "cellSize": {
+      "widthPx": 17,
+      "heightPx": 44
+    }
   },
   "on_visible_second": {
     "visible": true,
-    "attachment": "/dev/ttys127"
+    "attachment": "/dev/ttys132",
+    "cellSize": {
+      "widthPx": 17,
+      "heightPx": 44
+    }
   },
   "hidden_window": {
     "visible": false
   },
   "visible_inactive_pane": {
     "visible": true,
-    "attachment": "/dev/ttys124"
+    "attachment": "/dev/ttys130",
+    "cellSize": {
+      "widthPx": 17,
+      "heightPx": 44
+    }
   },
   "hidden_pane_zoomed": {
     "visible": false

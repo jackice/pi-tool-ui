@@ -62,7 +62,7 @@ def main():
         try:
             for session in ('main', 'second'):
                 master, slave = pty.openpty()
-                fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 120, 0, 0))
+                fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 120, 120 * 17, 40 * 44))
                 process = subprocess.Popen(['tmux', '-L', SOCKET, 'attach-session', '-t', session], stdin=slave, stdout=slave,
                                            stderr=slave, env={**os.environ, 'TERM': 'xterm-256color'})
                 os.close(slave)
@@ -92,7 +92,7 @@ def main():
 
             client_list = tmux('list-clients', '-F', '#{client_tty} #{client_flags} #{client_session}').stdout.strip().splitlines()
             second_master, second_slave = pty.openpty()
-            fcntl.ioctl(second_slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 120, 0, 0))
+            fcntl.ioctl(second_slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 120, 120 * 17, 40 * 44))
             second_main = subprocess.Popen(['tmux', '-L', SOCKET, 'attach-session', '-t', 'main'], stdin=second_slave, stdout=second_slave,
                                            stderr=second_slave, env={**os.environ, 'TERM': 'xterm-256color'})
             os.close(second_slave)
@@ -101,7 +101,9 @@ def main():
             time.sleep(0.7)
             same_session = run_probe('same-session-multi-client', main_pane)
             unknown_outer = run_probe('unknown-outer-terminal', main_pane, 'unknown')
+            client_cell = tmux('display-message', '-p', '#{client_cell_width}x#{client_cell_height}').stdout.strip()
             report = {
+                'client_cell': client_cell,
                 'pi_version': subprocess.run(['pi', '--version'], capture_output=True, text=True, check=True).stdout.strip(),
                 'tmux': tmux('-V').stdout.strip(),
                 'clients': client_list,
@@ -114,6 +116,7 @@ def main():
                 'unknown_outer_terminal': unknown_outer,
                 'off_visible_main': off,
             }
+            assert client_cell == '17x44', report
             assert visible['visible'] is True and visible.get('attachment'), report
             assert visible_second['visible'] is True and visible_second.get('attachment'), report
             assert visible['attachment'] != visible_second['attachment'], report

@@ -5,6 +5,7 @@
   "bare_apc": 4,
   "uploads": 1,
   "placements": 1,
-  "placeholders": 800,
-  "marker": true
+  "placeholders": 1040,
+  "marker": true,
+  "client_cell": "17x44"
 }
