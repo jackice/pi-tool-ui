@@ -84,9 +84,18 @@ def main():
         cases.append(run_case(pi, work, 'images-off', off))
         hidden = json.loads(json.dumps(base)); hidden['terminal']['showImages'] = False
         cases.append(run_case(pi, work, 'show-images-off', hidden))
+        settings_off = json.loads(json.dumps(base)); settings_off['terminal']['images'] = False
+        cases.append(run_case(pi, work, 'settings-images-off', settings_off))
+        settings_kitty = json.loads(json.dumps(base)); settings_kitty['terminal']['images'] = 'kitty'
+        cases.append(run_case(pi, work, 'settings-kitty', settings_kitty))
+        settings_iterm2 = json.loads(json.dumps(base)); settings_iterm2['terminal']['images'] = 'iterm2'
+        cases.append(run_case(pi, work, 'settings-iterm2', settings_iterm2))
+        cases.append(run_case(pi, work, 'no-tmux', base, {'TMUX': ''}))
         cases.append(run_case(pi, work, 'native-kitty', base, {'PI_IMAGE_PROTOCOL': 'kitty'}))
         cases.append(run_case(pi, work, 'native-none', base, {'PI_IMAGE_PROTOCOL': 'none'}))
-    expectations = {'on': True, 'images-off': False, 'show-images-off': False, 'native-kitty': False, 'native-none': False}
+    expectations = {'on': True, 'images-off': False, 'show-images-off': False, 'settings-images-off': False,
+                    'settings-kitty': False, 'settings-iterm2': False, 'no-tmux': False,
+                    'native-kitty': False, 'native-none': False}
     for case in cases:
         assert case['done'], case
         assert (case['placeholders'] > 0) is expectations[case['name']], case

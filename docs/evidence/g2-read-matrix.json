@@ -20,6 +20,30 @@
       "done": true
     },
     {
+      "name": "settings-images-off",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    },
+    {
+      "name": "settings-kitty",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    },
+    {
+      "name": "settings-iterm2",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    },
+    {
+      "name": "no-tmux",
+      "dcs": 0,
+      "placeholders": 0,
+      "done": true
+    },
+    {
       "name": "native-kitty",
       "dcs": 0,
       "placeholders": 0,

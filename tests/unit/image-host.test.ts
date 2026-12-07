@@ -1,7 +1,16 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Theme } from '@earendil-works/pi-coding-agent';
 import { createImageHost } from '../../src/integration/image-host.js';
 import type { ToolUiConfig } from '../../src/config.js';
+
+beforeEach(() => {
+  process.env['TMUX'] = '/tmp/test,1,0';
+  process.env['PI_TMUX_IMAGE_FORCE_VISIBLE'] = '1';
+});
+afterAll(() => {
+  delete process.env['TMUX'];
+  delete process.env['PI_TMUX_IMAGE_FORCE_VISIBLE'];
+});
 
 const config = {
   enabled: true,
@@ -84,6 +93,40 @@ describe('image host', () => {
     expect(second.prepare).toHaveBeenCalledTimes(1);
   });
 
+  it('re-renders after an asynchronous terminal probe becomes ready', async () => {
+    const fake = budget();
+    let ready: (() => void) | undefined;
+    let visible = false;
+    const terminal = { check: (onReady?: () => void) => { ready = onReady; return { visible }; }, invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
+    const context = { state: {}, toolCallId: 't' };
+    const result = { content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] };
+    expect(host(result, { showImages: true, expanded: true }, {} as Theme, context)).toBeUndefined();
+    visible = true;
+    ready!();
+    expect(host(result, { showImages: true, expanded: true }, {} as Theme, context)).toBeDefined();
+  });
+
+  it('defers to terminal.images settings', () => {
+    const fake = budget();
+    for (const setting of ['kitty', 'iterm2', false] as const) {
+      const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminalImages: () => setting });
+      expect(host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' })).toBeUndefined();
+    }
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminalImages: () => 'auto' });
+    expect(host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' })).toBeDefined();
+  });
+
+  it('passes measured cell size to the budget view', async () => {
+    const fake = budget();
+    const terminal = { check: () => ({ visible: true, cellSize: { widthPx: 17, heightPx: 44 } }), invalidate: vi.fn() };
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake, terminal });
+    const context = { state: {}, toolCallId: 't' };
+    host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context);
+    await Promise.resolve(); await Promise.resolve();
+    expect(fake.view).toHaveBeenCalledWith('t:0', expect.objectContaining({ cellSize: { widthPx: 17, heightPx: 44 } }));
+  });
+
   it('defers to Pi native image protocols', () => {
     process.env['PI_IMAGE_PROTOCOL'] = 'kitty';
     try {
@@ -104,7 +147,7 @@ describe('image host', () => {
     expect(fake.prepare).not.toHaveBeenCalled();
   });
 
-  it('switches attachment and re-prepares views', async () => {
+  it('records attachment changes without budget re-entry', async () => {
     const fake = budget();
     let current = 'client-a';
     const terminal = { check: () => ({ visible: true, attachment: current }), invalidate: vi.fn() };
@@ -112,12 +155,10 @@ describe('image host', () => {
     const context = { state: {}, toolCallId: 't' };
     host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context);
     await Promise.resolve(); await Promise.resolve();
-    expect(fake.setAttachment).toHaveBeenLastCalledWith('client-a');
     current = 'client-b';
     host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, context);
-    expect(fake.setAttachment).toHaveBeenLastCalledWith('client-b');
-    expect(fake.release).toHaveBeenCalled();
-    expect(fake.prepare).toHaveBeenCalledTimes(2);
+    expect(fake.setAttachment).not.toHaveBeenCalled();
+    expect(fake.prepare).toHaveBeenCalledTimes(1);
   });
 
   it('manual refresh deletes old views and re-prepares', async () => {

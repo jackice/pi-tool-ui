@@ -48,7 +48,7 @@ def main():
         script = work / 'probe.mjs'
         script.write_text(
             "import { createDefaultTerminalProbe } from " + json.dumps(str(ROOT / 'dist/integration/image-host.js')) + ";\n"
-            "console.log(JSON.stringify(createDefaultTerminalProbe().check()));\n"
+            "const probe = createDefaultTerminalProbe(); const value = await probe.checkAsync(); console.log(JSON.stringify(value));\n"
         )
         tmux('new-session', '-d', '-s', 'main', 'bash', '--noprofile', '--norc')
         tmux('new-session', '-d', '-s', 'second', 'bash', '--noprofile', '--norc')
@@ -70,21 +70,37 @@ def main():
                 clients.append((master, process))
                 time.sleep(0.7)
 
-            def run_probe(name, target):
+            def run_probe(name, target, outer='ghostty'):
                 out = work / f'{name}.json'
-                tmux('send-keys', '-t', target, f'node {script} > {out}', 'Enter')
+                tmux('send-keys', '-t', target, f'TERM_PROGRAM={outer} node {script} > {out}', 'Enter')
                 return wait_file(out)
 
             tmux('set-option', '-g', 'allow-passthrough', 'on')
             visible = run_probe('on-visible-main', main_pane)
             visible_second = run_probe('on-visible-second', second_pane)
             hidden_window_probe = run_probe('hidden-window', hidden_window) if hidden_window else None
-            hidden_pane_probe = run_probe('hidden-pane', hidden_pane) if hidden_pane else None
+            visible_inactive_pane = run_probe('visible-inactive-pane', hidden_pane) if hidden_pane else None
+            if hidden_pane:
+                tmux('resize-pane', '-Z', '-t', main_pane)
+                hidden_pane_probe = run_probe('hidden-pane-zoomed', hidden_pane)
+                tmux('resize-pane', '-Z', '-t', main_pane)
+            else:
+                hidden_pane_probe = None
 
             tmux('set-option', '-g', 'allow-passthrough', 'off')
             off = run_probe('off-visible-main', main_pane)
 
             client_list = tmux('list-clients', '-F', '#{client_tty} #{client_flags} #{client_session}').stdout.strip().splitlines()
+            second_master, second_slave = pty.openpty()
+            fcntl.ioctl(second_slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 120, 0, 0))
+            second_main = subprocess.Popen(['tmux', '-L', SOCKET, 'attach-session', '-t', 'main'], stdin=second_slave, stdout=second_slave,
+                                           stderr=second_slave, env={**os.environ, 'TERM': 'xterm-256color'})
+            os.close(second_slave)
+            threading.Thread(target=drain_client, args=(second_master,), daemon=True).start()
+            clients.append((second_master, second_main))
+            time.sleep(0.7)
+            same_session = run_probe('same-session-multi-client', main_pane)
+            unknown_outer = run_probe('unknown-outer-terminal', main_pane, 'unknown')
             report = {
                 'pi_version': subprocess.run(['pi', '--version'], capture_output=True, text=True, check=True).stdout.strip(),
                 'tmux': tmux('-V').stdout.strip(),
@@ -92,7 +108,10 @@ def main():
                 'on_visible_main': visible,
                 'on_visible_second': visible_second,
                 'hidden_window': hidden_window_probe,
-                'hidden_pane': hidden_pane_probe,
+                'visible_inactive_pane': visible_inactive_pane,
+                'hidden_pane_zoomed': hidden_pane_probe,
+                'same_session_multi_client': same_session,
+                'unknown_outer_terminal': unknown_outer,
                 'off_visible_main': off,
             }
             assert visible['visible'] is True and visible.get('attachment'), report
@@ -100,8 +119,12 @@ def main():
             assert visible['attachment'] != visible_second['attachment'], report
             if hidden_window_probe is not None:
                 assert hidden_window_probe['visible'] is False, report
+            if visible_inactive_pane is not None:
+                assert visible_inactive_pane['visible'] is True, report
             if hidden_pane_probe is not None:
                 assert hidden_pane_probe['visible'] is False, report
+            assert same_session['visible'] is False, report
+            assert unknown_outer['visible'] is False, report
             assert off['visible'] is False, report
             out = ROOT / 'docs/evidence/g2-tmux-capability.json'
             out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')

@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import type { Theme } from '@earendil-works/pi-coding-agent';
 import type { ToolUiConfig } from '../config.js';
 import { loadPiUi } from './pi-ui-lazy.js';
@@ -13,7 +13,7 @@ export interface ImageViewLike {
 
 export interface ImageBudgetLike {
   prepare(key: string, input: { mimeType: string; data: string }): Promise<void>;
-  view(key: string, options: { maxWidthCells: number; maxHeightCells: number }): ImageViewLike;
+  view(key: string, options: { maxWidthCells: number; maxHeightCells: number; cellSize?: { widthPx: number; heightPx: number } }): ImageViewLike;
   release(key: string): void;
   reset(): void;
   dispose(): void;
@@ -23,10 +23,12 @@ export interface ImageBudgetLike {
 export interface TerminalView {
   visible: boolean;
   attachment?: string;
+  cellSize?: { widthPx: number; heightPx: number };
 }
 
 export interface TerminalProbe {
-  check(): TerminalView;
+  check(onReady?: () => void): TerminalView;
+  checkAsync?(): Promise<TerminalView>;
   invalidate(): void;
 }
 
@@ -44,15 +46,24 @@ interface HostEntry {
   key?: string;
   deleteLines?: readonly string[];
   started?: boolean;
+  generation?: number;
 }
 
 interface HostState {
   entries: Map<number, HostEntry>;
 }
 
-function nativeImageProtocol(): boolean {
-  const protocol = process.env['PI_IMAGE_PROTOCOL']?.toLowerCase();
-  return protocol === 'kitty' || protocol === 'iterm2' || protocol === 'none' || protocol === '0';
+export type TerminalImages = 'kitty' | 'iterm2' | 'auto' | false | undefined;
+
+function nativeImageProtocol(setting: TerminalImages): boolean {
+  const env = process.env['PI_IMAGE_PROTOCOL']?.toLowerCase();
+  if (env !== undefined) return env === 'kitty' || env === 'iterm2' || env === 'none' || env === '0';
+  return setting === 'kitty' || setting === 'iterm2' || setting === false;
+}
+
+function supportedOuterTerminal(): boolean {
+  const program = (process.env['TERM_PROGRAM'] ?? '').toLowerCase();
+  return /ghostty|kitty|wezterm|iterm/.test(program);
 }
 
 interface TextLike {
@@ -63,50 +74,87 @@ export interface ImageContentDeps {
   Text: TextLike;
   loadBudget?: () => ImageBudgetLike | undefined;
   terminal?: TerminalProbe;
+  terminalImages?: () => TerminalImages;
 }
 
-function command(exe: string, args: string[]): string {
-  return execFileSync(exe, args, { encoding: 'utf8', timeout: 2000 }).trim();
+function command(exe: string, args: string[]): Promise<string> {
+  return new Promise((resolve, reject) => {
+    execFile(exe, args, { encoding: 'utf8', timeout: 2000 }, (error, stdout) => {
+      if (error) reject(error);
+      else resolve(stdout.trim());
+    });
+  });
 }
 
 export function createDefaultTerminalProbe(): TerminalProbe {
   let cached: { at: number; value: TerminalView } | undefined;
+  let pending: Promise<TerminalView> | undefined;
+  const listeners = new Set<() => void>();
+  const forceVisible = (): TerminalView | undefined => {
+    if (process.env['PI_TMUX_IMAGE_FORCE_VISIBLE'] !== '1') return undefined;
+    const pane = process.env['TMUX_PANE'];
+    return { visible: true, ...(pane ? { attachment: pane } : {}) };
+  };
+  const evaluate = async (): Promise<TerminalView> => {
+    if (!process.env['TMUX']) return { visible: false };
+    const forced = forceVisible();
+    if (forced !== undefined) return forced;
+    if (!supportedOuterTerminal()) return { visible: false };
+    const passthrough = (await command('tmux', ['show-options', '-gv', 'allow-passthrough'])).toLowerCase();
+    if (passthrough === 'off' || passthrough === '0') return { visible: false };
+    const pane = process.env['TMUX_PANE'] ?? '';
+    const [active = '0', paneActive = '0', attached = '0', zoomed = '0', sessionName = '', cellWidth = '0', cellHeight = '0'] = (await command('tmux', ['display-message', '-p', '-t', pane, '#{window_active}\t#{pane_active}\t#{session_attached}\t#{window_zoomed_flag}\t#{session_name}\t#{client_cell_width}\t#{client_cell_height}'])).split('\t');
+    if (active !== '1' || attached !== '1' || (zoomed === '1' && paneActive !== '1')) return { visible: false };
+    let attachment = pane;
+    try {
+      const clients = (await command('tmux', ['list-clients', '-F', '#{client_tty}\t#{client_flags}\t#{client_session}'])).split('\n');
+      const scoped = clients.filter((line) => sessionName === '' || line.split('\t')[2] === sessionName);
+      const focused = scoped.find((line) => line.includes('focused')) ?? scoped[0];
+      if (focused !== undefined) attachment = focused.split('\t')[0] ?? pane;
+    } catch {
+      // 没有可用 client 时使用 pane 作为稳定 attachment。
+    }
+    const widthPx = Number(cellWidth);
+    const heightPx = Number(cellHeight);
+    const cellSize = widthPx > 0 && heightPx > 0 ? { widthPx, heightPx } : undefined;
+    return { visible: true, attachment: attachment || pane, ...(cellSize ? { cellSize } : {}) };
+  };
+  const start = (): Promise<TerminalView> => {
+    pending ??= evaluate()
+      .catch((): TerminalView => ({ visible: false }))
+      .then((value) => {
+        cached = { at: Date.now(), value };
+        pending = undefined;
+        for (const listener of listeners) listener();
+        listeners.clear();
+        return value;
+      });
+    return pending;
+  };
   return {
-    check() {
-      if (!process.env['TMUX']) return { visible: true };
+    check(onReady) {
+      if (!process.env['TMUX']) return { visible: false };
+      const forced = forceVisible();
+      if (forced !== undefined) return forced;
+      if (!supportedOuterTerminal()) return { visible: false };
       if (cached !== undefined && Date.now() - cached.at < 500) return cached.value;
-      let value: TerminalView;
-      try {
-        if (process.env['PI_TMUX_IMAGE_FORCE_VISIBLE'] === '1') {
-          value = { visible: true, attachment: process.env['TMUX_PANE'] ?? 'tmux' };
-        } else {
-          const passthrough = command('tmux', ['show-options', '-gv', 'allow-passthrough']).toLowerCase();
-          if (passthrough === 'off' || passthrough === '0') value = { visible: false };
-          else {
-            const pane = process.env['TMUX_PANE'] ?? '';
-            const [active = '0', paneActive = '0', attached = '0', sessionName = ''] = command('tmux', ['display-message', '-p', '-t', pane, '#{window_active}\t#{pane_active}\t#{session_attached}\t#{session_name}']).split('\t');
-            if (active !== '1' || paneActive !== '1' || attached === '0') value = { visible: false };
-            else {
-              let attachment = pane;
-              try {
-                const clients = command('tmux', ['list-clients', '-F', '#{client_tty}\t#{client_flags}\t#{client_session}']).split('\n');
-                const scoped = clients.filter((line) => sessionName === '' || line.split('\t')[2] === sessionName);
-                const focused = scoped.find((line) => line.includes('focused')) ?? scoped[0];
-                if (focused !== undefined) attachment = focused.split('\t')[0] ?? pane;
-              } catch {
-                // 没有可用 client 时使用 pane 作为稳定 attachment。
-              }
-              value = { visible: true, attachment: attachment || pane };
-            }
-          }
-        }
-      } catch {
-        value = { visible: false };
-      }
-      cached = { at: Date.now(), value };
-      return value;
+      if (onReady !== undefined) listeners.add(onReady);
+      void start();
+      return { visible: false };
     },
-    invalidate() { cached = undefined; },
+    async checkAsync() {
+      if (!process.env['TMUX']) return { visible: false };
+      const forced = forceVisible();
+      if (forced !== undefined) return forced;
+      if (!supportedOuterTerminal()) return { visible: false };
+      if (cached !== undefined && Date.now() - cached.at < 500) return cached.value;
+      return start();
+    },
+    invalidate() {
+      cached = undefined;
+      pending = undefined;
+      listeners.clear();
+    },
   };
 }
 
@@ -125,6 +173,7 @@ export interface ImageHost {
   (result: HostResult, options: ImageHostOptions, theme: Theme, context: HostContext): PairRenderable | undefined;
   reset(): void;
   refresh(): void;
+  prime(): void;
   setAttachment(attachment: string): boolean;
 }
 
@@ -139,6 +188,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     if (budget !== undefined || failedLoad) return budget;
     try {
       budget = (deps.loadBudget ?? lazyBudget)();
+      if (budget === undefined) failedLoad = true;
     } catch {
       failedLoad = true;
     }
@@ -156,26 +206,32 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         entry.view = undefined;
         entry.status = 'pending';
         entry.started = false;
+        entry.generation = (entry.generation ?? 0) + 1;
       }
     }
     if (notify) for (const invalidate of invalidators) invalidate();
   };
 
-  const startEntry = (active: ImageBudgetLike, entry: HostEntry, block: { mimeType?: string; data?: string }, index: number, config: ToolUiConfig, context: HostContext): void => {
+  let lastCellSize: { widthPx: number; heightPx: number } | undefined;
+  const startEntry = (active: ImageBudgetLike, entry: HostEntry, block: { mimeType?: string; data?: string }, index: number, config: ToolUiConfig, context: HostContext, cellSize?: { widthPx: number; heightPx: number }): void => {
     if (entry.started) return;
     entry.started = true;
+    entry.generation = (entry.generation ?? 0) + 1;
+    const generation = entry.generation;
     entry.key ??= `${context.toolCallId}:${index}`;
     const key = entry.key;
     const done = entry;
     active.prepare(key, { mimeType: block.mimeType!, data: block.data! }).then(() => {
+      if (done.generation !== generation) return;
       try {
-        done.view = active.view(key, { maxWidthCells: config.images.maxWidthCells, maxHeightCells: config.images.maxHeightCells });
+        done.view = active.view(key, { maxWidthCells: config.images.maxWidthCells, maxHeightCells: config.images.maxHeightCells, ...(cellSize ? { cellSize } : {}) });
         done.status = 'ready';
       } catch {
         done.status = 'failed';
       }
       context.invalidate?.();
     }).catch(() => {
+      if (done.generation !== generation) return;
       done.status = 'failed';
       context.invalidate?.();
     });
@@ -183,29 +239,38 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
 
   const host = ((result: HostResult, options: ImageHostOptions, _theme: Theme, context: HostContext): PairRenderable | undefined => {
     const config = getConfig();
-    if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol()) return undefined;
+    if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return undefined;
     if (!options.showImages || !options.expanded || options.isPartial) return undefined;
-    const view = terminal.check();
+    if (context.invalidate !== undefined) invalidators.add(context.invalidate);
+    const view = terminal.check(() => { for (const invalidate of invalidators) invalidate(); });
     if (!view.visible) return undefined;
+    lastCellSize = view.cellSize;
     const images = result.content.filter((block) => block.type === 'image' && block.data && block.mimeType);
-    if (images.length === 0) return undefined;
+    const state = (context.state['pi-tool-ui-image-host'] ??= { entries: new Map() }) as HostState;
+    states.add(state);
+    if (images.length === 0) {
+      for (const [index, entry] of state.entries) {
+        if (entry.view !== undefined) entry.view.delete();
+        if (entry.key !== undefined) budget?.release(entry.key);
+        state.entries.delete(index);
+      }
+      return undefined;
+    }
     const valid = images.slice(0, 4);
     const active = budgetFor();
     if (active === undefined) return undefined;
     if (view.attachment !== undefined && view.attachment !== attachment) {
-      if (active.setAttachment !== undefined) {
-        try {
-          active.setAttachment(view.attachment);
-        } catch {
-          return undefined;
-        }
-      }
+      // 同一 session 的多 client 已被 probe fail-closed；此处只记录 attachment，
+      // 避免在同步 render 路径触发 budget 全量隔离导致重入。
       attachment = view.attachment;
-      resetEntries(active, false);
     }
-    const state = (context.state['pi-tool-ui-image-host'] ??= { entries: new Map() }) as HostState;
-    states.add(state);
-    if (context.invalidate !== undefined) invalidators.add(context.invalidate);
+    for (const [index, entry] of state.entries) {
+      if (index >= images.length) {
+        if (entry.view !== undefined) entry.view.delete();
+        if (entry.key !== undefined) active.release(entry.key);
+        state.entries.delete(index);
+      }
+    }
     for (const [index, block] of valid.entries()) {
       let entry = state.entries.get(index);
       if (entry !== undefined && entry.data !== block.data) {
@@ -218,7 +283,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         entry = { status: 'pending', data: block.data, key: `${context.toolCallId}:${index}` };
         state.entries.set(index, entry);
       }
-      startEntry(active, entry, block, index, config, context);
+      startEntry(active, entry, block, index, config, context, lastCellSize);
     }
     return {
       render(width: number) {
@@ -235,8 +300,12 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
               lines.push(...entry.deleteLines);
               entry.deleteLines = [];
             }
+            if (imageIndex > 4) {
+              lines.push('[image omitted: limit 4]');
+              continue;
+            }
             if (entry?.status === 'pending' && !entry.started && current !== undefined) {
-              startEntry(current, entry, block, index, getConfig(), context);
+              startEntry(current, entry, block, index, getConfig(), context, lastCellSize);
             }
             if (entry?.status === 'ready' && entry.view) lines.push(...entry.view.render(width));
             else if (entry?.status === 'failed') lines.push(`[image unavailable]`);
@@ -258,6 +327,12 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     states.clear();
     invalidators.clear();
     terminal.invalidate();
+  };
+  host.prime = () => {
+    if (!process.env['TMUX']) return;
+    terminal.check(() => {
+      for (const invalidate of invalidators) invalidate();
+    });
   };
   host.refresh = () => {
     terminal.invalidate();

@@ -129,7 +129,7 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           clearResultPair();
           return recover();
         }
-        return original.renderResult?.(result, options, theme, context);
+        return original.renderResult?.(result, options, theme, { ...context, lastComponent: undefined });
       }
       try {
         const read = getConfig().tools.read;

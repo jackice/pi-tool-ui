@@ -16,7 +16,17 @@
   "hidden_window": {
     "visible": false
   },
-  "hidden_pane": {
+  "visible_inactive_pane": {
+    "visible": true,
+    "attachment": "/dev/ttys124"
+  },
+  "hidden_pane_zoomed": {
+    "visible": false
+  },
+  "same_session_multi_client": {
+    "visible": false
+  },
+  "unknown_outer_terminal": {
     "visible": false
   },
   "off_visible_main": {

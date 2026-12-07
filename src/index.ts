@@ -11,7 +11,7 @@ import { createResolver, type RendererFactory, type RendererLike } from './integ
 import type { ShellPlan } from './integration/card-host.js';
 import { migrateSettingsFile, migrationReport } from './migration.js';
 import { BashAnimation } from './integration/bash-animation.js';
-import { createImageHost } from './integration/image-host.js';
+import { createImageHost, type TerminalImages } from './integration/image-host.js';
 
 const requireLocal = createRequire(import.meta.url);
 const uiDeps = { highlightCode, getLanguageFromPath, Text, Container };
@@ -35,6 +35,7 @@ function lazyDiffFactory(mode: 'edit' | 'hashline', config: () => ToolUiConfig):
 interface Settings {
   toolUi?: unknown;
   editDiff?: { nativeEdit?: unknown };
+  terminal?: { images?: TerminalImages };
 }
 
 function agentDir(): string {
@@ -43,7 +44,8 @@ function agentDir(): string {
 
 export default async function (pi: ExtensionAPI) {
   let config: ToolUiConfig = cloneDefaultConfig();
-  const imageHost = createImageHost(() => config, { Text });
+  let terminalImages: TerminalImages;
+  const imageHost = createImageHost(() => config, { Text, terminalImages: () => terminalImages });
   let announced = false;
   const animation = new BashAnimation();
   pi.on('tool_execution_start', (event, ctx) => {
@@ -53,11 +55,14 @@ export default async function (pi: ExtensionAPI) {
   pi.on('tool_execution_end', (event) => { animation.end(event.toolCallId); });
   pi.on('agent_settled', () => { animation.clear(); });
   pi.on('session_shutdown', () => { animation.clear(); imageHost.reset(); });
+  pi.on('session_tree', () => { imageHost.reset(); imageHost.prime(); });
 
   pi.on('session_start', (_, ctx) => {
     animation.clear();
     imageHost.reset();
     const settings = pi.getSettings() as Settings;
+    terminalImages = settings.terminal?.images;
+    imageHost.prime();
     if (existsSync(join(agentDir(), 'extensions/hashline-diff'))) {
       config = cloneDefaultConfig();
       if (!announced) {
