@@ -46,6 +46,7 @@ export default async function (pi: ExtensionAPI) {
   let config: ToolUiConfig = cloneDefaultConfig();
   let terminalImages: TerminalImages;
   let terminalShowImages: boolean | undefined;
+  let capturedTui: { terminal: { write(data: string): void } } | undefined;
   const imageHost = createImageHost(() => config, { Text, terminalImages: () => terminalImages, terminalShowImages: () => terminalShowImages });
   let announced = false;
   const animation = new BashAnimation();
@@ -55,10 +56,27 @@ export default async function (pi: ExtensionAPI) {
   });
   pi.on('tool_execution_end', (event) => { animation.end(event.toolCallId); });
   pi.on('agent_settled', () => { animation.clear(); });
-  pi.on('session_shutdown', () => { animation.clear(); imageHost.reset(); });
+  pi.on('session_shutdown', () => {
+    animation.clear();
+    imageHost.beginShutdown();
+    const cleanup = imageHost.cleanup();
+    if (capturedTui !== undefined && cleanup.length > 0) {
+      try { capturedTui.terminal.write(cleanup.join('')); } catch { /* ignore */ }
+    }
+    imageHost.reset();
+  });
   pi.on('session_tree', async () => { imageHost.reset(); await imageHost.prime(); });
 
   pi.on('session_start', async (_, ctx) => {
+    imageHost.resume();
+    if (ctx.mode === 'tui') {
+      try {
+        ctx.ui.setWidget('pi-tool-ui-image-cleanup', (tui) => {
+          capturedTui = tui as { terminal: { write(data: string): void } };
+          return { render: () => [], invalidate() {} };
+        });
+      } catch { /* ignore */ }
+    }
     animation.clear();
     imageHost.reset();
     const settings = pi.getSettings() as Settings;

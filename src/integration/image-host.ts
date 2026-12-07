@@ -110,7 +110,8 @@ export function createDefaultTerminalProbe(): TerminalProbe {
     const passthrough = (await command('tmux', ['show-options', '-gv', 'allow-passthrough'])).toLowerCase();
     if (passthrough === 'off' || passthrough === '0') return { visible: false };
     const pane = process.env['TMUX_PANE'] ?? '';
-    const [active = '0', paneActive = '0', attached = '0', zoomed = '0', sessionName = '', cellWidth = '0', cellHeight = '0'] = (await command('tmux', ['display-message', '-p', '-t', pane, '#{window_active}\t#{pane_active}\t#{session_attached}\t#{window_zoomed_flag}\t#{session_name}\t#{client_cell_width}\t#{client_cell_height}'])).split('\t');
+    const [active = '0', paneActive = '0', attached = '0', zoomed = '0', sessionName = '', clientTerm = '', cellWidth = '0', cellHeight = '0'] = (await command('tmux', ['display-message', '-p', '-t', pane, '#{window_active}\t#{pane_active}\t#{session_attached}\t#{window_zoomed_flag}\t#{session_name}\t#{client_termname}\t#{client_cell_width}\t#{client_cell_height}'])).split('\t');
+    if (clientTerm.startsWith('screen') || clientTerm.startsWith('tmux')) return { visible: false };
     if (active !== '1' || attached !== '1' || (zoomed === '1' && paneActive !== '1')) return { visible: false };
     let attachment = pane;
     try {
@@ -185,6 +186,9 @@ export interface ImageHost {
   (result: HostResult, options: ImageHostOptions, theme: Theme, context: HostContext): PairRenderable | undefined;
   reset(): void;
   refresh(): void;
+  cleanup(): string[];
+  beginShutdown(): void;
+  resume(): void;
   prime(): Promise<void>;
   setAttachment(attachment: string): boolean;
 }
@@ -196,6 +200,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   const states = new Set<HostState>();
   const invalidators = new Map<HostState, () => void>();
   let attachment: string | undefined;
+  let shuttingDown = false;
   const budgetFor = (): ImageBudgetLike | undefined => {
     if (budget !== undefined || failedLoad) return budget;
     try {
@@ -268,6 +273,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   };
 
   const hostInternal = (result: HostResult, options: ImageHostOptions, _theme: Theme, context: HostContext): PairRenderable | undefined => {
+    if (shuttingDown) return undefined;
     const config = getConfig();
     if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return undefined;
     const images = result.content.filter((block) => block.type === 'image' && block.data && block.mimeType);
@@ -333,6 +339,9 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     if (view.visible) prepareImages(view);
     return {
       render(width: number) {
+        if (shuttingDown) {
+          return result.content.flatMap((block) => block.type === 'text' && block.text ? new deps.Text(block.text, 0, 0).render(width) : []);
+        }
         const lines: string[] = [];
         if ((state.cleanup?.length ?? 0) > 0) {
           lines.push(...state.cleanup!);
@@ -391,6 +400,22 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     };
   };
   const host = ((result: HostResult, options: ImageHostOptions, theme: Theme, context: HostContext): PairRenderable | undefined => hostInternal(result, options, theme, context)) as ImageHost;
+  host.beginShutdown = () => { shuttingDown = true; };
+  host.resume = () => { shuttingDown = false; };
+  host.cleanup = () => {
+    const lines: string[] = [];
+    for (const state of states) {
+      for (const entry of state.entries.values()) {
+        if (entry.view !== undefined) {
+          lines.push(...entry.view.delete());
+          entry.view = undefined;
+          entry.started = false;
+        }
+      }
+      state.cleanup = [];
+    }
+    return lines;
+  };
   host.reset = () => {
     if (budget !== undefined) resetEntries(budget, false, false);
     budget?.reset();
@@ -402,6 +427,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     terminal.invalidate();
   };
   host.prime = async () => {
+    if (shuttingDown) return undefined;
     const config = getConfig();
     if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return;
     if (deps.terminalShowImages?.() === false) return;

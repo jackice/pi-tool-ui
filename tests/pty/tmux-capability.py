@@ -90,6 +90,17 @@ def main():
             tmux('set-option', '-g', 'allow-passthrough', 'off')
             off = run_probe('off-visible-main', main_pane)
 
+            tmux('new-session', '-d', '-s', 'screen', 'bash', '--noprofile', '--norc')
+            screen_master, screen_slave = pty.openpty()
+            fcntl.ioctl(screen_slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 120, 120 * 17, 40 * 44))
+            screen_client = subprocess.Popen(['tmux', '-L', SOCKET, 'attach-session', '-t', 'screen'], stdin=screen_slave, stdout=screen_slave,
+                                             stderr=screen_slave, env={**os.environ, 'TERM': 'screen-256color'})
+            os.close(screen_slave)
+            threading.Thread(target=drain_client, args=(screen_master,), daemon=True).start()
+            clients.append((screen_master, screen_client))
+            time.sleep(0.8)
+            screen_pane = tmux('list-panes', '-t', 'screen:', '-F', '#{pane_id}').stdout.splitlines()[0]
+            screen_probe = run_probe('screen-client', screen_pane)
             client_list = tmux('list-clients', '-F', '#{client_tty} #{client_flags} #{client_session}').stdout.strip().splitlines()
             second_master, second_slave = pty.openpty()
             fcntl.ioctl(second_slave, termios.TIOCSWINSZ, struct.pack('HHHH', 40, 120, 120 * 17, 40 * 44))
@@ -114,6 +125,7 @@ def main():
                 'hidden_pane_zoomed': hidden_pane_probe,
                 'same_session_multi_client': same_session,
                 'unknown_outer_terminal': unknown_outer,
+                'screen_client': screen_probe,
                 'off_visible_main': off,
             }
             assert client_cell == '17x44', report
@@ -128,6 +140,7 @@ def main():
                 assert hidden_pane_probe['visible'] is False, report
             assert same_session['visible'] is False, report
             assert unknown_outer['visible'] is False, report
+            assert screen_probe['visible'] is False, report
             assert off['visible'] is False, report
             out = ROOT / 'docs/evidence/g2-tmux-capability.json'
             out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
