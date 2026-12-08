@@ -6,6 +6,7 @@
 - npm: `@jackice/pi-tool-ui@1.3.2`
 - Release/code commit: `24a83c4`
 - Docs/waiver commit: `455835e`
+- Docs alignment commit: `0f60607`
 - Tag: `v1.3.2` at `24a83c4`; docs tag `v1.3.2-docs` at `455835e`
 - Dependency: `@jackice/pi-ui@^0.11.1` (published 0.11.1)
 - Tarball: `jackice-pi-tool-ui-1.3.2.tgz`
