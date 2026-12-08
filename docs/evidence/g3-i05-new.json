@@ -1,0 +1,19 @@
+{
+  "mode": "new",
+  "first": {
+    "apc": 4,
+    "deletes": 0,
+    "uploads": 1,
+    "placements": 1,
+    "ph": 1
+  },
+  "phase": {
+    "apc": 2,
+    "deletes": 1,
+    "uploads": 0,
+    "placements": 1,
+    "ph": 1
+  },
+  "scope": "G3 (post-G2)",
+  "deferred": []
+}
