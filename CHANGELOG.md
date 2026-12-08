@@ -1,3 +1,12 @@
+# 1.3.0
+
+- Add opt-in inline image rendering for `read` on tmux: Kitty APC uploads, placement, Unicode placeholders, natural-size cell geometry, and targeted cleanup.
+- Add `toolUi.images` configuration (`enabled`, `maxWidthCells`, `maxHeightCells`); default off.
+- Add manual `/refresh-images` recovery for detach/reattach; automatic reattach is intentionally out of scope.
+- Fail closed for no tmux, unknown outer terminals, native image protocols, hidden windows, multi-client sessions, and nested tmux.
+- Add SIGTERM/session tree cleanup through the public TUI terminal write path.
+- Requires `@jackice/pi-ui@^0.11.1`.
+
 # 1.2.10
 
 - Stop Bash renderer closures from retaining obsolete tool card components through the host render context.
