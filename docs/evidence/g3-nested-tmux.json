@@ -1,0 +1,11 @@
+{
+  "outer_tmux": "tmux 3.8",
+  "inner_tmux": "tmux 3.8",
+  "client_termname": "tmux-256color",
+  "session_attached": "1",
+  "probe": {
+    "visible": false
+  },
+  "scope": "G3 (post-G2)",
+  "deferred": []
+}
