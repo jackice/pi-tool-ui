@@ -66,9 +66,20 @@ function nativeImageProtocol(setting: TerminalImages): boolean {
   return setting === 'kitty' || setting === 'iterm2' || setting === false;
 }
 
-function supportedOuterTerminal(): boolean {
-  const program = (process.env['TERM_PROGRAM'] ?? '').toLowerCase();
-  return /ghostty|kitty|wezterm|iterm/.test(program);
+function supportedOuterTerminal(program = process.env['TERM_PROGRAM'] ?? ''): boolean {
+  return /ghostty|kitty|wezterm|iterm/i.test(program);
+}
+
+async function outerTerminalSupported(): Promise<boolean> {
+  if (supportedOuterTerminal()) return true;
+  if ((process.env['TERM_PROGRAM'] ?? '').toLowerCase() !== 'tmux') return false;
+  try {
+    const raw = await command('tmux', ['show-environment', '-g', 'TERM_PROGRAM']);
+    const value = raw.includes('=') ? raw.slice(raw.indexOf('=') + 1) : raw;
+    return supportedOuterTerminal(value);
+  } catch {
+    return false;
+  }
 }
 
 interface TextLike {
@@ -106,7 +117,7 @@ export function createDefaultTerminalProbe(): TerminalProbe {
     if (!process.env['TMUX']) return { visible: false, supported: false };
     const forced = forceVisible();
     if (forced !== undefined) return forced;
-    if (!supportedOuterTerminal()) return { visible: false, supported: false };
+    if (!(await outerTerminalSupported())) return { visible: false, supported: false };
     const passthrough = (await command('tmux', ['show-options', '-gv', 'allow-passthrough'])).toLowerCase();
     if (passthrough === 'off' || passthrough === '0') return { visible: false };
     const pane = process.env['TMUX_PANE'] ?? '';
@@ -147,7 +158,7 @@ export function createDefaultTerminalProbe(): TerminalProbe {
       if (!process.env['TMUX']) return { visible: false, supported: false };
       const forced = forceVisible();
       if (forced !== undefined) return forced;
-      if (!supportedOuterTerminal()) return { visible: false, supported: false };
+      if ((process.env['TERM_PROGRAM'] ?? '').toLowerCase() !== 'tmux' && !supportedOuterTerminal()) return { visible: false, supported: false };
       if (cached !== undefined && Date.now() - cached.at < 500) return cached.value;
       if (onReady !== undefined) listeners.add(onReady);
       void start();
@@ -157,7 +168,7 @@ export function createDefaultTerminalProbe(): TerminalProbe {
       if (!process.env['TMUX']) return { visible: false, supported: false };
       const forced = forceVisible();
       if (forced !== undefined) return forced;
-      if (!supportedOuterTerminal()) return { visible: false, supported: false };
+      if ((process.env['TERM_PROGRAM'] ?? '').toLowerCase() !== 'tmux' && !supportedOuterTerminal()) return { visible: false, supported: false };
       if (cached !== undefined && Date.now() - cached.at < 500) return cached.value;
       return start();
     },

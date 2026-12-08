@@ -1,3 +1,7 @@
+# 1.3.1
+
+- Read the outer terminal identity from the tmux server environment when the pane reports `TERM_PROGRAM=tmux`, so Ghostty/tmux no longer requires manually setting `TERM_PROGRAM`.
+
 # 1.3.0
 
 - Add opt-in inline image rendering for `read` on tmux: Kitty APC uploads, placement, Unicode placeholders, natural-size cell geometry, and targeted cleanup.
