@@ -1,0 +1,13 @@
+{
+  "pi_version": "1.8.0",
+  "tmux": "xterm-256color",
+  "exit_apc": 1,
+  "exit_deletes": 1,
+  "exit_uploads": 0,
+  "exit_placements": 0,
+  "exit_placeholders": 0,
+  "tmux_version": "tmux 3.8",
+  "mode": "fullscreen",
+  "scope": "G3 (post-G2)",
+  "deferred": []
+}
