@@ -27,3 +27,7 @@
 - 自动预览从 `message_end` 准备图片，调用 `appendEntry()` 保存独立预览条目，再由 `registerEntryRenderer()` 展示。当前计划要求在现有工具结果里展示并保持会话写入不变。 [扩展入口](https://github.com/alex-furrier/pi-tmux-images/blob/main/extensions/index.ts)
 - 图片组件从 `render(width)` 调用 runtime，runtime 在该路径编码 Base64、通过默认的 `process.stdout.write()` 上传并更新虚拟 placement。该路线可以说明终端协议有先例，仍不符合 G0 关于纯 render 和宿主协调输出的要求。 [renderer](https://github.com/alex-furrier/pi-tmux-images/blob/main/src/renderer.ts) · [runtime](https://github.com/alex-furrier/pi-tmux-images/blob/main/src/runtime.ts)
 - runtime 依赖 pi-tui 的 `allocateImageId()`，额外检查的是当前实例中的 ID。单独借用该逻辑不足以证明跨进程、跨 pane 的终端命名空间隔离。 [ID 分配](https://github.com/alex-furrier/pi-tmux-images/blob/main/src/runtime.ts#L38-L69)
+
+## Pi 1.8.0 官方包复测（2026-12-07）
+
+本轮直接使用已安装的 `@earendil-works/pi-coding-agent` 1.8.0 与 `@earendil-works/pi-tui` 1.8.0，不修改发行包。两包 `package.json` 声明 MIT，安装在 `/Users/jackice/.bun/install/global/node_modules/@earendil-works/`；探针只导入公开入口。占位符附加符号表取自 Kitty 图形协议并由 OMP `packages/tui/src/kitty-graphics.ts`（MIT，合并提交 `f3a935c3d4`）核对；探针文件位于 `tests/pty/`，不进入 `files` 发布清单，不新增运行时依赖。

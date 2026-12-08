@@ -1,0 +1,565 @@
+{
+  "pi_version": "1.8.0",
+  "tmux_version": "tmux 3.8",
+  "host": "真实 Ghostty + tmux 3.8 可见窗口，双 pane",
+  "mode": "regular",
+  "rounds": [
+    {
+      "round": 0,
+      "screenshot": "docs/evidence/g0c/regular-round-00.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 1,
+      "screenshot": "docs/evidence/g0c/regular-round-01.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "screenshot": "docs/evidence/g0c/regular-round-02.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 3,
+      "screenshot": "docs/evidence/g0c/regular-round-03.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 4,
+      "screenshot": "docs/evidence/g0c/regular-round-04.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 5,
+      "screenshot": "docs/evidence/g0c/regular-round-05.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 6,
+      "screenshot": "docs/evidence/g0c/regular-round-06.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 7,
+      "screenshot": "docs/evidence/g0c/regular-round-07.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 8,
+      "screenshot": "docs/evidence/g0c/regular-round-08.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    },
+    {
+      "round": 9,
+      "screenshot": "docs/evidence/g0c/regular-round-09.png",
+      "metrics": {
+        "red": {
+          "fraction": 0.031110799390809466,
+          "center": [
+            117.0,
+            351.5
+          ]
+        },
+        "green": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            349.0,
+            351.5
+          ]
+        },
+        "blue": {
+          "fraction": 0.03111008370644345,
+          "center": [
+            117.0,
+            581.5
+          ]
+        },
+        "yellow": {
+          "fraction": 0.032147826037169785,
+          "center": [
+            349.0,
+            578.0
+          ]
+        },
+        "magenta": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            424.5
+          ]
+        },
+        "cyan": {
+          "fraction": 0.025499833961227084,
+          "center": [
+            1015.0,
+            496.5
+          ]
+        }
+      }
+    }
+  ],
+  "leftCollapsed": {
+    "red": {
+      "fraction": 0.0,
+      "center": null
+    },
+    "green": {
+      "fraction": 0.0,
+      "center": null
+    },
+    "blue": {
+      "fraction": 0.0,
+      "center": null
+    },
+    "yellow": {
+      "fraction": 0.0,
+      "center": null
+    },
+    "magenta": {
+      "fraction": 0.025499833961227084,
+      "center": [
+        1015.0,
+        424.5
+      ]
+    },
+    "cyan": {
+      "fraction": 0.025499833961227084,
+      "center": [
+        1015.0,
+        496.5
+      ]
+    }
+  },
+  "leftReopened": {
+    "red": {
+      "fraction": 0.031110799390809466,
+      "center": [
+        117.0,
+        351.5
+      ]
+    },
+    "green": {
+      "fraction": 0.03111008370644345,
+      "center": [
+        349.0,
+        351.5
+      ]
+    },
+    "blue": {
+      "fraction": 0.03111008370644345,
+      "center": [
+        117.0,
+        581.5
+      ]
+    },
+    "yellow": {
+      "fraction": 0.032147826037169785,
+      "center": [
+        349.0,
+        578.0
+      ]
+    },
+    "magenta": {
+      "fraction": 0.025499833961227084,
+      "center": [
+        1015.0,
+        424.5
+      ]
+    },
+    "cyan": {
+      "fraction": 0.025499833961227084,
+      "center": [
+        1015.0,
+        496.5
+      ]
+    }
+  },
+  "screenshotDir": "docs/evidence/g0c"
+}
