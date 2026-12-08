@@ -56,16 +56,23 @@ export default async function (pi: ExtensionAPI) {
   });
   pi.on('tool_execution_end', (event) => { animation.end(event.toolCallId); });
   pi.on('agent_settled', () => { animation.clear(); });
-  pi.on('session_shutdown', () => {
-    animation.clear();
-    imageHost.beginShutdown();
+  const flushImageCleanup = (): void => {
     const cleanup = imageHost.cleanup();
     if (capturedTui !== undefined && cleanup.length > 0) {
       try { capturedTui.terminal.write(cleanup.join('')); } catch { /* ignore */ }
     }
+  };
+  pi.on('session_shutdown', () => {
+    animation.clear();
+    imageHost.beginShutdown();
+    flushImageCleanup();
     imageHost.reset();
   });
-  pi.on('session_tree', async () => { imageHost.reset(); await imageHost.prime(); });
+  pi.on('session_tree', async () => {
+    flushImageCleanup();
+    imageHost.reset();
+    await imageHost.prime();
+  });
 
   pi.on('session_start', async (_, ctx) => {
     imageHost.resume();
