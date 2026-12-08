@@ -22,7 +22,7 @@ Tool result cards for Pi. Native execution, permissions, and tool schemas are pr
 pi install npm:@jackice/pi-tool-ui
 ```
 
-Depends on `@jackice/pi-ui@0.9.3`. Verified with Pi 1.7.0. Pi provides `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`; do not install a second Pi runtime.
+Depends on `@jackice/pi-ui@^0.11.1`. Verified with Pi 1.8.0. Pi provides `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`; do not install a second Pi runtime.
 
 ## Configuration
 
@@ -42,6 +42,36 @@ Depends on `@jackice/pi-ui@0.9.3`. Verified with Pi 1.7.0. Pi provides `@earendi
 ```
 
 `toolUi.enabled` is the master switch. Configuration is read at startup; restart or `/reload` after changes.
+
+## Inline images
+
+Inline images are opt-in and tmux-only:
+
+```json
+{
+  "terminal": {
+    "showImages": true,
+    "images": "auto"
+  },
+  "toolUi": {
+    "enabled": true,
+    "tools": {
+      "read": { "enabled": true }
+    },
+    "images": {
+      "enabled": true,
+      "maxWidthCells": 60,
+      "maxHeightCells": 20
+    }
+  }
+}
+```
+
+- `terminal.images` must be `auto`; `kitty`/`iterm2`/`false` hand control back to Pi or disable images.
+- `tmux set-option -g allow-passthrough on` is required.
+- Use `Ctrl+O` to expand an image result. Use `/refresh-images` after detach/reattach or terminal changes.
+- The host fails closed for non-tmux, unknown/nested terminals, hidden windows, and insecure multi-client sessions. Automatic reattach is intentionally out of scope.
+- Pi may resize large screenshots to JPEG; 1.3.2 converts them back to PNG before upload.
 
 Optional OMP-style layout (defaults to `legacy`):
 
