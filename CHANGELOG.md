@@ -1,3 +1,7 @@
+# 1.3.2
+
+- Convert Pi's resized JPEG read images to PNG before the Kitty image budget, so large screenshots no longer render `[image unavailable]`.
+
 # 1.3.1
 
 - Read the outer terminal identity from the tmux server environment when the pane reports `TERM_PROGRAM=tmux`, so Ghostty/tmux no longer requires manually setting `TERM_PROGRAM`.

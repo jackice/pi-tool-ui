@@ -1,10 +1,10 @@
 {
-  "tarball": "jackice-pi-tool-ui-1.3.1.tgz",
-  "sha256": "b7adb30ac5aa50ae537fdf63c70ec23db3bafb804e99d03dc7df39e28f667a85",
+  "tarball": "jackice-pi-tool-ui-1.3.2.tgz",
+  "sha256": "942eea59877d5b4a304cfb90d41d11abc9a2c045e001ae067e60b58a98938f1a",
   "files": 48,
   "has_dist_index": true,
   "has_types": true,
-  "installed_version": "1.3.1",
+  "installed_version": "1.3.2",
   "dependency_pi_ui": "^0.11.1",
   "installed_pi_ui": "0.11.1",
   "image_import": "function",

@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { convertToPng } from '@earendil-works/pi-coding-agent';
 import type { Theme } from '@earendil-works/pi-coding-agent';
 import type { ToolUiConfig } from '../config.js';
 import { loadPiUi } from './pi-ui-lazy.js';
@@ -267,16 +268,22 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     entry.key ??= `${context.toolCallId}:${index}`;
     const key = entry.key;
     const done = entry;
-    active.prepare(key, { mimeType: block.mimeType!, data: block.data! }).then(() => {
-      if (done.generation !== generation) return;
-      try {
-        done.view = active.view(key, { maxWidthCells: config.images.maxWidthCells, maxHeightCells: config.images.maxHeightCells, ...(cellSize ? { cellSize } : {}) });
-        done.status = 'ready';
-      } catch {
-        done.status = 'failed';
+    void (async () => {
+      let mimeType = block.mimeType!;
+      let data = block.data!;
+      if (mimeType !== 'image/png') {
+        const converted = await convertToPng(data, mimeType);
+        if (converted === null) throw new Error('image conversion failed');
+        mimeType = converted.mimeType;
+        data = converted.data;
       }
+      if (done.generation !== generation) return;
+      await active.prepare(key, { mimeType, data });
+      if (done.generation !== generation) return;
+      done.view = active.view(key, { maxWidthCells: config.images.maxWidthCells, maxHeightCells: config.images.maxHeightCells, ...(cellSize ? { cellSize } : {}) });
+      done.status = 'ready';
       context.invalidate?.();
-    }).catch(() => {
+    })().catch(() => {
       if (done.generation !== generation) return;
       done.status = 'failed';
       context.invalidate?.();
