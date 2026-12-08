@@ -1,3 +1,7 @@
+# 1.3.3
+
+- Documentation release: publish the updated inline-image README (configuration, `Ctrl+O`, `/refresh-images`, JPEG conversion) in the npm tarball. No runtime code changes.
+
 # 1.3.2
 
 - Convert Pi's resized JPEG read images to PNG before the Kitty image budget, so large screenshots no longer render `[image unavailable]`.
