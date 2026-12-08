@@ -1,0 +1,11 @@
+{
+  "scope": "G3 (post-G2)",
+  "test": "tests/unit/image-budget.test.ts",
+  "exit": 0,
+  "summary": [
+    " Test Files  1 passed (1)",
+    "      Tests  25 passed (25)",
+    "   Start at  09:47:49",
+    "   Duration  315ms (transform 45ms, setup 0ms, collect 64ms, tests 13ms, environment 0ms, prepare 84ms)"
+  ]
+}
