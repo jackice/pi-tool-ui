@@ -1,0 +1,79 @@
+{
+  "pi_version": "1.8.0",
+  "host": "官方包 PTY，模拟 tmux 能力分支",
+  "cases": {
+    "reload": {
+      "bytes": {
+        "dcs_commands": 6,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 1,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 2,
+        "events": []
+      },
+      "read_calls": 1
+    },
+    "new": {
+      "bytes": {
+        "dcs_commands": 2,
+        "uploads": 0,
+        "placements": 1,
+        "deletes": 1,
+        "placeholder_cells": 40,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 2,
+        "events": []
+      },
+      "read_calls": 1
+    },
+    "switch_to_empty": {
+      "bytes": {
+        "dcs_commands": 1,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 1,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": []
+      },
+      "from": "/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/pi-image-lifecycle-d_m7cdat/main/sessions/2026-12-07T06-32-45-204Z_01a24f34-6b94-767a-a212-2e8d58dc3c5c.jsonl",
+      "to": "/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/pi-image-lifecycle-d_m7cdat/main/sessions/2026-12-07T06-32-46-931Z_01a24f34-7253-767a-a212-2e8f80bf1011.jsonl"
+    },
+    "history_restore": {
+      "bytes": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 840,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": []
+      },
+      "read_calls": 0,
+      "exit": {
+        "dcs_commands": 1,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 1,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": []
+      }
+    }
+  }
+}

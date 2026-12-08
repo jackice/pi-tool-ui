@@ -1,0 +1,815 @@
+{
+  "pi_version": "1.8.0",
+  "host": "真实 tmux 3.8 双 pane + 合成外层 PTY",
+  "case": "B02",
+  "mode": "fullscreen",
+  "runs": [
+    {
+      "b02": {
+        "mode": "fullscreen",
+        "rounds": [
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 4486,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%0",
+              "%1"
+            ]
+          },
+          {
+            "outer": {
+              "apc_commands": 18,
+              "uploads": 14,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 2243,
+              "wrapped_dcs": 0
+            },
+            "sources": [
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1160,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              },
+              {
+                "dcs_commands": 9,
+                "uploads": 7,
+                "placements": 1,
+                "deletes": 1,
+                "placeholder_cells": 1083,
+                "bare_native_uploads": 0,
+                "bare_uploads": 0,
+                "bare_placements": 0,
+                "bare_deletes": 1,
+                "events": []
+              }
+            ],
+            "start_order": [
+              "%1",
+              "%0"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

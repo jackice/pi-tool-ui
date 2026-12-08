@@ -1,0 +1,13 @@
+{
+  "pi_version": "1.8.0",
+  "host": "官方包 PTY，模拟 tmux 能力分支",
+  "delayMs": 1200,
+  "cancel_before_commit": {
+    "uploads": 0,
+    "placeholders": 0
+  },
+  "cancel_after_commit": {
+    "uploads": 3,
+    "deletes": 1
+  }
+}

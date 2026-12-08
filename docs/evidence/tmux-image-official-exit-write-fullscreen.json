@@ -1,0 +1,70 @@
+{
+  "pi_version": "1.8.0",
+  "tmux_version": "tmux 3.8",
+  "host": "真实 tmux 3.8 + 合成外层 PTY，未使用 Ghostty",
+  "mode": "fullscreen",
+  "exitSignal": false,
+  "signalPid": null,
+  "visible": {
+    "geometry": {
+      "cellWidthPx": 0,
+      "cellHeightPx": 0,
+      "raw": "0,0,attached,focused,UTF-8,1,1"
+    },
+    "providerGeometry": {
+      "clientFlags": "attached,focused,UTF-8",
+      "windowActive": true,
+      "clients": 1
+    },
+    "cellSize": {
+      "widthPx": 9,
+      "heightPx": 18
+    },
+    "grid": {
+      "columns": 40,
+      "rows": 20
+    },
+    "bytes": {
+      "apc_commands": 4,
+      "uploads": 3,
+      "placements": 1,
+      "deletes": 0,
+      "placeholder_cells": 800,
+      "wrapped_dcs": 0
+    }
+  },
+  "overlay": {
+    "marker": true,
+    "placeholdersAfterClose": 760,
+    "overlayUploads": 0
+  },
+  "exit": {
+    "apc_commands": 2,
+    "uploads": 0,
+    "placements": 1,
+    "deletes": 1,
+    "placeholder_cells": 800,
+    "wrapped_dcs": 0
+  },
+  "exitEvents": [
+    {
+      "event": "session_shutdown",
+      "reason": "quit",
+      "hasInvalidate": true,
+      "hasTui": true
+    },
+    {
+      "event": "exit_terminal_write",
+      "reason": "quit",
+      "imageId": 66051
+    },
+    {
+      "event": "session_shutdown_invalidate"
+    }
+  ],
+  "hidden": {
+    "visible": false,
+    "imageGridEvents": 0,
+    "outerUploads": 0
+  }
+}

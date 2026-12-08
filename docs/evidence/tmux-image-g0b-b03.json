@@ -1,0 +1,24 @@
+{
+  "pi_version": "1.8.0",
+  "host": "官方包 PTY，模拟 tmux 能力分支",
+  "cases": {
+    "order": {
+      "ids": [
+        "66051",
+        "66052"
+      ],
+      "placements": 2,
+      "placeholders": 1600,
+      "redrawUploads": 0,
+      "collapseDeletes": [
+        "66051",
+        "66052"
+      ],
+      "reopenPlaceholders": 3200,
+      "exitDeletes": [
+        "66051",
+        "66052"
+      ]
+    }
+  }
+}

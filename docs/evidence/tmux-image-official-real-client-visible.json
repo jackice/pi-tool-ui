@@ -1,0 +1,105 @@
+{
+  "pi_version": "1.8.0",
+  "tmux_version": "tmux 3.8",
+  "host": "当前真实 tmux client，可见临时窗口并恢复",
+  "session": "gitlab_com",
+  "geometry": {
+    "cellWidthPx": 17,
+    "cellHeightPx": 44,
+    "clientFlags": "attached,focused,UTF-8",
+    "windowActive": true,
+    "sessionAttached": 1
+  },
+  "provider": {
+    "collapsed": {
+      "event": "render_result",
+      "toolCallId": "official-read",
+      "partial": false,
+      "expanded": false,
+      "showImages": true,
+      "capabilities": {
+        "images": null,
+        "trueColor": true,
+        "hyperlinks": false
+      },
+      "cellSize": {
+        "widthPx": 9,
+        "heightPx": 18
+      },
+      "kinds": [
+        "text",
+        "image"
+      ],
+      "mimeTypes": [
+        "image/png"
+      ],
+      "imageId": 66051,
+      "uploaded": false,
+      "tmuxGeometry": {
+        "cellWidthPx": 17,
+        "cellHeightPx": 44,
+        "clientFlags": "attached,focused,UTF-8",
+        "windowActive": true,
+        "clients": 1
+      },
+      "visible": true
+    },
+    "expanded": {
+      "event": "render_result",
+      "toolCallId": "official-read",
+      "partial": false,
+      "expanded": true,
+      "showImages": true,
+      "capabilities": {
+        "images": null,
+        "trueColor": true,
+        "hyperlinks": false
+      },
+      "cellSize": {
+        "widthPx": 9,
+        "heightPx": 18
+      },
+      "kinds": [
+        "text",
+        "image"
+      ],
+      "mimeTypes": [
+        "image/png"
+      ],
+      "imageId": 66051,
+      "uploaded": false,
+      "tmuxGeometry": {
+        "cellWidthPx": 17,
+        "cellHeightPx": 44,
+        "clientFlags": "attached,focused,UTF-8",
+        "windowActive": true,
+        "clients": 1
+      },
+      "visible": true
+    },
+    "imageGridEvents": 1,
+    "forcedVisible": false,
+    "visible": true,
+    "grid": {
+      "event": "image_grid",
+      "width": 173,
+      "available": 60,
+      "columns": 52,
+      "rows": 20,
+      "imageId": 66051,
+      "base64Chars": 9484,
+      "uploadChars": 9574,
+      "cellSize": {
+        "widthPx": 17,
+        "heightPx": 44
+      },
+      "tmuxGeometry": {
+        "cellWidthPx": 17,
+        "cellHeightPx": 44,
+        "clientFlags": "attached,focused,UTF-8",
+        "windowActive": true,
+        "clients": 1
+      }
+    }
+  }
+}

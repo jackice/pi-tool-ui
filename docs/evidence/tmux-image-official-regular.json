@@ -1,0 +1,3613 @@
+{
+  "pi_version": "1.8.0",
+  "host": "官方包 PTY，模拟 tmux 能力分支",
+  "mode": "regular",
+  "runs": [
+    {
+      "auto": {
+        "dcs_commands": 4,
+        "uploads": 3,
+        "placements": 1,
+        "deletes": 0,
+        "placeholder_cells": 800,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "collapsed": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "redraw": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "collapse": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 1,
+        "deletes": 1,
+        "placeholder_cells": 800,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "reopen": {
+        "dcs_commands": 9,
+        "uploads": 6,
+        "placements": 2,
+        "deletes": 1,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "exit": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 840,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "resize": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "disabled": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "forced": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 2,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "negative": {
+        "missing_upload": "rejected",
+        "missing_placement": "rejected",
+        "missing_last_chunk": "rejected",
+        "swapped_chunks": "rejected",
+        "placement_before_upload": "rejected",
+        "placement_before_last_chunk": "rejected",
+        "oversized_single_chunk": "rejected"
+      }
+    },
+    {
+      "auto": {
+        "dcs_commands": 4,
+        "uploads": 3,
+        "placements": 1,
+        "deletes": 0,
+        "placeholder_cells": 800,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "collapsed": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "redraw": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "collapse": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 1,
+        "deletes": 1,
+        "placeholder_cells": 800,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "reopen": {
+        "dcs_commands": 9,
+        "uploads": 6,
+        "placements": 2,
+        "deletes": 1,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "exit": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 840,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "resize": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "disabled": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "forced": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 2,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "negative": {
+        "missing_upload": "rejected",
+        "missing_placement": "rejected",
+        "missing_last_chunk": "rejected",
+        "swapped_chunks": "rejected",
+        "placement_before_upload": "rejected",
+        "placement_before_last_chunk": "rejected",
+        "oversized_single_chunk": "rejected"
+      }
+    },
+    {
+      "auto": {
+        "dcs_commands": 4,
+        "uploads": 3,
+        "placements": 1,
+        "deletes": 0,
+        "placeholder_cells": 800,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "collapsed": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "redraw": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "collapse": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 1,
+        "deletes": 1,
+        "placeholder_cells": 800,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "reopen": {
+        "dcs_commands": 9,
+        "uploads": 6,
+        "placements": 2,
+        "deletes": 1,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "exit": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 840,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "resize": {
+        "dcs_commands": 5,
+        "uploads": 3,
+        "placements": 2,
+        "deletes": 0,
+        "placeholder_cells": 1600,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "image_grid",
+            "width": 98,
+            "available": 60,
+            "columns": 40,
+            "rows": 20,
+            "imageId": 66051,
+            "base64Chars": 9484,
+            "uploadChars": 9574,
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "tmuxGeometry": null
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": true,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          },
+          {
+            "event": "image_delete",
+            "imageId": 66051
+          }
+        ]
+      },
+      "disabled": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 0,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 0,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": false,
+            "capabilities": {
+              "images": null,
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "forced": {
+        "dcs_commands": 0,
+        "uploads": 0,
+        "placements": 0,
+        "deletes": 0,
+        "placeholder_cells": 0,
+        "bare_native_uploads": 2,
+        "bare_uploads": 0,
+        "bare_placements": 0,
+        "bare_deletes": 1,
+        "events": [
+          {
+            "event": "session_start",
+            "mode": "tui",
+            "reason": "startup"
+          },
+          {
+            "event": "tool_call",
+            "toolName": "read"
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": false,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown",
+            "reason": "quit",
+            "hasInvalidate": true,
+            "hasTui": false
+          },
+          {
+            "event": "render_result",
+            "toolCallId": "official-read",
+            "partial": false,
+            "expanded": true,
+            "showImages": true,
+            "capabilities": {
+              "images": "kitty",
+              "trueColor": false,
+              "hyperlinks": false
+            },
+            "cellSize": {
+              "widthPx": 9,
+              "heightPx": 18
+            },
+            "kinds": [
+              "text",
+              "image"
+            ],
+            "mimeTypes": [
+              "image/png"
+            ],
+            "imageId": 66051,
+            "uploaded": false,
+            "tmuxGeometry": null,
+            "visible": true
+          },
+          {
+            "event": "session_shutdown_invalidate"
+          }
+        ]
+      },
+      "negative": {
+        "missing_upload": "rejected",
+        "missing_placement": "rejected",
+        "missing_last_chunk": "rejected",
+        "swapped_chunks": "rejected",
+        "placement_before_upload": "rejected",
+        "placement_before_last_chunk": "rejected",
+        "oversized_single_chunk": "rejected"
+      }
+    }
+  ]
+}

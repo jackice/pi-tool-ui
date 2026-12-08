@@ -1,0 +1,41 @@
+{
+  "pi_version": "1.8.0",
+  "host": "官方包 PTY，模拟 tmux 能力分支",
+  "disabled": {
+    "uploads": 0,
+    "placeholders": 0
+  },
+  "forceRedraw": {
+    "uploads": 0,
+    "placements": 2
+  },
+  "reloadReplace": {
+    "deletes": 2,
+    "uploads": 6,
+    "readCalls": 1
+  },
+  "payloadBaseline": {
+    "equal": true,
+    "signature": [
+      [
+        [
+          "text",
+          "image"
+        ],
+        [
+          "e75fd8ee0cc1ea41d027eb430c50d1926dacfad68ced731e5be3cec07abb06c3"
+        ]
+      ],
+      [
+        [
+          "text",
+          "image",
+          "text"
+        ],
+        [
+          "e75fd8ee0cc1ea41d027eb430c50d1926dacfad68ced731e5be3cec07abb06c3"
+        ]
+      ]
+    ]
+  }
+}

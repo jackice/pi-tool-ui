@@ -1,0 +1,85 @@
+{
+  "pi_version": "1.8.0",
+  "tmux_version": "tmux 3.8",
+  "host": "当前真实 tmux client，隐藏窗口，无窗口切换",
+  "session": "gitlab_com",
+  "geometry": {
+    "cellWidthPx": 17,
+    "cellHeightPx": 44,
+    "clientFlags": "attached,focused,UTF-8",
+    "windowActive": false,
+    "sessionAttached": 1
+  },
+  "provider": {
+    "collapsed": {
+      "event": "render_result",
+      "toolCallId": "official-read",
+      "partial": false,
+      "expanded": false,
+      "showImages": true,
+      "capabilities": {
+        "images": null,
+        "trueColor": true,
+        "hyperlinks": false
+      },
+      "cellSize": {
+        "widthPx": 9,
+        "heightPx": 18
+      },
+      "kinds": [
+        "text",
+        "image"
+      ],
+      "mimeTypes": [
+        "image/png"
+      ],
+      "imageId": 66051,
+      "uploaded": false,
+      "tmuxGeometry": {
+        "cellWidthPx": 17,
+        "cellHeightPx": 44,
+        "clientFlags": "attached,focused,UTF-8",
+        "windowActive": false,
+        "clients": 1
+      },
+      "visible": false
+    },
+    "expanded": {
+      "event": "render_result",
+      "toolCallId": "official-read",
+      "partial": false,
+      "expanded": true,
+      "showImages": true,
+      "capabilities": {
+        "images": null,
+        "trueColor": true,
+        "hyperlinks": false
+      },
+      "cellSize": {
+        "widthPx": 9,
+        "heightPx": 18
+      },
+      "kinds": [
+        "text",
+        "image"
+      ],
+      "mimeTypes": [
+        "image/png"
+      ],
+      "imageId": 66051,
+      "uploaded": false,
+      "tmuxGeometry": {
+        "cellWidthPx": 17,
+        "cellHeightPx": 44,
+        "clientFlags": "attached,focused,UTF-8",
+        "windowActive": false,
+        "clients": 1
+      },
+      "visible": false
+    },
+    "imageGridEvents": 0,
+    "forcedVisible": false,
+    "visible": false,
+    "grid": null
+  }
+}

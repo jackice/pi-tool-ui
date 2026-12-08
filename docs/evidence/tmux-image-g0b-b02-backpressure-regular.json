@@ -1,0 +1,355 @@
+{
+  "pi_version": "1.8.0",
+  "host": "真实 tmux 3.8 双 pane + 合成外层 PTY",
+  "case": "B02",
+  "mode": "regular",
+  "runs": [
+    {
+      "b02_backpressure": {
+        "mode": "regular",
+        "rounds": [
+          {
+            "slow": {
+              "reads": 566,
+              "bytes": 578132,
+              "maxGapMs": 553.5,
+              "durationMs": 8018.6
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 3200,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559948,
+              "maxGapMs": 0.3,
+              "durationMs": 8003.9
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.2,
+              "durationMs": 8015.0
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559942,
+              "maxGapMs": 0.2,
+              "durationMs": 8006.3
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.3,
+              "durationMs": 8005.4
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559948,
+              "maxGapMs": 0.2,
+              "durationMs": 8009.2
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.3,
+              "durationMs": 8013.0
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 548,
+              "bytes": 560114,
+              "maxGapMs": 1404.2,
+              "durationMs": 8008.3
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.3,
+              "durationMs": 8008.1
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.2,
+              "durationMs": 8012.2
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.3,
+              "durationMs": 8016.8
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559948,
+              "maxGapMs": 0.2,
+              "durationMs": 8016.9
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.4,
+              "durationMs": 8003.5
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 548,
+              "bytes": 560114,
+              "maxGapMs": 2182.8,
+              "durationMs": 8008.3
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559942,
+              "maxGapMs": 0.2,
+              "durationMs": 8001.8
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 1.7,
+              "durationMs": 8000.5
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 1.1,
+              "durationMs": 8011.7
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.2,
+              "durationMs": 8000.9
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 547,
+              "bytes": 559955,
+              "maxGapMs": 0.2,
+              "durationMs": 8005.7
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          },
+          {
+            "slow": {
+              "reads": 548,
+              "bytes": 560114,
+              "maxGapMs": 3048.9,
+              "durationMs": 8012.7
+            },
+            "outer": {
+              "apc_commands": 134,
+              "uploads": 130,
+              "placements": 2,
+              "deletes": 2,
+              "placeholder_cells": 1600,
+              "wrapped_dcs": 0
+            },
+            "backpressureObserved": true
+          }
+        ]
+      }
+    }
+  ]
+}
