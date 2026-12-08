@@ -4,6 +4,9 @@
 - Repository: `github.com/jackice/pi-tool-ui`
 - Commit: `24a83c4`
 - npm: `@jackice/pi-tool-ui@1.3.2`
+- Release/code commit: `24a83c4`
+- Docs/waiver commit: `455835e`
+- Tag: `v1.3.2` at `24a83c4`; docs tag `v1.3.2-docs` at `455835e`
 - Dependency: `@jackice/pi-ui@^0.11.1` (published 0.11.1)
 - Tarball: `jackice-pi-tool-ui-1.3.2.tgz`
 - Tarball SHA-256: `942eea59877d5b4a304cfb90d41d11abc9a2c045e001ae067e60b58a98938f1a`
@@ -20,6 +23,10 @@
 - tmux-only inline image host; automatic detach/reattach is out of planned scope; use `/refresh-images`.
 - Image results remain collapsed by default; press `Ctrl+O` to expand.
 - Full G3 visual matrix is waived per `docs/evidence/g3-visual-waiver.md`; G0-C supplies the full prototype visual coverage.
+
+## Packaging note
+
+The npm 1.3.2 tarball is built from `24a83c4`; its README predates the inline-image documentation. The authoritative README and release/waiver records are on `main`/`v1.3.2-docs`. No code differs between the release and docs tags.
 
 ## Rollback
 
