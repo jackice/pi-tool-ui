@@ -206,12 +206,6 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   const states = new Set<HostState>();
   const invalidators = new Map<HostState, () => void>();
   let attachment: string | undefined;
-  let pollTimer: ReturnType<typeof setInterval> | undefined;
-  let pollGeneration = 0;
-  let zoomTimer: ReturnType<typeof setTimeout> | undefined;
-  let reattachTimer: ReturnType<typeof setTimeout> | undefined;
-  let sawDetached = false;
-  let reattaching = false;
   let shuttingDown = false;
   const budgetFor = (): ImageBudgetLike | undefined => {
     if (budget !== undefined || failedLoad) return budget;
@@ -429,12 +423,6 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     return lines;
   };
   host.reset = () => {
-    pollGeneration += 1;
-    if (pollTimer !== undefined) clearInterval(pollTimer); pollTimer = undefined;
-    if (zoomTimer !== undefined) clearTimeout(zoomTimer); zoomTimer = undefined;
-    if (reattachTimer !== undefined) clearTimeout(reattachTimer); reattachTimer = undefined;
-    sawDetached = false;
-    reattaching = false;
     if (budget !== undefined) resetEntries(budget, false, false);
     budget?.reset();
     budget = undefined;
@@ -452,31 +440,6 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     if (!process.env['TMUX']) return;
     if (terminal.checkAsync !== undefined) await terminal.checkAsync();
     else terminal.check();
-    if (pollTimer === undefined) {
-      const generation = ++pollGeneration;
-      pollTimer = setInterval(async () => {
-        if (generation !== pollGeneration || shuttingDown) return;
-        terminal.refreshCache?.() ?? terminal.invalidate();
-        const current = terminal.checkAsync !== undefined ? await terminal.checkAsync() : terminal.check();
-        if (generation !== pollGeneration || shuttingDown) return;
-        if (current.visible !== true) { sawDetached = true; return; }
-        if (!sawDetached || reattaching) return;
-        sawDetached = false;
-        reattaching = true;
-        const pane = process.env['TMUX_PANE'];
-        if (pane) {
-          execFile('tmux', ['resize-pane', '-Z', '-t', pane], () => {
-            zoomTimer = setTimeout(() => {
-              zoomTimer = undefined;
-              execFile('tmux', ['resize-pane', '-Z', '-t', pane], () => {});
-            }, 150);
-          });
-        }
-        host.refresh();
-        reattachTimer = setTimeout(() => { reattachTimer = undefined; reattaching = false; }, 800);
-      }, 1000);
-      pollTimer.unref?.();
-    }
   };
   host.refresh = () => {
     terminal.invalidate();

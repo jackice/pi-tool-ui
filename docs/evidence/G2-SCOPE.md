@@ -13,8 +13,9 @@ Included in G2:
 
 Deferred to G3 (not PASS, not G2 blockers):
 
-- automatic detach/reattach
 - real nested tmux server
 - fullscreen SIGTERM and full session/tree/reload cleanup
 - isolated-budget 32 exhaustion/recovery
 - full real visual matrix
+
+Out of all planned scope: automatic detach/reattach. Only manual `/refresh-images` is supported.
