@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 #!/usr/bin/env python3
 """G2 read 配置矩阵：图片开关、showImages、native protocol。"""
 
@@ -101,8 +102,8 @@ def main():
         assert (case['dcs'], case['placeholders']) == expectations[case['name']], case
     report = {'pi_version': subprocess.run([pi, '--version'], capture_output=True, text=True, check=True).stdout.strip(), 'cases': cases}
     out = ROOT / 'docs/evidence/g2-read-matrix.json'
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    out.write_text(json.dumps(annotate(report, []), ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps(annotate(report, []), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 #!/usr/bin/env python3
 """SIGTERM 退出定向删除：真实 tmux outer APC 证据。"""
 
@@ -65,8 +66,8 @@ def main():
             }
             assert report['exit_deletes'] >= 1, report
             assert report['exit_uploads'] == 0 and report['exit_placements'] == 0, report
-            (ROOT/'docs/evidence/g2-exit-sigterm.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+            (ROOT/'docs/evidence/g2-exit-sigterm.json').write_text(json.dumps(annotate(report, ['fullscreen SIGTERM', 'full session/tree/reload cleanup']), ensure_ascii=False, indent=2) + '\n')
+            print(json.dumps(annotate(report, ['fullscreen SIGTERM', 'full session/tree/reload cleanup']), ensure_ascii=False, indent=2))
         finally:
             stop.set()
             if c.poll() is None: c.kill(); c.wait(timeout=3)

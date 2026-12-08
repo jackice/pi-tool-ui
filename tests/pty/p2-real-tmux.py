@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 #!/usr/bin/env python3
 """真实 tmux 3.8 + attached client：read 图片外层裸 APC 证据。"""
 
@@ -97,8 +98,8 @@ def main():
             assert report['placements'] > 0, report
             assert report['placeholders'] > 0, report
             out = ROOT / 'docs/evidence/p2-read-real-tmux.json'
-            out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+            out.write_text(json.dumps(annotate(report, ['real nested tmux server', 'full visual matrix']), ensure_ascii=False, indent=2) + '\n')
+            print(json.dumps(annotate(report, ['real nested tmux server', 'full visual matrix']), ensure_ascii=False, indent=2))
         finally:
             stop.set(); client.kill(); client.wait(timeout=3); os.close(master); tmux('kill-server')
 

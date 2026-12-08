@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 import json,os,pty,select,shlex,shutil,struct,subprocess,tempfile,termios,threading,time,fcntl,sys,re
 from pathlib import Path
 sys.path.insert(0,str(Path('tests/pty').resolve())); from tmux_image_fixture import png_fixture
@@ -58,7 +59,7 @@ with tempfile.TemporaryDirectory() as d:
   assert all(a['i'] == uploads[0]['i'] for a in placements), second
   assert seq.index(deletes[0]) < seq.index(uploads[0]) < seq.index(placements[0]), second
   print('second',second)
-  (ROOT / 'docs/evidence/g2-reattach-manual.json').write_text(json.dumps({'first':first,'second':second},ensure_ascii=False,indent=2)+'\n')
+  (ROOT / 'docs/evidence/g2-reattach-manual.json').write_text(json.dumps(annotate({'first':first,'second':second},[]),ensure_ascii=False,indent=2)+'\n')
   st2.set(); p2.kill(); p2.wait(); os.close(m2)
  finally:
   tm('kill-server')

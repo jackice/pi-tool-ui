@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 #!/usr/bin/env python3
 """I08: pack pi-tool-ui, install tarball, verify extension/types import."""
 
@@ -59,8 +60,8 @@ def main():
             'extension': installed['pi']['extensions'],
             'import': imported.stdout.strip(),
         }
-        (ROOT/'docs/evidence/i08-package.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+        (ROOT/'docs/evidence/i08-package.json').write_text(json.dumps(annotate(report, []), ensure_ascii=False, indent=2) + '\n')
+        print(json.dumps(annotate(report, []), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

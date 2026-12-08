@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 #!/usr/bin/env python3
 """P2 真实 read + pi-ui image host 集成探针（PTY，模拟 tmux 能力）。"""
 
@@ -84,8 +85,8 @@ def main():
             assert report['placeholders'] == 2, report
             out = ROOT / 'docs/evidence/p2-read-image.json'
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+            out.write_text(json.dumps(annotate(report, []), ensure_ascii=False, indent=2) + '\n')
+            print(json.dumps(annotate(report, []), ensure_ascii=False, indent=2))
         finally:
             if process.poll() is None:
                 process.kill()

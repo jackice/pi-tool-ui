@@ -32,7 +32,6 @@ export interface TerminalProbe {
   check(onReady?: () => void): TerminalView;
   checkAsync?(): Promise<TerminalView>;
   peek?(): TerminalView | undefined;
-  refreshCache?(): void;
   invalidate(): void;
 }
 
@@ -163,11 +162,6 @@ export function createDefaultTerminalProbe(): TerminalProbe {
       return start();
     },
     peek() { return cached?.value; },
-    refreshCache() {
-      probeGeneration += 1;
-      cached = undefined;
-      pending = undefined;
-    },
     invalidate() {
       probeGeneration += 1;
       cached = undefined;

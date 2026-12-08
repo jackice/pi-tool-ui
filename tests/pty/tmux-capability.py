@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 #!/usr/bin/env python3
 """真实 tmux 3.8：可见/隐藏窗口/隐藏 pane、passthrough、双 client 附件。"""
 
@@ -143,8 +144,8 @@ def main():
             assert screen_probe['visible'] is False, report
             assert off['visible'] is False, report
             out = ROOT / 'docs/evidence/g2-tmux-capability.json'
-            out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+            out.write_text(json.dumps(annotate(report, ['real nested tmux server']), ensure_ascii=False, indent=2) + '\n')
+            print(json.dumps(annotate(report, ['real nested tmux server']), ensure_ascii=False, indent=2))
         finally:
             for master, process in clients:
                 process.kill(); process.wait(timeout=3); os.close(master)

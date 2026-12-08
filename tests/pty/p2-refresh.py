@@ -1,3 +1,4 @@
+from evidence_meta import annotate
 #!/usr/bin/env python3
 """手动刷新：/tool-ui-images-refresh 后定向删除并重新上传。"""
 
@@ -71,8 +72,8 @@ def main():
             assert before_dcs > 0 and before_cells > 0, report
             assert after_dcs - before_dcs == 5, report
             assert after_cells - before_cells == 2, report
-            out = ROOT / 'docs/evidence/g2-refresh.json'; out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+            out = ROOT / 'docs/evidence/g2-refresh.json'; out.write_text(json.dumps(annotate(report, []), ensure_ascii=False, indent=2) + '\n')
+            print(json.dumps(annotate(report, []), ensure_ascii=False, indent=2))
         finally:
             if process.poll() is None: process.kill()
             process.wait(timeout=3); os.close(master)
