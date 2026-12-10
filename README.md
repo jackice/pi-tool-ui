@@ -22,7 +22,7 @@ Tool result cards for Pi. Native execution, permissions, and tool schemas are pr
 pi install npm:@jackice/pi-tool-ui
 ```
 
-Depends on `@jackice/pi-ui@^0.11.1`. Verified with Pi 1.8.0. Pi provides `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`; do not install a second Pi runtime.
+Depends on `@jackice/pi-ui@^0.11.6`. Verified with Pi 1.8.0. Pi provides `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`; do not install a second Pi runtime.
 
 ## Configuration
 

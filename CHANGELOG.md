@@ -1,3 +1,7 @@
+# 1.3.4
+
+- Pick up `@jackice/pi-ui@0.11.6`: diff cards draw only leading indentation as dim `→`/`·` and expand inline tabs to spaces, so tab-indented files no longer repeat bright arrows in the add/remove tone.
+
 # 1.3.3
 
 - Documentation release: publish the updated inline-image README (configuration, `Ctrl+O`, `/refresh-images`, JPEG conversion) in the npm tarball. No runtime code changes.
