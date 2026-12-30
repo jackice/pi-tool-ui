@@ -1,4 +1,4 @@
-import { chmodSync, copyFileSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, copyFileSync, fchmodSync, openSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 
 import type { ToolUiConfig } from './config.js';
 import { isRecord } from './guards.js';
@@ -25,14 +25,25 @@ export function migrateSettingsFile(path: string, config: ToolUiConfig, stamp = 
   const backup = `${path}.bak-${stamp}`;
   copyFileSync(path, backup);
   const temporary = `${path}.tmp-${stamp}`;
+  let fd: number | undefined;
   let created = false;
   try {
-    writeFileSync(temporary, `${JSON.stringify({ ...parsed, toolUi: config }, null, 2)}\n`, { flag: 'wx', mode: fileMode });
+    fd = openSync(temporary, 'wx', fileMode);
     created = true;
-    chmodSync(temporary, fileMode);
+    fchmodSync(fd, fileMode);
+    writeFileSync(fd, `${JSON.stringify({ ...parsed, toolUi: config }, null, 2)}\n`);
+    closeSync(fd);
+    fd = undefined;
     renameSync(temporary, path);
     created = false;
   } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // 写入失败后的关闭错误不覆盖原始异常。
+      }
+    }
     if (created) rmSync(temporary, { force: true });
   }
   return { backup };

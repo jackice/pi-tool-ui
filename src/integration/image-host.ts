@@ -357,17 +357,19 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     const images = result.content.filter((block) => block.type === 'image' && block.data && block.mimeType);
     const state = (context.state['pi-tool-ui-image-host'] ??= { entries: new Map() }) as HostState;
     if (images.length === 0) {
+      const cleanup = [...(state.cleanup ?? [])];
+      state.cleanup = undefined;
       for (const [index, entry] of state.entries) {
-        const lines = retireEntry(entry, budget);
-        if (lines.length > 0) state.cleanup = [...(state.cleanup ?? []), ...lines];
+        cleanup.push(...retireEntry(entry, budget));
         state.entries.delete(index);
       }
       registry.delete(state);
-      if ((state.cleanup?.length ?? 0) === 0) return undefined;
+      if (cleanup.length === 0) return undefined;
+      pendingCleanup.push(...cleanup);
       return {
         render(width: number) {
-          const lines = [...(state.cleanup ?? [])];
-          state.cleanup = [];
+          const lines: string[] = [];
+          if (pendingCleanup.length > 0) lines.push(...pendingCleanup.splice(0));
           for (const block of result.content) {
             if (block.type === 'text' && block.text) lines.push(...new deps.Text(block.text, 0, 0).render(width));
           }

@@ -122,6 +122,25 @@ describe('图片异步任务生命周期', () => {
 });
 
 describe('图片删除指令在清理路径中不丢失', () => {
+  it('图片结果转为纯文本后未渲染组件直接 cleanup 仍输出删除指令', async () => {
+    const host = createHost(() => createImageBudget());
+    const context = { state: {} as Record<PropertyKey, unknown>, toolCallId: 't' };
+    const component = host(image(PNG), { showImages: true, expanded: true, isPartial: false }, {} as Theme, context)!;
+    component.render(80);
+    await flush();
+    expect(component.render(80).join('')).toContain('a=t');
+    const textOnly = host(
+      { content: [{ type: 'text', text: 'plain' }] },
+      { showImages: true, expanded: true, isPartial: false },
+      {} as Theme,
+      context,
+    );
+    expect(textOnly).toBeDefined();
+    expect(host.cleanup().join('')).toContain('a=d');
+    expect(textOnly!.render(80).join('')).not.toContain('a=d');
+    expect(host.cleanup().join('')).not.toContain('a=d');
+  });
+
   it('refresh 后立即 cleanup 仍输出删除指令', async () => {
     const host = createHost(() => createImageBudget());
     const context = { state: {} as Record<PropertyKey, unknown>, toolCallId: 't' };
