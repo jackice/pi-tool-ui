@@ -253,14 +253,19 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     registry.set(state, existing);
   };
 
+  const retireEntry = (entry: HostEntry, active: ImageBudgetLike | undefined): string[] => {
+    entry.generation = (entry.generation ?? 0) + 1;
+    const lines = [...(entry.deleteLines ?? []), ...(entry.view?.delete() ?? [])];
+    entry.deleteLines = undefined;
+    entry.view = undefined;
+    if (entry.key !== undefined && active !== undefined) active.release(entry.key);
+    return lines;
+  };
+
   const retireState = (state: HostState, active: ImageBudgetLike | undefined): void => {
     pendingCleanup.push(...(state.cleanup ?? []));
     state.cleanup = undefined;
-    for (const entry of state.entries.values()) {
-      if (entry.view !== undefined) pendingCleanup.push(...entry.view.delete());
-      if (entry.key !== undefined && active !== undefined) active.release(entry.key);
-      entry.generation = (entry.generation ?? 0) + 1;
-    }
+    for (const entry of state.entries.values()) pendingCleanup.push(...retireEntry(entry, active));
     state.entries.clear();
     registry.delete(state);
   };
@@ -353,8 +358,8 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     const state = (context.state['pi-tool-ui-image-host'] ??= { entries: new Map() }) as HostState;
     if (images.length === 0) {
       for (const [index, entry] of state.entries) {
-        if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
-        if (entry.key !== undefined) budget?.release(entry.key);
+        const lines = retireEntry(entry, budget);
+        if (lines.length > 0) state.cleanup = [...(state.cleanup ?? []), ...lines];
         state.entries.delete(index);
       }
       registry.delete(state);
@@ -386,17 +391,16 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
       touchState(state, context.invalidate);
       for (const [index, entry] of state.entries) {
         if (index >= images.length) {
-          if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
-          if (entry.key !== undefined) active.release(entry.key);
+          const lines = retireEntry(entry, active);
+          if (lines.length > 0) state.cleanup = [...(state.cleanup ?? []), ...lines];
           state.entries.delete(index);
         }
       }
       for (const [index, block] of valid.entries()) {
         let entry = state.entries.get(index);
         if (entry !== undefined && entry.data !== block.data) {
-          const deleted = entry.view?.delete() ?? [];
-          if (entry.key !== undefined) active.release(entry.key);
-          entry = { status: 'pending', data: block.data, key: entry.key, deleteLines: deleted };
+          const lines = retireEntry(entry, active);
+          entry = { status: 'pending', data: block.data, key: entry.key, ...(lines.length === 0 ? {} : { deleteLines: lines }) };
           state.entries.set(index, entry);
         }
         if (entry === undefined) {
@@ -488,14 +492,21 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     const lines: string[] = [];
     lines.push(...pendingCleanup.splice(0));
     for (const state of registry.keys()) {
+      if (state.cleanup !== undefined) {
+        lines.push(...state.cleanup);
+        state.cleanup = [];
+      }
       for (const entry of state.entries.values()) {
+        if (entry.deleteLines !== undefined) {
+          lines.push(...entry.deleteLines);
+          entry.deleteLines = undefined;
+        }
         if (entry.view !== undefined) {
           lines.push(...entry.view.delete());
           entry.view = undefined;
           entry.started = false;
         }
       }
-      state.cleanup = [];
     }
     return lines;
   };

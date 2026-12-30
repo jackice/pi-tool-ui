@@ -139,6 +139,10 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
             );
             return {
               render: (width: number) => widget.render(width, rawCall) ?? [],
+              invalidate: () => {
+                rawCall.invalidate?.();
+                group.cache?.box.invalidate?.();
+              },
               handleMouse: (event: unknown) => widget.handleMouse(event as never, rawCall),
             };
           }
@@ -343,7 +347,7 @@ export function createWriteFactory(getConfig: () => ToolUiConfig = () => DEFAULT
           delete context.state[cacheKey];
           return fallbackResult();
         }
-        if (original.renderResult !== undefined) return original.renderResult(result, options, theme, context);
+        if (original.renderResult !== undefined) return fallbackResult();
         return undefined;
       },
     } as RendererPatch;

@@ -1,4 +1,4 @@
-import { copyFileSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 
 import type { ToolUiConfig } from './config.js';
 import { isRecord } from './guards.js';
@@ -21,10 +21,19 @@ export function migrateSettingsFile(path: string, config: ToolUiConfig, stamp = 
   const original = readFileSync(path, 'utf8');
   const parsed: unknown = JSON.parse(original);
   if (!isRecord(parsed)) throw new Error('settings.json 顶层不是对象');
+  const fileMode = statSync(path).mode & 0o7777;
   const backup = `${path}.bak-${stamp}`;
   copyFileSync(path, backup);
   const temporary = `${path}.tmp-${stamp}`;
-  writeFileSync(temporary, `${JSON.stringify({ ...parsed, toolUi: config }, null, 2)}\n`);
-  renameSync(temporary, path);
+  let created = false;
+  try {
+    writeFileSync(temporary, `${JSON.stringify({ ...parsed, toolUi: config }, null, 2)}\n`, { flag: 'wx', mode: fileMode });
+    created = true;
+    chmodSync(temporary, fileMode);
+    renameSync(temporary, path);
+    created = false;
+  } finally {
+    if (created) rmSync(temporary, { force: true });
+  }
   return { backup };
 }

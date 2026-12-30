@@ -34,6 +34,7 @@ export interface FallbackGroupState {
 
 const identities = new WeakMap<object, number>();
 let nextIdentity = 1;
+const PRESS_CLICK_WINDOW_MS = 1_000;
 
 function identity(value: object): number {
   const existing = identities.get(value);
@@ -155,13 +156,20 @@ export function createGroupWidget(Box: BoxCtor, group: FallbackGroupState): Grou
       );
       if (event.button === 'left') {
         if (event.type === 'press') {
-          if (!padding) toggleExpanded(group);
-          group.lastPressAt = Date.now();
+          if (!padding) {
+            toggleExpanded(group);
+            group.lastPressAt = Date.now();
+          } else {
+            group.lastPressAt = undefined;
+          }
           return { handled: true };
         }
         if (event.type === 'click') {
-          // press 已切换时，随后的合成 click 不再重复切换；无 press 的宿主交给 click。
-          if (!padding && group.lastPressAt === undefined) toggleExpanded(group);
+          // press 已切换时，随后的合成 click 不再重复切换；过期的 press 不参与配对。
+          const pairedPress = !padding
+            && group.lastPressAt !== undefined
+            && Date.now() - group.lastPressAt <= PRESS_CLICK_WINDOW_MS;
+          if (!padding && !pairedPress) toggleExpanded(group);
           group.lastPressAt = undefined;
           return { handled: true };
         }

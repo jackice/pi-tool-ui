@@ -5,7 +5,7 @@ import { createBashFactory } from '../../src/renderers/bash.js';
 
 const theme = { fg: (_token: string, text: string) => text, bold: (text: string) => text };
 const options = { isPartial: false, expanded: false };
-const sentinel = { kind: 'native-result' };
+const sentinel = { render: () => ['native-result'] };
 
 function context(overrides: Record<string, unknown> = {}) {
   return { state: {}, args: { command: 'pnpm test' }, toolCallId: 'call-1', isError: false, cwd: '/tmp', ...overrides };
@@ -82,8 +82,25 @@ describe('Bash renderer', () => {
       options,
       theme,
       context(),
-    );
-    expect(value).toBe(sentinel);
+    ) as unknown as { render: (w: number) => readonly string[] };
+    expect(value.render(80)).toEqual(['native-result']);
+  });
+
+  test('原生 renderResult 抛错时不冒泡', () => {
+    const factory = createBashFactory();
+    const patch = factory({ renderResult: () => { throw new Error('native boom'); } });
+    const throwing = new Proxy({}, { get() { throw new Error('details failure'); } });
+    let value: { render: (w: number) => readonly string[] } | undefined;
+    expect(() => {
+      value = patch.renderResult!(
+        { content: [{ type: 'text', text: 'fallback body' }], get details() { return throwing; } },
+        options,
+        theme,
+        context(),
+      ) as unknown as { render: (w: number) => readonly string[] };
+    }).not.toThrow();
+    expect(() => value!.render(80)).not.toThrow();
+    expect(value!.render(80).join('\n')).toContain('fallback body');
   });
 });
 

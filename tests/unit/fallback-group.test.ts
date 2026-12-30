@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { Box } from '@earendil-works/pi-tui';
 
 import { DEFAULT_CONFIG } from '../../src/config.js';
@@ -127,5 +127,28 @@ describe('group 内展开切换', () => {
     expect(widget.render(60, call)?.join('\n')).toContain('result:true');
     expect(widget.handleMouse(press, call)).toEqual({ handled: true });
     expect(widget.render(60, call)?.join('\n')).toContain('result:false');
+  });
+
+  test('过期的 press 不会吞掉后续 click', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(0));
+      const state: Record<PropertyKey, unknown> = {};
+      const group = fallbackGroup(state, Symbol('expired-press'));
+      updateGroupSnapshot(group, snapshotOf(theme as never, { outputPad: 1, expanded: false }));
+      setFallbackFactory(group, (expanded) => ({ render: () => [`result:${expanded}`] }));
+      const widget = createGroupWidget(Box, group);
+      const call = { render: () => ['raw-call'] };
+      widget.render(60, call);
+      const press = { type: 'press', button: 'left', x: 5, y: 2, width: 60, height: 6 } as never;
+      const click = { type: 'click', button: 'left', x: 5, y: 2, width: 60, height: 6 } as never;
+      widget.handleMouse(press, call);
+      expect(widget.render(60, call)?.join('\n')).toContain('result:true');
+      vi.setSystemTime(new Date(5000));
+      widget.handleMouse(click, call);
+      expect(widget.render(60, call)?.join('\n')).toContain('result:false');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

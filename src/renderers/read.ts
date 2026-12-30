@@ -85,17 +85,11 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
       const path = typeof record.path === 'string' ? record.path : '';
       const layout = getConfig().tools.read.layout;
       if (IMAGE_EXTENSION.test(path)) {
-        if (!compact) return original.renderCall?.(args, theme, context);
-        if (!grouped) {
-          return createSafeFallback(
-            () => original.renderCall?.(args, theme, context),
-            () => new deps.Text(diagnosticText(`read ${path}`, 'Read'), 0, 0),
-          );
-        }
-        return wrapOwnedCard(box!, createSafeFallback(
+        const guarded = createSafeFallback(
           () => original.renderCall?.(args, theme, context),
           () => new deps.Text(diagnosticText(`read ${path}`, 'Read'), 0, 0),
-        ), theme, context as CardHostContext);
+        );
+        return compact && grouped ? wrapOwnedCard(box!, guarded, theme, context as CardHostContext) : guarded;
       }
       if (layout !== 'omp') return new deps.Container();
       const pair = (context.state[pairKey] ??= createPairState()) as PairState;
@@ -131,11 +125,8 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
       const custom = deps.images?.(result, { showImages: context.showImages, expanded: options.expanded, isPartial: options.isPartial, invalidate: context.invalidate }, theme, context);
       if (custom !== undefined) return custom;
       if (result.content.some((block) => block.type === 'image')) {
-        if (compact) {
-          clearResultPair();
-          return recover();
-        }
-        return original.renderResult?.(result, options, theme, { ...context, lastComponent: undefined });
+        clearResultPair();
+        return recover();
       }
       try {
         const read = getConfig().tools.read;
@@ -224,11 +215,8 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
       } catch {
         // 失败回退原生 renderer。
       }
-      if (compact) {
-        clearResultPair();
-        return recover();
-      }
-      return original.renderResult?.(result, options, theme, context);
+      clearResultPair();
+      return recover();
     },
     } as RendererPatch;
   }

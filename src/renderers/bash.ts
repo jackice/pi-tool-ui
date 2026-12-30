@@ -374,7 +374,7 @@ export function createBashFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
           delete context.state[cacheKey];
           return createDownstreamFallback(original, result, options, theme, context, deps);
         }
-        if (original.renderResult !== undefined) return original.renderResult(result, options, theme, context);
+        if (original.renderResult !== undefined) return createDownstreamFallback(original, result, options, theme, context, deps);
         return undefined;
       },
     } as RendererPatch;

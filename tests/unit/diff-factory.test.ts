@@ -7,7 +7,7 @@ import { createDiffFactory } from '../../src/renderers/diff.js';
 const theme = { fg: (_token: string, text: string) => text, bold: (text: string) => text };
 const options = { isPartial: false, expanded: false };
 const context = { state: {}, args: { path: 'notes.txt' }, toolCallId: 'call-1' };
-const sentinel = { kind: 'peer-result' };
+const sentinel = { render: () => ['peer-result'] };
 
 function throwingDetails(): unknown {
   return new Proxy({}, { get() { throw new Error('adapter failure'); } });
@@ -21,8 +21,8 @@ describe('Diff 渲染失败回退', () => {
       options,
       theme,
       context,
-    );
-    expect(result).toBe(sentinel);
+    ) as unknown as { render: (w: number) => readonly string[] };
+    expect(result.render(80)).toEqual(['peer-result']);
   });
 
   test('Hashline 适配器抛错时调用原 renderResult', () => {
@@ -32,8 +32,28 @@ describe('Diff 渲染失败回退', () => {
       options,
       theme,
       context,
-    );
-    expect(result).toBe(sentinel);
+    ) as unknown as { render: (w: number) => readonly string[] };
+    expect(result.render(80)).toEqual(['peer-result']);
+  });
+
+  test('非 compact 路径原生 renderResult 抛错时不冒泡', () => {
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.enabled = true;
+    Object.assign(config.tools.edit, { enabled: true, layout: 'omp' as const });
+    const Text = class {
+      constructor(public text: string) {}
+      render() { return [this.text]; }
+    };
+    const factory = createDiffFactory('edit', { Text: Text as never }, () => config);
+    const patch = factory({ renderResult: () => { throw new Error('native boom'); } });
+    const result = patch.renderResult!(
+      { content: [{ type: 'text', text: 'fallback body' }], details: { patch: 'not a patch' } },
+      options,
+      theme,
+      context,
+    ) as { render: (w: number) => readonly string[] };
+    expect(() => result.render(80)).not.toThrow();
+    expect(result.render(80).join('\n')).toContain('fallback body');
   });
 });
 
@@ -76,15 +96,15 @@ describe('Diff omp pair gate', () => {
   test('不可解析 patch 交还原生 renderResult', () => {
     const config = ompConfig();
     const factory = createDiffFactory('edit', { Text: Text as never }, () => config);
-    const sentinel = { kind: 'native-result' };
-    const patchResult = factory({ renderCall: () => ({ render: () => [] }), renderResult: () => sentinel });
+    const native = { render: () => ['native-result'] };
+    const patchResult = factory({ renderCall: () => ({ render: () => [] }), renderResult: () => native });
     const result = patchResult.renderResult!(
       { content: [{ type: 'text', text: 'native' }], details: { patch: 'not a patch' } },
       options,
       plain,
       { state: {}, args: { path: 'notes.txt' }, toolCallId: 'x' },
-    );
-    expect(result).toBe(sentinel);
+    ) as unknown as { render: (w: number) => readonly string[] };
+    expect(result.render(80)).toEqual(['native-result']);
   });
 
   describe('compact 非分组路径的原生回退异常隔离', () => {

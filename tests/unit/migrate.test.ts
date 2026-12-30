@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
@@ -45,5 +45,25 @@ describe('一次性迁移', () => {
     writeFileSync(path, '{oops');
     expect(() => migrateSettingsFile(path, structuredClone(DEFAULT_CONFIG))).toThrow();
     expect(readFileSync(path, 'utf8')).toBe('{oops');
+  });
+
+  test('迁移后保留原文件权限', () => {
+    const path = settingsFile({ theme: 'dark' });
+    chmodSync(path, 0o600);
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.enabled = true;
+    migrateSettingsFile(path, config, 2001);
+    expect(statSync(path).mode & 0o777).toBe(0o600);
+  });
+
+  test('临时文件已存在时独占创建失败且不覆盖', () => {
+    const path = settingsFile({ theme: 'dark' });
+    const temp = `${path}.tmp-2002`;
+    writeFileSync(temp, 'sentinel');
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.enabled = true;
+    expect(() => migrateSettingsFile(path, config, 2002)).toThrow();
+    expect(readFileSync(temp, 'utf8')).toBe('sentinel');
+    expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ theme: 'dark' });
   });
 });
