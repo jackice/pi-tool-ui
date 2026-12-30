@@ -15,6 +15,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='pi-p2-exit-') as d:
         w = Path(d); ag = w/'agent'; ag.mkdir()
         (ag/'settings.json').write_text(json.dumps({'terminal': {'showImages': True, 'images': 'auto'},
+            'radiusIntroShown': True,
             'toolUi': {'enabled': True, 'tools': {'read': {'enabled': True, 'layout': 'legacy'}},
                        'images': {'enabled': True, 'maxWidthCells': 60, 'maxHeightCells': 20}}}))
         (w/'fixture.png').write_bytes(png_fixture(padding=7000))
