@@ -1,3 +1,10 @@
+# 1.3.5
+
+- Fix tool renderer lifecycle and host contract edge cases: add `invalidate()` to Hashline/Write grouped components, isolate native renderer failures across Diff/Read/Bash/Write fallback paths, and expire unmatched mouse press/click pairs.
+- Bound retained inline-image state to 8 entries/states, release image budget slots on eviction, invalidate stale async image jobs across removal/replacement/reduction, and preserve Kitty delete instructions across refresh, eviction, cleanup and text-only transitions.
+- Preserve settings file permissions during migration, create temporary files exclusively, and clean them up on write/rename failure.
+- Require `@jackice/pi-ui@^0.11.6`; verified with Pi 1.9.1 and 199 unit tests.
+
 # 1.3.4
 
 - Pick up `@jackice/pi-ui@0.11.6`: diff cards draw only leading indentation as dim `→`/`·` and expand inline tabs to spaces, so tab-indented files no longer repeat bright arrows in the add/remove tone.
