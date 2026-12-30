@@ -59,6 +59,10 @@ interface HostState {
   cleanup?: string[];
 }
 
+interface StateRegistration {
+  invalidate?: () => void;
+}
+
 export type TerminalImages = 'kitty' | 'iterm2' | 'auto' | false | undefined;
 
 function nativeImageProtocol(setting: TerminalImages): boolean {
@@ -209,8 +213,11 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   let budget: ImageBudgetLike | undefined;
   let failedLoad = false;
   const terminal = deps.terminal ?? createDefaultTerminalProbe();
-  const states = new Set<HostState>();
-  const invalidators = new Map<HostState, () => void>();
+  const registry = new Map<HostState, StateRegistration>();
+  const pendingCleanup: string[] = [];
+  // 与 ImageBudget 默认 maxActive=8 对齐，避免失活状态占满预算槽位。
+  const MAX_RETAINED_ENTRIES = 8;
+  const MAX_RETAINED_STATES = 8;
   let attachment: string | undefined;
   let shuttingDown = false;
   const budgetFor = (): ImageBudgetLike | undefined => {
@@ -224,8 +231,56 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     return budget;
   };
 
+  const invalidateAll = (): void => {
+    for (const registration of Array.from(registry.values())) registration.invalidate?.();
+  };
+
+  const touchState = (state: HostState, invalidate?: () => void): void => {
+    const existing = registry.get(state);
+    if (existing !== undefined) {
+      if (invalidate !== undefined) existing.invalidate = invalidate;
+      registry.delete(state);
+      registry.set(state, existing);
+      return;
+    }
+    registry.set(state, invalidate === undefined ? {} : { invalidate });
+  };
+
+  const touchRegistered = (state: HostState): void => {
+    const existing = registry.get(state);
+    if (existing === undefined) return;
+    registry.delete(state);
+    registry.set(state, existing);
+  };
+
+  const retireState = (state: HostState, active: ImageBudgetLike | undefined): void => {
+    pendingCleanup.push(...(state.cleanup ?? []));
+    state.cleanup = undefined;
+    for (const entry of state.entries.values()) {
+      if (entry.view !== undefined) pendingCleanup.push(...entry.view.delete());
+      if (entry.key !== undefined && active !== undefined) active.release(entry.key);
+      entry.generation = (entry.generation ?? 0) + 1;
+    }
+    state.entries.clear();
+    registry.delete(state);
+  };
+
+  const retainedEntryCount = (): number => {
+    let count = 0;
+    for (const state of registry.keys()) count += state.entries.size;
+    return count;
+  };
+
+  const trimRegistry = (keep: HostState, active: ImageBudgetLike | undefined): void => {
+    while (registry.size > MAX_RETAINED_STATES || retainedEntryCount() > MAX_RETAINED_ENTRIES) {
+      const oldest = registry.keys().next().value;
+      if (oldest === undefined || oldest === keep) break;
+      retireState(oldest, active);
+    }
+  };
+
   const resetEntries = (active: ImageBudgetLike, deleteViews: boolean, notify = true): void => {
-    for (const state of states) {
+    for (const state of registry.keys()) {
       for (const entry of state.entries.values()) {
         if (deleteViews && entry.view !== undefined) {
           const deleted = entry.view.delete();
@@ -238,7 +293,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         entry.generation = (entry.generation ?? 0) + 1;
       }
     }
-    if (notify) for (const invalidate of [...invalidators.values()]) invalidate();
+    if (notify) invalidateAll();
   };
 
   let lastCellSize: { widthPx: number; heightPx: number } | undefined;
@@ -256,7 +311,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         return;
       }
       resetEntries(budget, false, false);
-      for (const invalidate of [...invalidators.values()]) invalidate();
+      invalidateAll();
     });
   };
   const startEntry = (active: ImageBudgetLike, entry: HostEntry, block: { mimeType?: string; data?: string }, index: number, config: ToolUiConfig, context: HostContext, cellSize?: { widthPx: number; heightPx: number }): void => {
@@ -296,13 +351,13 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     if (!config.enabled || !config.images.enabled || !config.tools.read.enabled || nativeImageProtocol(deps.terminalImages?.())) return undefined;
     const images = result.content.filter((block) => block.type === 'image' && block.data && block.mimeType);
     const state = (context.state['pi-tool-ui-image-host'] ??= { entries: new Map() }) as HostState;
-    states.add(state);
     if (images.length === 0) {
       for (const [index, entry] of state.entries) {
         if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
         if (entry.key !== undefined) budget?.release(entry.key);
         state.entries.delete(index);
       }
+      registry.delete(state);
       if ((state.cleanup?.length ?? 0) === 0) return undefined;
       return {
         render(width: number) {
@@ -317,7 +372,6 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
       };
     }
     if (!options.showImages || !options.expanded || options.isPartial) return undefined;
-    if (context.invalidate !== undefined) invalidators.set(state, context.invalidate);
     const valid = images.slice(0, 4);
     const prepareImages = (view: TerminalView): void => {
       if (!view.visible) return;
@@ -329,6 +383,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
         attachment = view.attachment;
         scheduleAttachmentReset(view.attachment, previous);
       }
+      touchState(state, context.invalidate);
       for (const [index, entry] of state.entries) {
         if (index >= images.length) {
           if (entry.view !== undefined) state.cleanup = [...(state.cleanup ?? []), ...entry.view.delete()];
@@ -348,26 +403,35 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
           entry = { status: 'pending', data: block.data, key: `${context.toolCallId}:${index}` };
           state.entries.set(index, entry);
         }
-        startEntry(active, entry, block, index, config, context, lastCellSize);
+      }
+      trimRegistry(state, active);
+      for (const [index, block] of valid.entries()) {
+        const entry = state.entries.get(index);
+        if (entry !== undefined) startEntry(active, entry, block, index, config, context, lastCellSize);
       }
     };
     if (budgetFor() === undefined) return undefined;
-    const view = terminal.check(() => { for (const invalidate of [...invalidators.values()]) invalidate(); });
+    const view = terminal.check(() => invalidateAll());
     if (!view.visible && view.pending !== true) return undefined;
+    touchState(state, context.invalidate);
     if (view.visible) prepareImages(view);
+    else trimRegistry(state, budget);
     return {
       render(width: number) {
         if (shuttingDown) {
           return result.content.flatMap((block) => block.type === 'text' && block.text ? new deps.Text(block.text, 0, 0).render(width) : []);
         }
+        touchRegistered(state);
         const lines: string[] = [];
+        if (pendingCleanup.length > 0) lines.push(...pendingCleanup.splice(0));
         if ((state.cleanup?.length ?? 0) > 0) {
           lines.push(...state.cleanup!);
           state.cleanup = [];
         }
         const probe = terminal.peek?.();
         const current = budgetFor();
-        if (probe?.visible === true) prepareImages(probe);
+        if (probe?.visible === true && registry.has(state)) prepareImages(probe);
+        if (pendingCleanup.length > 0) lines.push(...pendingCleanup.splice(0));
         if (probe?.visible === false) {
           for (const block of result.content) {
             if (block.type === 'text' && block.text) lines.push(...new deps.Text(block.text, 0, 0).render(width));
@@ -403,7 +467,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
                 }
               }
               if (entry.status === 'ready' && entry.view) lines.push(...entry.view.render(width));
-            } else if (entry?.status === 'failed') {
+            } else if (entry?.status === 'failed' || !registry.has(state)) {
               lines.push('[image unavailable]');
             } else {
               lines.push('[preparing image]');
@@ -422,7 +486,8 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
   host.resume = () => { shuttingDown = false; };
   host.cleanup = () => {
     const lines: string[] = [];
-    for (const state of states) {
+    lines.push(...pendingCleanup.splice(0));
+    for (const state of registry.keys()) {
       for (const entry of state.entries.values()) {
         if (entry.view !== undefined) {
           lines.push(...entry.view.delete());
@@ -440,8 +505,8 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     budget = undefined;
     failedLoad = false;
     attachment = undefined;
-    states.clear();
-    invalidators.clear();
+    registry.clear();
+    pendingCleanup.length = 0;
     terminal.invalidate();
   };
   host.prime = async () => {
@@ -461,7 +526,7 @@ export function createImageHost(getConfig: () => ToolUiConfig, deps: ImageConten
     }
     failedLoad = false;
     budget = undefined;
-    for (const invalidate of [...invalidators.values()]) invalidate();
+    invalidateAll();
   };
   host.setAttachment = (next) => {
     if (next === attachment) return true;

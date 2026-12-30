@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Theme } from '@earendil-works/pi-coding-agent';
 import { createImageHost } from '../../src/integration/image-host.js';
+import type { PairRenderable } from '../../src/integration/slot-pair.js';
 import type { ToolUiConfig } from '../../src/config.js';
 
 beforeEach(() => {
@@ -259,5 +260,61 @@ describe('image host', () => {
   it('falls back when the image package or budget is unavailable', () => {
     const host = createImageHost(() => config, { Text, loadBudget: () => { throw new Error('missing'); } });
     expect(host({ content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] }, { showImages: true, expanded: true }, {} as Theme, { state: {}, toolCallId: 't' })).toBeUndefined();
+  });
+
+  it('bounds retained image states and keeps preparing new images', async () => {
+    const active = new Map<string, { render: () => string[]; invalidate: () => void; delete: () => string[]; submitted: boolean }>();
+    const deleted: string[] = [];
+    const limited = {
+      prepare: vi.fn(async (key: string) => {
+        if (active.has(key)) return;
+        if (active.size >= 8) throw new Error('image budget exhausted');
+        active.set(key, {
+          render: () => ['IMG'],
+          invalidate: vi.fn(),
+          delete: () => {
+            deleted.push(key);
+            return [`DEL:${key}`];
+          },
+          submitted: true,
+        });
+      }),
+      view: vi.fn((key: string) => {
+        const view = active.get(key);
+        if (view === undefined) throw new Error(`image not prepared: ${key}`);
+        return view;
+      }),
+      release: vi.fn((key: string) => { active.delete(key); }),
+      reset: vi.fn(),
+      dispose: vi.fn(),
+      setAttachment: vi.fn(),
+    };
+    const host = createImageHost(() => config, { Text, loadBudget: () => limited });
+    const result = { content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] };
+    const rendered: string[] = [];
+    let last: PairRenderable | undefined;
+    for (let index = 0; index < 12; index++) {
+      last = host(result, { showImages: true, expanded: true, isPartial: false }, {} as Theme, { state: {}, toolCallId: `t${index}` });
+      rendered.push(...last!.render(80));
+      await Promise.resolve();
+      await Promise.resolve();
+    }
+    expect(last!.render(80)).toEqual(['IMG']);
+    expect(active.size).toBeLessThanOrEqual(8);
+    expect(deleted).toContain('t0:0');
+    expect(rendered).toContain('DEL:t0:0');
+  });
+
+  it('keeps cleanup coverage for views that remain registered', async () => {
+    const fake = budget();
+    fake.viewDelete.mockReturnValue(['DEL']);
+    const host = createImageHost(() => config, { Text, loadBudget: () => fake });
+    const result = { content: [{ type: 'image', mimeType: 'image/png', data: 'AAAA' }] };
+    for (let index = 0; index < 12; index++) {
+      host(result, { showImages: true, expanded: true, isPartial: false }, {} as Theme, { state: {}, toolCallId: `t${index}` })!.render(80);
+      await Promise.resolve();
+      await Promise.resolve();
+    }
+    expect(host.cleanup().filter((line) => line === 'DEL')).toHaveLength(8);
   });
 });

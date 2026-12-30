@@ -63,4 +63,16 @@ describe('original self fallback stays unwrapped', () => {
     expect(rows[0]).not.toMatch(/^ /);
     expect(rows[0]).toContain('native:80');
   });
+
+  test('Read compact image renderCall isolates native renderCall failures', () => {
+    const patch = createReadFactory(() => config(), deps as never)({
+      renderShell: 'self' as const,
+      renderCall: () => { throw new Error('native call failed'); },
+    } as never);
+    let call: { render: (w: number) => readonly string[] } | undefined;
+    expect(() => {
+      call = patch.renderCall!({ path: 'image.png' }, theme, { state: {}, outputPad: 1, isPartial: false, isError: false }) as { render: (w: number) => readonly string[] };
+    }).not.toThrow();
+    expect(call!.render(80).join('\n')).toContain('read image.png');
+  });
 });

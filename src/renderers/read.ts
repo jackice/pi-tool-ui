@@ -85,7 +85,13 @@ export function createReadFactory(getConfig: () => ToolUiConfig = () => DEFAULT_
       const path = typeof record.path === 'string' ? record.path : '';
       const layout = getConfig().tools.read.layout;
       if (IMAGE_EXTENSION.test(path)) {
-        if (!compact || !grouped) return original.renderCall?.(args, theme, context);
+        if (!compact) return original.renderCall?.(args, theme, context);
+        if (!grouped) {
+          return createSafeFallback(
+            () => original.renderCall?.(args, theme, context),
+            () => new deps.Text(diagnosticText(`read ${path}`, 'Read'), 0, 0),
+          );
+        }
         return wrapOwnedCard(box!, createSafeFallback(
           () => original.renderCall?.(args, theme, context),
           () => new deps.Text(diagnosticText(`read ${path}`, 'Read'), 0, 0),

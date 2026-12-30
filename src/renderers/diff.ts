@@ -142,6 +142,14 @@ export function createDiffFactory(mode: 'edit' | 'hashline', deps: DiffDeps = { 
           },
         };
       }
+      if (compact) {
+        const text = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n');
+        const fallback = () => new deps.Text(diagnosticText(text, mode === 'edit' ? 'Edit' : 'Hashline'), 0, 0);
+        if (original.renderResult !== undefined) {
+          return createSafeFallback(() => original.renderResult?.(result, options, theme, context), fallback);
+        }
+        return fallback();
+      }
       if (original.renderResult !== undefined) return original.renderResult(result, options, theme, context);
       const text = result.content.flatMap((block) => block.type === 'text' ? [block.text] : []).join('\n');
       return new deps.Text(theme.fg('toolOutput', text), 0, 0);

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { Box } from '@earendil-works/pi-tui';
 
 import { DEFAULT_CONFIG } from '../../src/config.js';
 import { createDiffFactory } from '../../src/renderers/diff.js';
@@ -84,5 +85,46 @@ describe('Diff omp pair gate', () => {
       { state: {}, args: { path: 'notes.txt' }, toolCallId: 'x' },
     );
     expect(result).toBe(sentinel);
+  });
+
+  describe('compact 非分组路径的原生回退异常隔离', () => {
+    function compactConfig() {
+      const config = structuredClone(DEFAULT_CONFIG);
+      config.enabled = true;
+      Object.assign(config.tools.edit, { enabled: true, layout: 'omp' as const });
+      return config;
+    }
+
+    function createPatch(nativeResult: () => unknown) {
+      const factory = createDiffFactory('edit', { Text: Text as never, Box: Box as never }, () => compactConfig());
+      return factory({ renderShell: 'self', renderResult: nativeResult });
+    }
+
+    const result = { content: [{ type: 'text', text: 'fallback body' }], details: { patch: 'not a patch' } };
+    const context = { state: {}, args: { path: 'notes.txt' }, toolCallId: 'x' };
+
+    test('原生 renderResult 创建抛错时返回可见诊断文本', () => {
+      const patch = createPatch(() => { throw new Error('native create failed'); });
+      let component: { render(width: number): readonly string[] } | undefined;
+      expect(() => {
+        component = patch.renderResult!(result, options, plain, context) as { render(width: number): readonly string[] };
+      }).not.toThrow();
+      expect(component!.render(80).join('\n')).toContain('fallback body');
+    });
+
+    test('原生 renderResult 的 render 与 invalidate 抛错时不冒泡', () => {
+      const native = {
+        render: () => { throw new Error('native render failed'); },
+        invalidate: () => { throw new Error('native invalidate failed'); },
+      };
+      const patch = createPatch(() => native);
+      const component = patch.renderResult!(result, options, plain, context) as {
+        render(width: number): readonly string[];
+        invalidate?: () => void;
+      };
+      expect(component.render(80).join('\n')).toContain('fallback body');
+      expect(() => component.render(80)).not.toThrow();
+      expect(() => component.invalidate?.()).not.toThrow();
+    });
   });
 });
